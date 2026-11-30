@@ -930,7 +930,7 @@ static void progress_and_exits(ctx_t *c) {
     // and the check box that turns it to the log's own lines. Empty RTF: the box starts blank.
     bool details = c->ir->ui_details && c->details;
     if (details) {
-        control(c, d, "Details", "ScrollableText", 25, 132, 320, 82, VIS | EN | SUNKEN, NULL, "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Segoe UI;}}\\fs18 }", "FullLog");   // Tab reaches it: scrolled by keys too (RFC-0034 F8)
+        control(c, d, "Details", "ScrollableText", 25, 132, 320, 82, VIS | EN, NULL, "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Segoe UI;}}\\fs18 }", "FullLog");   // Tab reaches it: scrolled by keys too (RFC-0034 F8)
         control(c, d, "FullLog", "CheckBox", 25, 218, 320, 12, VIS | EN, "RPDETAILSFULL", T(c, "DetailsFull"), "Cancel");
     }
     control(c, d, "Cancel", "PushButton", 300, 243, 60, 17, VIS | EN, NULL, T(c, "Cancel"), details ? "Details" : NULL);

@@ -3687,6 +3687,9 @@ __declspec(dllexport) UINT __stdcall RpDetails(MSIHANDLE h) {
         if (win.dlg == NULL) Sleep(100);
     }
     if (win.dlg == NULL) goto out;
+    // The box in the page's own colour, with no sunken edge (ui.c): a white box with one looked laid
+    // over the page. The colour is a value, so it needs no memory of the dialog's process.
+    det_send(win.edit, EM_SETBKGNDCOLOR, 0, (LPARAM)GetSysColor(COLOR_BTNFACE));
     f = CreateFileW(log, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
     if (f == INVALID_HANDLE_VALUE) {
         log_line(h, L"rubrapack: details: the log cannot be opened (%lu)", (unsigned long)GetLastError());
