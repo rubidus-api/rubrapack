@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: ไม่มี '{1}' (ตัวเปิด) ใน files"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: ไฟล์ '{2}' ไม่ใช่ DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: ไฟล์ '{2}' ไม่ใช่ DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] ระบุไดรเวอร์ของตนหนึ่งครั้ง: driver (หนึ่ง [odbc-driver]) หรือ driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true ต้องใช้ Windows บิลด์ 1
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files ไม่มีผลเมื่อ preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host ไม่มีผลเมื่อ preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files ต้องเป็น \"ask\", \"keep\" หรือ \"delete\" (ได้ '{1}')"

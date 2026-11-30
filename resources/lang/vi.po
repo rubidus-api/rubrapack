@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files không có '{1}' (trình khởi chạy)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: tệp '{2}' không phải là DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: tệp '{2}' không phải là DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] nêu trình điều khiển của nó một lần: driver (một [odbc-driver]) hoặc driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true cần Windows bản dựng 19041 trở lên: đ
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files không có tác dụng khi preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host không có tác dụng khi preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files phải là \"ask\", \"keep\" hoặc \"delete\" (nhận được '{1}')"

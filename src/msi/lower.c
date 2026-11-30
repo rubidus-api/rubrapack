@@ -1764,6 +1764,12 @@ static void lower_helper_actions(pkg_t *pk) {
         for (size_t i = 0; i < nkeys; ++i) dirs = *dirs ? kprintf(k, "{};{}", dirs, keys[i]) : keys[i];
         if (keys) rp_mem_free(pk->alloc, keys);
         if (*dirs) { s_(&pk->property, PROVEN_LIT("RP_PREFLIGHT_DIRS")); s_(&pk->property, RP_V(dirs)); }
+        // The files a dllhost.exe may hold without anyone being asked (surrogate-host), by File key.
+        const char *hosts = "";
+        for (size_t i = 0; i < pk->nfiles; ++i) {
+            if (pk->files[i].f->surrogate_host) hosts = *hosts ? kprintf(k, "{};{}", hosts, pk->files[i].key) : pk->files[i].key;
+        }
+        if (*hosts) { s_(&pk->property, PROVEN_LIT("RP_PREFLIGHT_HOSTS")); s_(&pk->property, RP_V(hosts)); }
         static const char *const modes[] = { "ask", "always", "never" };
         s_(&pk->property, PROVEN_LIT("RP_PREFLIGHT_CLOSE")); s_(&pk->property, RP_V(modes[ir->close_programs]));
         // DECISIONS 2026-10-14: at a real removal, what is in these folders but was not installed

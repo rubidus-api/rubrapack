@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: в files нет '{1}' (средства запуска)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: файл '{2}' — не DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: файл '{2}' — не DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] указывает свой драйвер один раз: driver (один [odbc-driver]) или driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "для external-location = true нужна сборка Windows 19041 и
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files не действует при preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host не действует при preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files должен быть \"ask\", \"keep\" или \"delete\" (получено '{1}')"

@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files में '{1}' (लॉन्चर) नहीं ह�
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: फ़ाइल '{2}' DLL नहीं है"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: फ़ाइल '{2}' DLL नहीं है"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] अपना ड्राइवर एक बार बताता है: driver (एक [odbc-driver]) या driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true के लिए Windows बिल्ड 19041 
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false के साथ extra-files का कोई प्रभाव नहीं"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false के साथ surrogate-host का कोई प्रभाव नहीं"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" या \"delete\" होना चाहिए (मिला '{1}')"

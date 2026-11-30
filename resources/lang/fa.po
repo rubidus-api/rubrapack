@@ -1184,6 +1184,9 @@ msgstr "[msix-psf]: در files پروندهٔ '{1}' (راه‌انداز) نیس
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: پروندهٔ '{2}' یک DLL نیست"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: پروندهٔ '{2}' یک DLL نیست"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] راه‌انداز خود را یک بار نام می‌برد: driver (یک [odbc-driver]) یا driver-name"
 
@@ -1996,6 +1999,9 @@ msgstr "external-location = true به ساخت 19041 ویندوز یا جدید�
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files با preflight = false اثری ندارد"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host با preflight = false اثری ندارد"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files باید \"ask\"، \"keep\" یا \"delete\" باشد ('{1}' دریافت شد)"

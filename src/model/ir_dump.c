@@ -123,6 +123,7 @@ proven_err_t rp_ir_dump(const rp_ir_t *ir, proven_allocator_t alloc, uint8_t **o
                 kv(&b, "feature", f->feature);
                 kv(&b, "component-guid", f->component_guid);
                 if (f->keep) kv(&b, "keep", PROVEN_LIT("1"));
+                if (f->surrogate_host) kv(&b, "surrogate-host", PROVEN_LIT("1"));
                 if (f->when.ptr) kv(&b, "when", f->when);
                 if (f->isolate_for.ptr) kv(&b, "isolate-for", f->isolate_for);
             }

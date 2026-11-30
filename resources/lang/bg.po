@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: във files няма '{1}' (стартера)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: файлът '{2}' не е DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: файлът '{2}' не е DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] посочва драйвера си веднъж: driver (един [odbc-driver]) или driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true изисква Windows компилация 190
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files няма ефект с preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host няма ефект с preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files трябва да е \"ask\", \"keep\" или \"delete\" (получено '{1}')"

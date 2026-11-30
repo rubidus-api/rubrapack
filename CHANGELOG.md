@@ -6,6 +6,12 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.66.0] - 2026-11-30
+
+### Added
+
+- **`surrogate-host = true` on a `[file]`:** a DLL that Windows' COM surrogate (`dllhost.exe`) keeps loaded - a thumbnail handler after Explorer used it - no longer stops a silent upgrade or removal with 1603. A `dllhost.exe` that holds the DLL and no other file of the product is ended without a question; the user's programs are asked about as before. A DLL that serves a `[handler]` of kind `"thumbnail"` has it without the key. Requested by rubraview.
+
 ## [0.65.0] - 2026-11-30
 
 ### Changed

@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: mapē files nav '{1}' (palaidēja)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: fails '{2}' nav DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: fails '{2}' nav DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] savu draiveri norāda vienreiz: driver (viens [odbc-driver]) vai driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true vajag Windows būvējumu 19041 vai jaunāku: ie
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files nav ietekmes ar preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host nav ietekmes ar preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files jābūt \"ask\", \"keep\" vai \"delete\" (saņemts '{1}')"

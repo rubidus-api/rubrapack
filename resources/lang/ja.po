@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files に '{1}' (ランチャー) がありません"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: ファイル '{2}' は DLL ではありません"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: ファイル '{2}' は DLL ではありません"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] はドライバーを 1 つ指定します: driver([odbc-driver])か driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true には Windows ビルド 19041 以降が必要�
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false のときは extra-files に効果はありません"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false のときは surrogate-host に効果はありません"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files は \"ask\"、\"keep\"、\"delete\" のいずれかでなければなりません ('{1}' でした)"

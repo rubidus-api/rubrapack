@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]：files 中没有 '{1}'（启动器）"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: 文件 '{2}' 不是 DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: 文件 '{2}' 不是 DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] 只指定一个驱动程序：driver（一个 [odbc-driver]）或 driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true 需要 Windows 内部版本 19041 或更高：�
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false 时 extra-files 不起作用"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false 时 surrogate-host 不起作用"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files 必须是 \"ask\"、\"keep\" 或 \"delete\"(实际为 '{1}')"

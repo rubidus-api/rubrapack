@@ -432,7 +432,7 @@ bool ir_source_path_ok(ctx_t *c, const char *s, rp_pos_t pos) {
 
 void ir_parse_file(ctx_t *c, const rp_ttable_t *t, rp_ir_file_t *f) {
     static const char *const keys[] = { "dir", "source", "name", "any-arch", "keep", "vital", "feature",
-                                        "component-guid", "when", "isolate-for", "assembly", "assembly-for", "manifest", NULL };
+                                        "component-guid", "when", "isolate-for", "assembly", "assembly-for", "manifest", "surrogate-host", NULL };
     ir_check_keys(c, t, keys);
     ir_check_id(c, t, 72);
     f->id = ir_dup_v(c, t->id);
@@ -471,6 +471,7 @@ void ir_parse_file(ctx_t *c, const rp_ttable_t *t, rp_ir_file_t *f) {
     f->keep = ir_get_bool(c, t, "keep", false);
     f->vital = ir_get_bool(c, t, "vital", true);
     f->msi_only = ir_get_bool(c, t, "msi-only", false);
+    f->surrogate_host = ir_get_bool(c, t, "surrogate-host", false);
     f->feature = RP_V(ir_get_str(c, t, "feature", false, NULL));
     f->component_guid = RP_V(ir_get_str(c, t, "component-guid", false, NULL));
     if (f->component_guid.ptr && !ir_guid_ok(rp_ws(f->component_guid))) {

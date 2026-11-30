@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files இல் '{1}' (துவக்கி) இல்ல�
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: கோப்பு '{2}' DLL அல்ல"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: கோப்பு '{2}' DLL அல்ல"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] தன் இயக்கியை ஒருமுறை குறிக்கிறது: driver (ஒரு [odbc-driver]) அல்லது driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true க்கு Windows கட்டமைப்�
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false உடன் extra-files க்கு விளைவு இல்லை"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false உடன் surrogate-host க்கு விளைவு இல்லை"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" அல்லது \"delete\" ஆக இருக்க வேண்டும் ('{1}' கிடைத்தது)"

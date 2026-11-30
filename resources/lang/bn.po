@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files-এ '{1}' নেই (লঞ্চার)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: ফাইল '{2}' DLL নয়"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: ফাইল '{2}' DLL নয়"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] তার ড্রাইভার একবার নির্দেশ করে: driver (একটি [odbc-driver]) বা driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true-এর জন্য Windows বিল্ড 190
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false থাকলে extra-files-এর কোনো প্রভাব নেই"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false থাকলে surrogate-host-এর কোনো প্রভাব নেই"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files-কে \"ask\", \"keep\" বা \"delete\" হতে হবে ('{1}' পাওয়া গেছে)"

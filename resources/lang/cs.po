@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: ve files chybí '{1}' (spouštěč)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: soubor '{2}' není knihovna DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: soubor '{2}' není knihovna DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] určuje svůj ovladač jednou: driver (jeden [odbc-driver]) nebo driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true vyžaduje Windows sestavení 19041 nebo nověj�
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files nemá s preflight = false účinek"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host nemá s preflight = false účinek"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files musí být \"ask\", \"keep\" nebo \"delete\" (zadáno '{1}')"

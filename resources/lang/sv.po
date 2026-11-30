@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files har ingen '{1}' (startprogrammet)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: filen '{2}' är inte en DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: filen '{2}' är inte en DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] anger sin drivrutin en gång: driver (en [odbc-driver]) eller driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true kräver Windows-version 19041 eller senare: ang
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files har ingen effekt med preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host har ingen effekt med preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files måste vara \"ask\", \"keep\" eller \"delete\" (fick '{1}')"

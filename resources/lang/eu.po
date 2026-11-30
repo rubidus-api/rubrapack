@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files-ek ez du '{1}' (abiarazlea)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: '{2}' fitxategia ez da DLL bat"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: '{2}' fitxategia ez da DLL bat"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] bere kontrolatzailea behin izendatzen du: driver ([odbc-driver] bat) edo driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true-k Windows 19041 konpilazioa edo berriagoa behar
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files-ek ez du eraginik preflight = false-rekin"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host-ek ez du eraginik preflight = false-rekin"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" edo \"delete\" izan behar da ('{1}' jaso da)"

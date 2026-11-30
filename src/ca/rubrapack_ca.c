@@ -2844,6 +2844,75 @@ static UINT pre_other(MSIHANDLE h, bool silent, const wchar_t *product) {
     return rc;
 }
 
+// Whether `key` is one of the ';'-separated names of `list`.
+static bool in_list(const wchar_t *list, const wchar_t *key) {
+    size_t n = rp_wlen(key);
+    for (const wchar_t *p = list; n && *p;) {
+        const wchar_t *e = p;
+        while (*e && *e != L';') ++e;
+        if ((size_t)(e - p) == n && memcmp(p, key, n * sizeof *key) == 0) return true;
+        p = *e ? e + 1 : e;
+    }
+    return false;
+}
+
+enum { PRE_PROCS = 256 };
+
+// The processes Restart Manager finds for the files whose is_host is `want`; false when it could not
+// list them all (the caller then ends nothing).
+static bool pre_users_of(wchar_t **files, const bool *is_host, UINT nfiles, bool want, RM_PROCESS_INFO *procs, UINT *n) {
+    DWORD session = 0;
+    wchar_t key[CCH_RM_SESSION_KEY + 1] = L"";
+    *n = 0;
+    if (RmStartSession(&session, 0, key) != ERROR_SUCCESS) return false;
+    bool good = true;
+    UINT any = 0;
+    for (UINT i = 0; i < nfiles && good; ++i) {
+        if (is_host[i] != want) continue;
+        LPCWSTR one = files[i];
+        good = RmRegisterResources(session, 1, &one, 0, NULL, 0, NULL) == ERROR_SUCCESS;
+        ++any;
+    }
+    if (good && any) {
+        UINT needed = 0, have = PRE_PROCS;
+        DWORD reasons = 0;
+        good = RmGetList(session, &needed, &have, procs, &reasons) == ERROR_SUCCESS;
+        if (good) *n = have;
+    }
+    RmEndSession(session);
+    return good;
+}
+
+// surrogate-host: Windows keeps a thumbnail handler's DLL (or one the author names) loaded in a
+// dllhost.exe for a while after its use. Such a host is ended without a question when it holds no
+// other file of the product; it is never a program anyone could be asked to close.
+static void pre_end_hosts(MSIHANDLE h, wchar_t **files, const bool *is_host, UINT nfiles) {
+    static RM_PROCESS_INFO of_hosts[PRE_PROCS], of_rest[PRE_PROCS];
+    UINT nh = 0, nr = 0;
+    if (!pre_users_of(files, is_host, nfiles, true, of_hosts, &nh) || nh == 0) return;
+    if (!pre_users_of(files, is_host, nfiles, false, of_rest, &nr)) return;
+    for (UINT i = 0; i < nh; ++i) {
+        DWORD pid = of_hosts[i].Process.dwProcessId;
+        bool more = false;
+        for (UINT k = 0; k < nr && !more; ++k) more = of_rest[k].Process.dwProcessId == pid;
+        HANDLE p = more ? NULL : OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+        FILETIME born = { 0 }, x1, x2, x3;
+        wchar_t image[MAX_PATH];
+        image_name(pid, image);
+        if (!rp_wieq(image, L"dllhost.exe")) {
+            if (p) CloseHandle(p);
+            continue;
+        }
+        // The same process Restart Manager named, not a new one with its number.
+        bool same = p && GetProcessTimes(p, &born, &x1, &x2, &x3) && CompareFileTime(&born, &of_hosts[i].Process.ProcessStartTime) == 0;
+        BOOL ended = same && TerminateProcess(p, 0);
+        if (ended) WaitForSingleObject(p, 3000);
+        if (p) CloseHandle(p);
+        log_line(h, L"rubrapack: preflight: a COM surrogate (dllhost.exe, process %lu) %ls", (unsigned long)pid,
+                 more ? L"also holds other files of the product" : ended ? L"ended" : L"could not be ended");
+    }
+}
+
 __declspec(dllexport) UINT __stdcall RpPreflight(MSIHANDLE h) {
     wchar_t *product = get_property(h, L"ProductName"), *uilevel = get_property(h, L"UILevel");
     wchar_t *answer = get_property(h, L"RPCLOSE"), *dflt = get_property(h, L"RP_PREFLIGHT_CLOSE");
@@ -2882,9 +2951,12 @@ __declspec(dllexport) UINT __stdcall RpPreflight(MSIHANDLE h) {
     static wchar_t *files[MAX_FILES];
     static wchar_t menu_dll[MAX_PATH * 4];      // rubrapack's menu part among the product's files
     menu_dll[0] = 0;
+    static bool is_host[MAX_FILES];             // surrogate-host files (RP_PREFLIGHT_HOSTS), by files[]
+    wchar_t *hosts = get_property(h, L"RP_PREFLIGHT_HOSTS");
+    UINT nhosts = 0;
     UINT nfiles = 0;
     MSIHANDLE db = MsiGetActiveDatabase(h), view = 0, rec = 0;
-    if (db && MsiDatabaseOpenViewW(db, L"SELECT `File`.`FileName`, `Component`.`Directory_` FROM `File`, `Component` "
+    if (db && MsiDatabaseOpenViewW(db, L"SELECT `File`.`FileName`, `Component`.`Directory_`, `File`.`File` FROM `File`, `Component` "
                                        L"WHERE `File`.`Component_` = `Component`.`Component`", &view) == ERROR_SUCCESS &&
         MsiViewExecute(view, 0) == ERROR_SUCCESS) {
         static wchar_t fname[1024], dir[80], path[MAX_PATH * 4];
@@ -2903,6 +2975,10 @@ __declspec(dllexport) UINT __stdcall RpPreflight(MSIHANDLE h) {
                         wchar_t *copy = HeapAlloc(GetProcessHeap(), 0, n * sizeof *copy);
                         if (copy) {
                             memcpy(copy, path, n * sizeof *copy);
+                            wchar_t fkey[80];
+                            DWORD kn = 80;
+                            is_host[nfiles] = hosts && MsiRecordGetStringW(rec, 3, fkey, &kn) == ERROR_SUCCESS && in_list(hosts, fkey);
+                            if (is_host[nfiles]) ++nhosts;
                             files[nfiles++] = copy;
                         }
                     }
@@ -2962,6 +3038,8 @@ __declspec(dllexport) UINT __stdcall RpPreflight(MSIHANDLE h) {
             RmEndSession(session);
         }
     }
+    if (nhosts) pre_end_hosts(h, files, is_host, nfiles);
+    if (hosts) HeapFree(GetProcessHeap(), 0, hosts);
     if (nfiles) {
         DWORD session = 0;
         wchar_t key[CCH_RM_SESSION_KEY + 1] = L"";

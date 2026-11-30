@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: το files δεν έχει '{1}' (τον εκκινητή)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: το αρχείο '{2}' δεν είναι DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: το αρχείο '{2}' δεν είναι DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "το [odbc-source.{1}] ονομάζει το πρόγραμμα οδήγησής του μία φορά: driver (ένα [odbc-driver]) ή driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "το external-location = true χρειάζεται έκδοση Windows 
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "το extra-files δεν έχει αποτέλεσμα με preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "το surrogate-host δεν έχει αποτέλεσμα με preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "το extra-files πρέπει να είναι \"ask\", \"keep\" ή \"delete\" (δόθηκε '{1}')"

@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files tidak memiliki '{1}' (peluncur)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: berkas '{2}' bukan DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: berkas '{2}' bukan DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] menyebut drivernya sekali: driver (sebuah [odbc-driver]) atau driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true memerlukan build Windows 19041 atau yang lebih 
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files tidak berpengaruh dengan preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host tidak berpengaruh dengan preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files harus \"ask\", \"keep\" atau \"delete\" (didapat '{1}')"

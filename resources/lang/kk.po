@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files ішінде '{1}' жоқ (іске қосқыш)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: '{2}' файлы DLL емес"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: '{2}' файлы DLL емес"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] драйверін бір рет көрсетеді: driver (бір [odbc-driver]) не driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true үшін Windows 19041 немесе одан ж
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false болса, extra-files әсер етпейді"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false болса, surrogate-host әсер етпейді"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" немесе \"delete\" болуы керек ('{1}' алынды)"

@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files no té '{1}' (el llançador)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: el fitxer '{2}' no és una DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: el fitxer '{2}' no és una DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] anomena el seu controlador una vegada: driver (un [odbc-driver]) o driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true necessita la compilació 19041 de Windows o pos
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files no té cap efecte amb preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host no té cap efecte amb preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files ha de ser \"ask\", \"keep\" o \"delete\" (s'ha obtingut '{1}')"

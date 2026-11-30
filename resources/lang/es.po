@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files no tiene '{1}' (el iniciador)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: el archivo '{2}' no es una DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: el archivo '{2}' no es una DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] nombra su controlador una vez: driver (un [odbc-driver]) o driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true necesita la compilación 19041 de Windows o pos
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files no tiene efecto con preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host no tiene efecto con preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files debe ser \"ask\", \"keep\" o \"delete\" (se recibió '{1}')"

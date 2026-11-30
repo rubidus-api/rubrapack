@@ -697,6 +697,32 @@ void ir_class_checks(ctx_t *c) {
             }
         }
     }
+    // surrogate-host: the preflight ends a dllhost.exe that holds this DLL without a question. A DLL
+    // that serves a thumbnail handler has it by itself, unless the DLL also serves a class of a
+    // surrogate (surrogate, app-id) that is no thumbnail handler: that one may hold something.
+    for (size_t k = 0; k < ir->file_count; ++k) {
+        rp_ir_file_t *f = &ir->files[k];
+        if (f->surrogate_host) {
+            const char *n = f->name.ptr ? rp_cs(f->name) : "";
+            size_t l = strlen(n);
+            if (l < 4 || !rp_ascii_ieq(n + l - 4, ".dll")) ERR(c, f->pos, "RP1316", "[file.{}]: surrogate-host: file '{}' is not a DLL", proven_arg_cstr(rp_cs(f->id)), proven_arg_cstr(n));
+            if (ir->no_preflight) ERR(c, f->pos, "RP1316", "surrogate-host has no effect with preflight = false");
+            continue;
+        }
+        bool thumb = false, other = false;
+        for (size_t j = 0; j < ir->com_count; ++j) {
+            const rp_ir_com_t *x = &ir->coms[j];
+            if (x->exe || x->file.ptr == NULL || !RP_EQ(x->file, f->id)) continue;
+            bool is_thumb = false;
+            for (size_t h = 0; h < ir->handler_count && !is_thumb; ++h) {
+                const rp_ir_handler_t *y = &ir->handlers[h];
+                is_thumb = y->kind == RP_HANDLER_THUMBNAIL && y->clsid.ptr && x->clsid.ptr && RP_EQ(y->clsid, x->clsid);
+            }
+            thumb |= is_thumb;
+            other |= !is_thumb && (x->surrogate || x->app_id.ptr);
+        }
+        if (thumb && !other && !ir->no_preflight) f->surrogate_host = true;
+    }
     if (c->d->errors) return;       // a table with a missing key has NULL fields; the build fails anyway
     menu_values(c);
     for (size_t k = 0; k < ir->assoc_count && !c->nomem; ++k) {

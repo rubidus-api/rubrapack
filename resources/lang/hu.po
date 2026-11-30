@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: a files mappában nincs '{1}' (az indító)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: a(z) '{2}' fájl nem DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: a(z) '{2}' fájl nem DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] egyszer nevezi meg az illesztőprogramját: driver (egy [odbc-driver]) vagy driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "az external-location = true Windows 19041-es vagy újabb buildet igénye
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "az extra-files hatástalan, ha preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "az surrogate-host hatástalan, ha preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "az extra-files értéke \"ask\", \"keep\" vagy \"delete\" lehet (kapott: '{1}')"

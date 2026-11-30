@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files nima '{1}' (zaganjalnika)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: datoteka '{2}' ni knjižnica DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: datoteka '{2}' ni knjižnica DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] svoj gonilnik določi enkrat: driver (en [odbc-driver]) ali driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true potrebuje gradnjo Windows 19041 ali novejšo: n
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files nima učinka s preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host nima učinka s preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files mora biti \"ask\", \"keep\" ali \"delete\" (dobljeno '{1}')"

@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: files heeft geen '{1}' (het startprogramma)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: het bestand '{2}' is geen DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: het bestand '{2}' is geen DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] noemt zijn stuurprogramma één keer: driver (een [odbc-driver]) of driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true vereist Windows-build 19041 of later: stel [msi
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files heeft geen effect met preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host heeft geen effect met preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files moet \"ask\", \"keep\" of \"delete\" zijn (gekregen: '{1}')"

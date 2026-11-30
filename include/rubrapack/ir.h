@@ -56,6 +56,7 @@ typedef struct {
     uint16_t pe_machine;        // 0 when the file is not a PE program (checked in rp_ir_build)
     bool     pe_is_dll;
     bool     msi_only;          // msi-only = true: left out of an MSIX (RFC-0009 M6)
+    bool     surrogate_host;    // a dllhost.exe holding this DLL is ended by the preflight without a question
     proven_u8str_view_t feature;           // resolved (G2): never NULL
     proven_u8str_view_t component_guid;    // user-fixed GUID or NULL
     proven_u8str_view_t when;              // RFC-0013 A2: an MSI condition, or NULL

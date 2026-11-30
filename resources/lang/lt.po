@@ -1182,6 +1182,9 @@ msgstr "[msix-psf]: aplanke files nėra '{1}' (paleidiklio)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: failas '{2}' nėra DLL"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: failas '{2}' nėra DLL"
+
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] savo tvarkyklę nurodo vieną kartą: driver (vienas [odbc-driver]) arba driver-name"
 
@@ -1994,6 +1997,9 @@ msgstr "external-location = true reikia Windows 19041 ar naujesnio darinio: nust
 
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files neturi poveikio su preflight = false"
+
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host neturi poveikio su preflight = false"
 
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files turi būti \"ask\", \"keep\" arba \"delete\" (gauta '{1}')"
