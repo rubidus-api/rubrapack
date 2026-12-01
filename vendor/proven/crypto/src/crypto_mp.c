@@ -1,4 +1,8 @@
 #include "proven_internal_crypto.h"
+#if PROVEN_CRYPTO_MP_LIMB_BITS == 64 && !defined(PROVEN_FREESTANDING)
+#include "../platform/proven_sys_mp.h"
+#include <stdatomic.h>
+#endif
 
 /* Multi-precision modular arithmetic in Montgomery form. A limb is 64 bits where the compiler
  * has a 128-bit integer for the product of two and the target is a 64-bit one, and 32 bits
@@ -164,7 +168,53 @@ static void mp_mod_finish(proven_crypto_mp_mod_t *mod, bool top_limb_set) {
     proven_mem_wipe((proven_mem_mut_t){ .ptr = (proven_byte_t *)c, .size = sizeof c });
 }
 
+#if PROVEN_CRYPTO_MP_LIMB_BITS == 64 && !defined(PROVEN_FREESTANDING)
+#define MP_ROWS 1
+/* Whether the processor's row (proven_sys_mp.h) is there, asked once. A modulus of the curves'
+ * size gains nothing from it; the products of RSA and Diffie-Hellman are made of long rows. */
+static _Atomic int g_mp_rows;                /* 0 not asked, 1 no, 2 yes: every thread finds the same */
+static bool mp_rows(proven_size_t s) {
+    if (s < 16) return false;
+    int v = atomic_load_explicit(&g_mp_rows, memory_order_relaxed);
+    if (v == 0) { v = proven_sys_mp_available() ? 2 : 1; atomic_store_explicit(&g_mp_rows, v, memory_order_relaxed); }
+    return v == 2;
+}
+
+bool proven_crypto_mp_force_portable(bool on) {
+    const bool has = proven_sys_mp_available();
+    atomic_store_explicit(&g_mp_rows, has && !on ? 2 : 1, memory_order_relaxed);
+    return has;
+}
+
+/* t[0..2s) below n R reduced: m n added at each of the low s limbs, and one subtraction by mask. */
+static void mp_rows_reduce(const proven_crypto_mp_mod_t *mod, proven_limb_t *out, proven_limb_t *t) {
+    const proven_size_t s = mod->limbs;
+    proven_limb_t top = 0;
+    for (proven_size_t i = 0; i < s; ++i) {
+        const proven_limb_t c = proven_sys_mp_addmul(t + i, mod->n, s, t[i] * mod->n0inv);
+        const wide_t v = (wide_t)t[i + s] + c + top;
+        t[i + s] = (proven_limb_t)v;
+        top = (proven_limb_t)(v >> W);
+    }
+    proven_limb_t d[PROVEN_CRYPTO_MP_MAX];
+    const proven_limb_t borrow = proven_crypto_mp_sub_raw(d, t + s, mod->n, s);
+    proven_crypto_mp_select(out, d, t + s, mp_mask_from_bit(top | (borrow ^ 1u)), s);
+    proven_mem_wipe((proven_mem_mut_t){ .ptr = (proven_byte_t *)t, .size = 2 * s * sizeof t[0] });
+}
+#else
+bool proven_crypto_mp_force_portable(bool on) { (void)on; return false; }
+#endif
+
 void proven_crypto_mp_montmul(const proven_crypto_mp_mod_t *mod, proven_limb_t *out, const proven_limb_t *a, const proven_limb_t *b) {
+#if defined(MP_ROWS)
+    if (mp_rows(mod->limbs)) {
+        proven_limb_t p[2 * PROVEN_CRYPTO_MP_MAX];
+        for (proven_size_t i = 0; i < mod->limbs; ++i) p[i] = 0;
+        for (proven_size_t i = 0; i < mod->limbs; ++i) p[i + mod->limbs] = proven_sys_mp_addmul(p + i, a, mod->limbs, b[i]);
+        mp_rows_reduce(mod, out, p);
+        return;
+    }
+#endif
     const proven_size_t s = mod->limbs;
     const proven_limb_t *n = mod->n;
     const proven_limb_t n0inv = mod->n0inv;
@@ -206,8 +256,14 @@ void proven_crypto_mp_montsqr(const proven_crypto_mp_mod_t *mod, proven_limb_t *
     const proven_limb_t *n = mod->n;
     proven_limb_t t[2 * PROVEN_CRYPTO_MP_MAX];
     for (proven_size_t i = 0; i < 2 * s; ++i) t[i] = 0;
+#if defined(MP_ROWS)
+    const bool rows = mp_rows(s);
+#endif
     /* The products a_i a_j for i < j, each once. */
     for (proven_size_t i = 0; i + 1 < s; ++i) {
+#if defined(MP_ROWS)
+        if (rows) { t[i + s] = proven_sys_mp_addmul(t + 2 * i + 1, a + i + 1, s - i - 1, a[i]); continue; }
+#endif
         wide_t c = 0;
         const wide_t ai = a[i];
         PROVEN_MP_UNROLL
@@ -231,6 +287,9 @@ void proven_crypto_mp_montsqr(const proven_crypto_mp_mod_t *mod, proven_limb_t *
         t[2 * i + 1] = (proven_limb_t)v;
         c = v >> W;
     }
+#if defined(MP_ROWS)
+    if (rows) { mp_rows_reduce(mod, out, t); return; }
+#endif
     /* The reduction: m n added at each of the low s limbs makes it zero; what carries past the
      * top is kept in `top` and added at the next position. */
     proven_limb_t top = 0;

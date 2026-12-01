@@ -1,6 +1,7 @@
 #ifndef PROVEN_INTERNAL_HTTP_EVENT_H
 #define PROVEN_INTERNAL_HTTP_EVENT_H
 
+#include "proven/config.h"
 #include "proven/http_event.h"
 #include "proven/deflate.h"
 #include "proven_internal_http_coding.h"
@@ -70,6 +71,10 @@ proven_allocator_t proven_http_event_raw_allocator_(const proven_http_stream_t *
  * one queue, not two. 0 when the connection is gone. */
 [[nodiscard]]
 proven_size_t proven_http_event_raw_offer_(proven_http_stream_t *stream, proven_mem_view_t data);
+/* proven_http_event_raw_offer_ of several pieces in order (at most PROVEN_NET_VEC_WIDE_), in one
+ * gather write in the clear; the value counts across them. Through TLS only the first is offered. */
+[[nodiscard]]
+proven_size_t proven_http_event_raw_offerv_(proven_http_stream_t *stream, const proven_mem_view_t *parts, proven_size_t count);
 
 /* Ask for on_progress from the loop as soon as the socket is writable - which, with nothing
  * held, is at once. For an owner that has something to do that it may not do from inside the
@@ -116,6 +121,7 @@ typedef struct {
 #define EV_KIND_H1 0       /* a connection of the server's, speaking HTTP/1.1 or taken over */
 #define EV_KIND_H2 1       /* one stream of an HTTP/2 connection */
 #define EV_KIND_H3 2       /* one stream of an HTTP/3 connection */
+#define EV_GONE_KEPT 256   /* RFC-0060: finished streams a checked build keeps */
 
 struct proven_http_stream {
     proven_ev_head_t h;
@@ -189,6 +195,10 @@ void proven_ws_event_group_end_(proven_ws_group_t_ *group);
 struct proven_http_event_server {
     proven_loop_t *loop;
     proven_allocator_t alloc;
+#if PROVEN_HTTP_STREAM_CHECKS
+    void *gone[EV_GONE_KEPT];          /* RFC-0060: the last streams to end, a ring */
+    proven_size_t gone_at;
+#endif
     proven_http_event_server_config_t cfg;
     proven_ev_listener_t *listeners[EV_MAX_LISTENERS];
     proven_size_t listener_count;
@@ -287,6 +297,8 @@ proven_u32 proven_h2_conn_test_window_(const struct proven_h2_conn *conn, proven
 proven_u32 proven_http_event_h2_test_window_(proven_http_stream_t *stream);
 [[nodiscard]]
 proven_err_t proven_http_event_h2_respond_(proven_http_stream_t *stream, proven_u16 status, const proven_http_header_t *headers, proven_size_t header_count, proven_mem_view_t body);
+[[nodiscard]]
+proven_err_t proven_http_event_h2_respond_borrowed_(proven_http_stream_t *stream, proven_u16 status, const proven_http_header_t *headers, proven_size_t header_count, proven_mem_view_t body);
 void proven_http_event_h2_abort_(proven_http_stream_t *stream);
 void proven_http_event_h2_pause_(proven_http_stream_t *stream);
 void proven_http_event_h2_resume_(proven_http_stream_t *stream);
@@ -297,6 +309,17 @@ void *proven_http_event_h2_user_(const proven_http_stream_t *stream);
 proven_net_addr_t proven_http_event_h2_peer_(const proven_http_stream_t *stream);
 [[nodiscard]]
 proven_size_t proven_http_event_h2_buffered_(const proven_http_stream_t *stream);
+
+/* RFC-0060: a finished stream's struct, marked and kept a while instead of freed. Every public
+ * function asks EV_GONE first; compiled only in a checked build. */
+#if PROVEN_HTTP_STREAM_CHECKS
+#define EV_KIND_GONE 0xEE
+void proven_http_stream_gone_(proven_http_event_server_t *server, void *stream);
+bool proven_http_stream_is_gone_(const void *stream);          /* true after proven_panic */
+#define EV_GONE(stream, ...) do { if (proven_http_stream_is_gone_(stream)) return __VA_ARGS__; } while (0)
+#else
+#define EV_GONE(stream, ...) ((void)0)
+#endif
 
 #define PROVEN_HTTP_EVENT_IS_H2_(stream) (((const proven_ev_head_t *)(const void *)(stream))->kind == EV_KIND_H2)
 #define PROVEN_HTTP_EVENT_IS_H3_(stream) (((const proven_ev_head_t *)(const void *)(stream))->kind == EV_KIND_H3)

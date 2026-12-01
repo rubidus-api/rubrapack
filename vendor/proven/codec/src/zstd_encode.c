@@ -1092,7 +1092,7 @@ ZSTD_HOT proven_u32 row_hash(proven_zstd_encoder_t *z, const proven_byte_t *base
     const proven_u32 h = z->hc_pos[k] == i ? z->hc[k] : hash_at(base + i, bits, mls);
     if (i + 16 <= end) {
         const proven_u32 h8 = hash_at(base + i + 8, bits, mls);
-        const proven_size_t at = (proven_size_t)(h8 >> 8) << rowlog;
+        [[maybe_unused]] const proven_size_t at = (proven_size_t)(h8 >> 8) << rowlog;   /* unused where ZSTD_PREFETCH is nothing */
         ZSTD_PREFETCH(z->tags + at);
         ZSTD_PREFETCH(z->hash + at);
         z->hc[k] = h8;

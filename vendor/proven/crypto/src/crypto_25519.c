@@ -63,7 +63,22 @@ static void fe_sub(fe_t h, const fe_t f, const fe_t g) {
     fe_carry(h);
 }
 
-/* Five columns of up to 2^112 into a carried element. The fifth column has no term that was
+/* The same without the carry, for a result that is multiplied or squared next, or is what fe_sub
+ * or another of these takes from (never what it takes away: fe_sub_l's `g` must be carried, below
+ * 2p limb by limb). Carried limbs are below 2^51 + 2^14; a sum of two is below 2^52.1, a
+ * difference below 2^53, and a difference from a difference below 2^53.6. A product's columns are
+ * then at most 77 * 2^107.2 (four terms of 19 and one), which 128 bits hold, and the carry out of
+ * each column fits 64: the fifth column, without a 19, is below 2^110, so its carry's 19-fold is too. */
+static void fe_add_l(fe_t h, const fe_t f, const fe_t g) {
+    for (int i = 0; i < 5; ++i) h[i] = f[i] + g[i];
+}
+
+static void fe_sub_l(fe_t h, const fe_t f, const fe_t g) {
+    h[0] = f[0] + 0xfffffffffffdaull - g[0];
+    for (int i = 1; i < 5; ++i) h[i] = f[i] + 0xffffffffffffeull - g[i];
+}
+
+/* Five columns of up to 2^114 into a carried element. The fifth column has no term that was
  * multiplied by 19, which is what leaves room for 19 times its carry in a 64-bit word. */
 static void fe_reduce_wide(fe_t h, fe_wide_t t0, fe_wide_t t1, fe_wide_t t2, fe_wide_t t3, fe_wide_t t4) {
     t1 += (proven_u64)(t0 >> 51); t2 += (proven_u64)(t1 >> 51); t3 += (proven_u64)(t2 >> 51); t4 += (proven_u64)(t3 >> 51);
@@ -166,6 +181,10 @@ static void fe_sub(fe_t h, const fe_t f, const fe_t g) {
     for (int i = 1; i < 10; ++i) h[i] = f[i] + ((i & 1) ? 0x3fffffeu : 0x7fffffeu) - g[i];
     fe_carry(h);
 }
+
+/* Ten limbs have no room for a sum left uncarried: the same as fe_add and fe_sub. */
+static void fe_add_l(fe_t h, const fe_t f, const fe_t g) { fe_add(h, f, g); }
+static void fe_sub_l(fe_t h, const fe_t f, const fe_t g) { fe_sub(h, f, g); }
 
 static void fe_reduce_wide(fe_t h, proven_u64 t[19]) {
     for (int k = 18; k >= 10; --k) t[k - 10] += 19 * t[k];
@@ -306,15 +325,15 @@ bool proven_crypto_x25519(proven_byte_t out[32], const proven_byte_t scalar[32],
         swap ^= bit;
         fe_cswap(x2, x3, swap); fe_cswap(z2, z3, swap);
         swap = bit;
-        fe_add(a, x2, z2); fe_sq(aa, a);
-        fe_sub(b, x2, z2); fe_sq(bb, b);
-        fe_sub(e, aa, bb);
-        fe_add(c, x3, z3); fe_sub(d, x3, z3);
+        fe_add_l(a, x2, z2); fe_sq(aa, a);
+        fe_sub_l(b, x2, z2); fe_sq(bb, b);
+        fe_sub_l(e, aa, bb);
+        fe_add_l(c, x3, z3); fe_sub_l(d, x3, z3);
         fe_mul(da, d, a); fe_mul(cb, c, b);
-        fe_add(t, da, cb); fe_sq(x3, t);
-        fe_sub(t, da, cb); fe_sq(t, t); fe_mul(z3, x1, t);
+        fe_add_l(t, da, cb); fe_sq(x3, t);
+        fe_sub_l(t, da, cb); fe_sq(t, t); fe_mul(z3, x1, t);
         fe_mul(x2, aa, bb);
-        fe_mul_small(t, e, 121665); fe_add(t, aa, t); fe_mul(z2, e, t);
+        fe_mul_small(t, e, 121665); fe_add_l(t, aa, t); fe_mul(z2, e, t);
     }
     fe_cswap(x2, x3, swap); fe_cswap(z2, z3, swap);
     fe_invert(z2, z2);
@@ -329,11 +348,6 @@ bool proven_crypto_x25519(proven_byte_t out[32], const proven_byte_t scalar[32],
     bool nonzero = acc != 0;
     PROVEN_CT_PUBLIC(&nonzero, sizeof nonzero);
     return nonzero;
-}
-
-void proven_crypto_x25519_public(proven_byte_t out[32], const proven_byte_t scalar[32]) {
-    proven_byte_t base[32] = { 9 };
-    (void)proven_crypto_x25519(out, scalar, base);     /* never zero for the base point */
 }
 
 /* ---- Ed25519 ---- */
@@ -359,10 +373,10 @@ static void ge_double(proven_ge_t *r, const proven_ge_t *p) {
     fe_t a, b, c, e, f, g, h, t;
     fe_sq(a, p->x); fe_sq(b, p->y);
     fe_sq(c, p->z); fe_add(c, c, c);
-    fe_add(t, p->x, p->y); fe_sq(e, t); fe_sub(e, e, a); fe_sub(e, e, b);
-    fe_sub(g, b, a);
-    fe_sub(f, g, c);
-    fe_zero(t); fe_sub(h, t, a); fe_sub(h, h, b);
+    fe_add_l(t, p->x, p->y); fe_sq(e, t); fe_sub_l(e, e, a); fe_sub_l(e, e, b);
+    fe_sub_l(g, b, a);
+    fe_sub_l(f, g, c);
+    fe_zero(t); fe_sub_l(h, t, a); fe_sub_l(h, h, b);
     fe_mul(r->x, e, f); fe_mul(r->y, g, h); fe_mul(r->t, e, h); fe_mul(r->z, f, g);
 }
 
@@ -565,11 +579,11 @@ static void ge_niels_load(proven_ge_niels_t *n, const proven_byte_t e[64]) {
 /* p + q for q affine, seven multiplications; complete, like ge_add. `r` may be `p`. */
 static void ge_madd(proven_ge_t *r, const proven_ge_t *p, const proven_ge_niels_t *q) {
     fe_t a, b, c, d, e, f, g, h;
-    fe_sub(a, p->y, p->x); fe_mul(a, a, q->ymx);
-    fe_add(b, p->y, p->x); fe_mul(b, b, q->ypx);
+    fe_sub_l(a, p->y, p->x); fe_mul(a, a, q->ymx);
+    fe_add_l(b, p->y, p->x); fe_mul(b, b, q->ypx);
     fe_mul(c, p->t, q->xy2d);
-    fe_add(d, p->z, p->z);
-    fe_sub(e, b, a); fe_sub(f, d, c); fe_add(g, d, c); fe_add(h, b, a);
+    fe_add_l(d, p->z, p->z);
+    fe_sub_l(e, b, a); fe_sub_l(f, d, c); fe_add_l(g, d, c); fe_add_l(h, b, a);
     fe_mul(r->x, e, f); fe_mul(r->y, g, h); fe_mul(r->t, e, h); fe_mul(r->z, f, g);
 }
 
@@ -579,10 +593,10 @@ static void ge_double_xyz(proven_ge_t *r, const proven_ge_t *p) {
     fe_t a, b, c, e, f, g, h, t;
     fe_sq(a, p->x); fe_sq(b, p->y);
     fe_sq(c, p->z); fe_add(c, c, c);
-    fe_add(t, p->x, p->y); fe_sq(e, t); fe_sub(e, e, a); fe_sub(e, e, b);
-    fe_sub(g, b, a);
-    fe_sub(f, g, c);
-    fe_zero(t); fe_sub(h, t, a); fe_sub(h, h, b);
+    fe_add_l(t, p->x, p->y); fe_sq(e, t); fe_sub_l(e, e, a); fe_sub_l(e, e, b);
+    fe_sub_l(g, b, a);
+    fe_sub_l(f, g, c);
+    fe_zero(t); fe_sub_l(h, t, a); fe_sub_l(h, h, b);
     fe_mul(r->x, e, f); fe_mul(r->y, g, h); fe_mul(r->z, f, g);
 }
 
@@ -763,6 +777,28 @@ static void sc_tobytes(proven_byte_t out[32], const proven_crypto_limb_t a[SC_LI
 static void ed_expand(proven_byte_t h[64], const proven_byte_t seed[32]) {
     proven_sha512((proven_mem_view_t){ .ptr = seed, .size = 32 }, h);
     h[0] &= 248; h[31] &= 127; h[31] |= 64;
+}
+
+/* The base point u = 9 is Ed25519's B on the other form of the curve, u = (1 + y) / (1 - y): the
+ * comb's 51 doublings and 51 additions in place of the ladder's 255 steps. The clamped scalar,
+ * 8 m with m below 2^252, is no multiple of L (L is odd, and 8 L is above 2^255), so the point is
+ * not the neutral one and Z - Y is not 0. */
+void proven_crypto_x25519_public(proven_byte_t out[32], const proven_byte_t scalar[32]) {
+    proven_crypto_mp_mod_t l;
+    proven_byte_t k[32];
+    proven_crypto_limb_t a[SC_LIMBS];
+    proven_ge_t p;
+    fe_t n, d;
+    for (int i = 0; i < 32; ++i) k[i] = scalar[i];
+    k[0] &= 248; k[31] &= 127; k[31] |= 64;
+    (void)proven_crypto_mp_mod_init(&l, ED_L, sizeof ED_L);      /* a fixed odd modulus: cannot fail */
+    sc_reduce(&l, a, k, 32);                     /* the same point: B has order L */
+    ge_mul_base(&p, a, l.n);
+    fe_add(n, p.z, p.y); fe_sub(d, p.z, p.y);
+    fe_invert(d, d);
+    fe_mul(n, n, d);
+    fe_tobytes(out, n);
+    wipe(k, sizeof k); wipe(a, sizeof a); wipe(&p, sizeof p); wipe(n, sizeof n); wipe(d, sizeof d);
 }
 
 void proven_crypto_ed25519_public(proven_byte_t pub[32], const proven_byte_t seed[32]) {

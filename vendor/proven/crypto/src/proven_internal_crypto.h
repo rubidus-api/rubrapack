@@ -117,6 +117,10 @@ typedef struct {
     proven_crypto_limb_t rr[PROVEN_CRYPTO_MP_MAX]; /* R^2 mod n, R = 2^(limb bits * limbs) */
 } proven_crypto_mp_mod_t;
 
+/* For tests: the portable loops from now on, or the processor's rows (proven_sys_mp.h) again.
+ * Whether there are rows here. */
+bool proven_crypto_mp_force_portable(bool on);
+
 /* The modulus from big-endian bytes. False when it is even, below 3, or too large. */
 [[nodiscard]] bool proven_crypto_mp_mod_init(proven_crypto_mp_mod_t *mod, const proven_byte_t *be, proven_size_t len);
 /* The same for a SECRET modulus of exactly `len` bytes (8 or more): nothing but its oddness

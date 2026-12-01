@@ -1189,10 +1189,14 @@ proven_err_t proven_zstd_decode(proven_zstd_decoder_t *z, proven_mem_view_t in, 
 }
 
 proven_err_t proven_zstd_decode_all(proven_allocator_t alloc, proven_mem_view_t in, proven_mem_mut_t out, proven_size_t *written) {
+    return proven_zstd_decode_all_max(alloc, 0, in, out, written);
+}
+
+proven_err_t proven_zstd_decode_all_max(proven_allocator_t alloc, proven_u64 window_max, proven_mem_view_t in, proven_mem_mut_t out, proven_size_t *written) {
     if (written) *written = 0;
     if (!written || (in.size > 0 && !in.ptr) || (out.size > 0 && !out.ptr)) return PROVEN_ERR_INVALID_ARG;
     proven_zstd_decoder_t *z = NULL;
-    proven_err_t e = proven_zstd_decoder_create(alloc, 0, &z);
+    proven_err_t e = proven_zstd_decoder_create(alloc, window_max, &z);
     if (e != PROVEN_OK) return e;
     z->direct = true;
     proven_size_t ia = 0, oa = 0;

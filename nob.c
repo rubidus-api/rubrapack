@@ -149,6 +149,7 @@ static const char *const proven_sources[] = {
     "src/proven/u16str_view.c",
     "src/proven/u8str.c",
     "src/proven/utf.c",
+    "platform/proven_sys_crc.c",
     "platform/proven_sys_fs.c",
     "platform/proven_sys_io.c",
     "platform/proven_sys_mem.c",
@@ -176,6 +177,7 @@ static const char *const proven_sources[] = {
     "crypto/src/sign.c",
     "crypto/platform/proven_sys_aes.c",
     "crypto/platform/proven_sys_chacha.c",
+    "crypto/platform/proven_sys_mp.c",
     // proven_codec (codec/): only its CPU probe, which the vector AES and ChaCha20 ask.
     "codec/platform/proven_sys_cpu.c",
     // proven_net (v0.111.0 keeps the network library in net/): the TLS engine.

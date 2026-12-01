@@ -223,7 +223,7 @@ void ir_parse_package(ctx_t *c, const rp_ttable_t *t) {
         if (ir->no_preflight) ERR(c, ir_key_pos(t, "extra-files"), "RP1316", "extra-files has no effect with preflight = false");
         rp_mem_free(c->alloc, extra);
     }
-    // x46 (jamotong): an add-on names its main product; the main product's real removal removes the
+    // x46: an add-on names its main product; the main product's real removal removes the
     // add-ons through its cleanup task. MSI only.
     ir->parent = RP_V(ir_get_str(c, t, "parent", false, NULL));
     if (ir->parent.ptr && !ir_guid_ok(rp_ws(ir->parent))) {
@@ -235,7 +235,7 @@ void ir_parse_package(ctx_t *c, const rp_ttable_t *t) {
     if (ir->remove_addons && ir->no_cleanup) {
         ERR(c, ir_key_pos(t, "remove-addons"), "RP1314", "remove-addons needs the cleanup task: remove cleanup = false");
     }
-    // x47 (jamotong): products this package takes the place of - removed, any version, as it installs.
+    // x47: products this package takes the place of - removed, any version, as it installs.
     const rp_tkey_t *rk = ir_find_key(t, "replaces");
     if (rk && rk->val.kind != RP_TV_ARRAY) {
         ERR(c, rk->pos, "RP1306", "replaces is an array of upgrade codes, like [\"{{12345678-1234-1234-1234-123456789ABC}}\"]");
@@ -361,7 +361,7 @@ void ir_parse_feature(ctx_t *c, const rp_ttable_t *t, rp_ir_feature_t *f) {
     f->follow_parent = ir_get_bool(c, t, "follow-parent", false);
     if (f->follow_parent && f->parent.ptr == NULL) ERR(c, ir_key_pos(t, "follow-parent"), "RP1316", "follow-parent needs a parent");
     f->when = RP_V(ir_get_when(c, t));
-    // x48 (jamotong): off by default (level above 1), but on by default when the condition holds -
+    // x48: off by default (level above 1), but on by default when the condition holds -
     // a pack that was installed as a package of its own stays installed as this feature.
     f->default_when = RP_V(ir_get_cond(c, t, "default-when"));
     if (f->default_when.ptr && f->level <= 1) {

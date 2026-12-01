@@ -349,7 +349,7 @@ AES_TARGET static void ctr_rest(const proven_aes_keys_t *keys, int rounds, __m12
  * multiply use different execution units, so the two halves overlap instead of following each
  * other. Sealing hashes the group before (the one just written); opening hashes the group's
  * own ciphertext, read before its plaintext is stored over it. */
-AES_TARGET bool proven_sys_aes_gcm(const uint8_t *rk, int rounds, const uint8_t h[16], const uint8_t hpow[112], const uint8_t nonce[12],
+AES_TARGET __attribute__((always_inline)) static inline bool aes_gcm_pass(const uint8_t *rk, int rounds, const uint8_t h[16], const uint8_t hpow[112], const uint8_t nonce[12],
                                    const uint8_t *aad, size_t aad_len, const uint8_t *in, uint8_t *out, size_t len, bool decrypt, uint8_t tag[16]) {
     const __m128i rev = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
     proven_aes_keys_t keys;
@@ -371,6 +371,9 @@ AES_TARGET bool proven_sys_aes_gcm(const uint8_t *rk, int rounds, const uint8_t 
     while (len >= 16 * AES_WIDE) {
         const uint8_t *hsrc = decrypt ? in : prev;
         __m128i b[AES_WIDE], lo = _mm_setzero_si128(), hi = _mm_setzero_si128();
+#if !defined(__clang__)
+        __m128i mid = _mm_setzero_si128();
+#endif
         for (int i = 0; i < AES_WIDE; ++i) {
             b[i] = _mm_xor_si128(base, _mm_insert_epi32(_mm_setzero_si128(), (int)__builtin_bswap32(counter + (uint32_t)i), 3));
         }
@@ -378,13 +381,28 @@ AES_TARGET bool proven_sys_aes_gcm(const uint8_t *rk, int rounds, const uint8_t 
         for (int r = 1; r < rounds; ++r) {
             for (int i = 0; i < AES_WIDE; ++i) b[i] = _mm_aesenc_si128(b[i], keys.k[r]);
             if (hsrc && r <= AES_WIDE) {
-                __m128i x = _mm_shuffle_epi8(_mm_loadu_si128((const __m128i *)(hsrc + 16 * (r - 1))), rev), l, hh;
+                __m128i x = _mm_shuffle_epi8(_mm_loadu_si128((const __m128i *)(hsrc + 16 * (r - 1))), rev);
                 if (r == 1) x = _mm_xor_si128(x, y);
-                gf_product(x, hp[AES_WIDE - r], &l, &hh);
+                const __m128i g = hp[AES_WIDE - r];
+#if defined(__clang__)
+                __m128i l, hh;
+                gf_product(x, g, &l, &hh);
                 lo = _mm_xor_si128(lo, l);
                 hi = _mm_xor_si128(hi, hh);
+#else
+                /* The middle halves added up, and shifted once for the group. (clang spills here
+                 * and loses 14 %; its own order for gf_product is better.) */
+                lo = _mm_xor_si128(lo, _mm_clmulepi64_si128(x, g, 0x00));
+                hi = _mm_xor_si128(hi, _mm_clmulepi64_si128(x, g, 0x11));
+                mid = _mm_xor_si128(mid, _mm_clmulepi64_si128(x, g, 0x10));
+                mid = _mm_xor_si128(mid, _mm_clmulepi64_si128(x, g, 0x01));
+#endif
             }
         }
+#if !defined(__clang__)
+        lo = _mm_xor_si128(lo, _mm_slli_si128(mid, 8));
+        hi = _mm_xor_si128(hi, _mm_srli_si128(mid, 8));
+#endif
         if (hsrc) y = gf_reduce(lo, hi);
         for (int i = 0; i < AES_WIDE; ++i) {
             b[i] = _mm_aesenclast_si128(b[i], keys.k[rounds]);
@@ -407,6 +425,29 @@ AES_TARGET bool proven_sys_aes_gcm(const uint8_t *rk, int rounds, const uint8_t 
     aes_forget(hp, sizeof hp);
     aes_forget(block, sizeof block);
     return true;
+}
+
+/* The same pass twice: the three-operand (VEX) forms of the same instructions save the copies and
+ * a fifth of the cycles; they need AVX, which the first processors with AES did not have. */
+__attribute__((target("aes,pclmul,ssse3,sse4.1,avx")))
+static bool aes_gcm_avx(const uint8_t *rk, int rounds, const uint8_t h[16], const uint8_t hpow[112], const uint8_t nonce[12],
+                        const uint8_t *aad, size_t aad_len, const uint8_t *in, uint8_t *out, size_t len, bool decrypt, uint8_t tag[16]) {
+    return aes_gcm_pass(rk, rounds, h, hpow, nonce, aad, aad_len, in, out, len, decrypt, tag);
+}
+
+AES_TARGET static bool aes_gcm_sse(const uint8_t *rk, int rounds, const uint8_t h[16], const uint8_t hpow[112], const uint8_t nonce[12],
+                                   const uint8_t *aad, size_t aad_len, const uint8_t *in, uint8_t *out, size_t len, bool decrypt, uint8_t tag[16]) {
+    return aes_gcm_pass(rk, rounds, h, hpow, nonce, aad, aad_len, in, out, len, decrypt, tag);
+}
+
+bool proven_sys_aes_gcm(const uint8_t *rk, int rounds, const uint8_t h[16], const uint8_t hpow[112], const uint8_t nonce[12],
+                        const uint8_t *aad, size_t aad_len, const uint8_t *in, uint8_t *out, size_t len, bool decrypt, uint8_t tag[16]) {
+#if defined(PROVEN_SYS_AES_NO_AVX)                          /* a test build that wants the other */
+    const bool avx = false;
+#else
+    const bool avx = __builtin_cpu_supports("avx");         /* the OS's part included; read from what the runtime found at start */
+#endif
+    return (avx ? aes_gcm_avx : aes_gcm_sse)(rk, rounds, h, hpow, nonce, aad, aad_len, in, out, len, decrypt, tag);
 }
 
 /* The inverse cipher in the form the instructions want: the round keys in reverse, the

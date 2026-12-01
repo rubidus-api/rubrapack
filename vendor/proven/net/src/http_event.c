@@ -10,6 +10,7 @@
 #include "proven_internal_tls.h"
 #include "proven_internal_quic_net.h"
 #include "proven/random.h"
+#include "proven/panic.h"
 
 /*
  * The event-driven HTTP/1.1 server.
@@ -94,6 +95,21 @@ static const proven_loop_sock_fns_t ev_sock_fns = { .received = ev_sock_received
  * connection taken over by another protocol before an offer takes nothing more. */
 #define EV_OFFER_HOLD ((proven_size_t)32 * 1024)
 
+#if PROVEN_HTTP_STREAM_CHECKS
+void proven_http_stream_gone_(proven_http_event_server_t *server, void *stream) {
+    ((proven_ev_head_t *)stream)->kind = EV_KIND_GONE;
+    void **at = &server->gone[server->gone_at++ % EV_GONE_KEPT];
+    if (*at) server->alloc.free_fn(server->alloc.ctx, *at);
+    *at = stream;
+}
+
+bool proven_http_stream_is_gone_(const void *stream) {
+    if (!stream || ((const proven_ev_head_t *)stream)->kind != EV_KIND_GONE) return false;
+    proven_panic("proven_http_stream_t used after on_done");
+    return true;
+}
+#endif
+
 static void ev_enter(proven_http_stream_t *c) { c->h.depth++; }
 
 static void ev_server_free(proven_http_event_server_t *s);
@@ -120,7 +136,11 @@ static void ev_free(proven_http_stream_t *c) {
     buf_release(s, &c->stash);
     buf_release(s, &c->out);
     const bool was_attached = c->attached;
+#if PROVEN_HTTP_STREAM_CHECKS
+    proven_http_stream_gone_(s, c);
+#else
     s->alloc.free_fn(s->alloc.ctx, c);
+#endif
     if (was_attached) ev_ended(s);
 }
 
@@ -1153,6 +1173,9 @@ void proven_http_event_server_destroy(proven_http_event_server_t *s) {
 
 static void ev_server_free(proven_http_event_server_t *s) {
     proven_allocator_t a = s->alloc;
+#if PROVEN_HTTP_STREAM_CHECKS
+    for (proven_size_t i = 0; i < EV_GONE_KEPT; ++i) if (s->gone[i]) a.free_fn(a.ctx, s->gone[i]);
+#endif
     a.free_fn(a.ctx, s);
 }
 
@@ -1260,6 +1283,7 @@ static void ev_compress_plan(const proven_http_stream_t *c, proven_u16 status, c
 }
 
 void proven_http_stream_compress(proven_http_stream_t *c) {
+    EV_GONE(c, );
     if (c && PROVEN_HTTP_EVENT_IS_H2_(c)) { proven_http_event_h2_compress_(c); return; }
 #if !defined(PROVEN_NO_HTTP3)
     if (c && PROVEN_HTTP_EVENT_IS_H3_(c)) { proven_http_event_h3_compress_(c); return; }
@@ -1269,6 +1293,7 @@ void proven_http_stream_compress(proven_http_stream_t *c) {
 
 proven_err_t proven_http_stream_begin(proven_http_stream_t *c, proven_u16 status,
                                       const proven_http_header_t *headers, proven_size_t header_count, proven_u64 content_length) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
     if (!c) return PROVEN_ERR_INVALID_ARG;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_begin_(c, status, headers, header_count, content_length);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1339,6 +1364,7 @@ static bool ev_zip(proven_http_stream_t *c, const proven_byte_t *p, proven_size_
 }
 
 proven_result_size_t proven_http_stream_write(proven_http_stream_t *c, proven_mem_view_t data) {
+    EV_GONE(c, (proven_result_size_t){ .err = PROVEN_ERR_INVALID_STATE, .value = 0 });
     if (!c || (data.size > 0 && !data.ptr)) return (proven_result_size_t){ .err = PROVEN_ERR_INVALID_ARG, .value = 0 };
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_write_(c, data);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1395,6 +1421,7 @@ proven_result_size_t proven_http_stream_write(proven_http_stream_t *c, proven_me
 }
 
 proven_err_t proven_http_stream_flush(proven_http_stream_t *c) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
     if (!c) return PROVEN_ERR_INVALID_ARG;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_flush_(c);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1456,6 +1483,7 @@ static proven_err_t ev_end(proven_http_stream_t *c, const proven_http_header_t *
 }
 
 proven_err_t proven_http_stream_end(proven_http_stream_t *c) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
     if (!c) return PROVEN_ERR_INVALID_ARG;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_end_(c, (void *)0, 0);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1465,6 +1493,7 @@ proven_err_t proven_http_stream_end(proven_http_stream_t *c) {
 }
 
 proven_err_t proven_http_stream_end_trailers(proven_http_stream_t *c, const proven_http_header_t *fields, proven_size_t count) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
     if (!c || count == 0 || !fields) return PROVEN_ERR_INVALID_ARG;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_end_(c, fields, count);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1474,6 +1503,7 @@ proven_err_t proven_http_stream_end_trailers(proven_http_stream_t *c, const prov
 }
 
 proven_err_t proven_http_stream_trailers(const proven_http_stream_t *c, proven_http_header_t *fields, proven_size_t cap, proven_size_t *count) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
     if (count) *count = 0;
     if (!c || !count || (cap > 0 && !fields)) return PROVEN_ERR_INVALID_ARG;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_trailers_(c, fields, cap, count);
@@ -1483,8 +1513,19 @@ proven_err_t proven_http_stream_trailers(const proven_http_stream_t *c, proven_h
     return proven_http_body_trailers(&c->body, fields, cap, count);    /* PROVEN_ERR_INVALID_STATE before the body's end */
 }
 
+proven_err_t proven_http_stream_respond_borrowed(proven_http_stream_t *c, proven_u16 status,
+                                                 const proven_http_header_t *headers, proven_size_t header_count, proven_mem_view_t body) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
+    if (!c || (body.size > 0 && !body.ptr)) return PROVEN_ERR_INVALID_ARG;
+    /* Only HTTP/2 in the clear sends from the caller's memory; the others copy, which keeps
+     * the promise too (the body is not read after on_done). */
+    if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_respond_borrowed_(c, status, headers, header_count, body);
+    return proven_http_stream_respond(c, status, headers, header_count, body);
+}
+
 proven_err_t proven_http_stream_respond(proven_http_stream_t *c, proven_u16 status,
                                         const proven_http_header_t *headers, proven_size_t header_count, proven_mem_view_t body) {
+    EV_GONE(c, PROVEN_ERR_INVALID_STATE);
     if (!c || (body.size > 0 && !body.ptr)) return PROVEN_ERR_INVALID_ARG;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_respond_(c, status, headers, header_count, body);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1531,6 +1572,7 @@ proven_err_t proven_http_stream_respond(proven_http_stream_t *c, proven_u16 stat
 }
 
 void proven_http_stream_abort(proven_http_stream_t *c) {
+    EV_GONE(c, );
     if (!c) return;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) { proven_http_event_h2_abort_(c); return; }
 #if !defined(PROVEN_NO_HTTP3)
@@ -1543,6 +1585,7 @@ void proven_http_stream_abort(proven_http_stream_t *c) {
 }
 
 void proven_http_stream_pause(proven_http_stream_t *c) {
+    EV_GONE(c, );
     if (!c) return;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) { proven_http_event_h2_pause_(c); return; }
 #if !defined(PROVEN_NO_HTTP3)
@@ -1557,6 +1600,7 @@ void proven_http_stream_pause(proven_http_stream_t *c) {
 }
 
 void proven_http_stream_resume(proven_http_stream_t *c) {
+    EV_GONE(c, );
     if (!c) return;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) { proven_http_event_h2_resume_(c); return; }
 #if !defined(PROVEN_NO_HTTP3)
@@ -1572,6 +1616,7 @@ void proven_http_stream_resume(proven_http_stream_t *c) {
 }
 
 void proven_http_stream_set_user(proven_http_stream_t *c, void *user) {
+    EV_GONE(c, );
     if (!c) return;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) { proven_http_event_h2_set_user_(c, user); return; }
 #if !defined(PROVEN_NO_HTTP3)
@@ -1581,6 +1626,7 @@ void proven_http_stream_set_user(proven_http_stream_t *c, void *user) {
 }
 
 void *proven_http_stream_user(const proven_http_stream_t *c) {
+    EV_GONE(c, (void *)0);
     if (!c) return (void *)0;
 #if !defined(PROVEN_NO_HTTP3)
     if (PROVEN_HTTP_EVENT_IS_H3_(c)) return proven_http_event_h3_user_(c);
@@ -1589,6 +1635,7 @@ void *proven_http_stream_user(const proven_http_stream_t *c) {
 }
 
 proven_net_addr_t proven_http_stream_peer(const proven_http_stream_t *c) {
+    EV_GONE(c, (proven_net_addr_t){ 0 });
 #if !defined(PROVEN_NO_HTTP3)
     if (PROVEN_HTTP_EVENT_IS_H3_(c)) return proven_http_event_h3_peer_(c);
 #endif
@@ -1596,6 +1643,7 @@ proven_net_addr_t proven_http_stream_peer(const proven_http_stream_t *c) {
 }
 
 proven_size_t proven_http_stream_buffered(const proven_http_stream_t *c) {
+    EV_GONE(c, 0);
     if (!c) return 0;
     if (PROVEN_HTTP_EVENT_IS_H2_(c)) return proven_http_event_h2_buffered_(c);
 #if !defined(PROVEN_NO_HTTP3)
@@ -1605,10 +1653,12 @@ proven_size_t proven_http_stream_buffered(const proven_http_stream_t *c) {
 }
 
 int proven_http_stream_protocol(const proven_http_stream_t *c) {
+    EV_GONE(c, 1);
     return !c ? 1 : PROVEN_HTTP_EVENT_IS_H2_(c) ? 2 : PROVEN_HTTP_EVENT_IS_H3_(c) ? 3 : 1;
 }
 
 bool proven_http_stream_early(const proven_http_stream_t *c) {
+    EV_GONE(c, false);
     if (!c) return false;
 #if !defined(PROVEN_NO_HTTP3)
     if (PROVEN_HTTP_EVENT_IS_H3_(c)) return proven_http_event_h3_early_(c);
@@ -1718,16 +1768,32 @@ void proven_http_event_raw_again_(proven_http_stream_t *c) {
 }
 
 proven_size_t proven_http_event_raw_offer_(proven_http_stream_t *c, proven_mem_view_t data) {
+    return proven_http_event_raw_offerv_(c, &data, 1);
+}
+
+proven_size_t proven_http_event_raw_offerv_(proven_http_stream_t *c, const proven_mem_view_t *parts, proven_size_t count) {
     if (!c || c->dead || c->h.state != EV_RAW) return 0;
     proven_size_t taken = 0;
+    /* Through TLS one piece at a time (each is sealed into records of its own): its owner lends
+     * nothing, so its output is one piece. */
+    if (c->tls && count > 1) count = 1;
+    proven_size_t total = 0;
+    for (proven_size_t i = 0; i < count; i++) total += parts[i].size;
+    const proven_mem_view_t data = count > 0 ? parts[0] : (proven_mem_view_t){ .ptr = (void *)0, .size = 0 };
     ev_enter(c);
-    /* Taken while the loop holds less than EV_OFFER_HOLD for the connection: straight to the
-     * socket when nothing waits, the rest held by the loop; the owner keeps what is refused. */
+    /* Taken while the loop holds less than EV_OFFER_HOLD for the connection. In the clear, all
+     * of it is offered to the socket when nothing waits, and of what the socket does not take
+     * the loop holds what is left under EV_OFFER_HOLD: the bound is on what is held, not on what
+     * is written (32 KiB a write was 33 sends a 1 MiB response). The owner keeps what is refused. */
     const proven_size_t held = ev_buffered(c);
-    if (data.size > 0 && held < EV_OFFER_HOLD) {
+    if (total > 0 && held < EV_OFFER_HOLD) {
         proven_size_t n = EV_OFFER_HOLD - held;
-        if (n > data.size) n = data.size;
-        if (c->tls) {
+        if (!c->tls) {
+            const proven_result_size_t w = proven_loop_send_some_v_(c->h.server->loop, &c->lsock, parts, count, n);
+            if (w.err != PROVEN_OK) ev_kill(c, w.err == PROVEN_ERR_NOMEM ? PROVEN_ERR_NOMEM : PROVEN_ERR_RESET);
+            else taken = w.value;
+        } else {
+            if (n > data.size) n = data.size;
             /* Sealed into the loop's chunks; a CBC suite through the engine, a record's worth at a time. */
             bool fallback = false;
             if (ev_flush(c) && ev_seal(c, data.ptr, n, &taken, &fallback) && fallback) {
@@ -1740,12 +1806,10 @@ proven_size_t proven_http_event_raw_offer_(proven_http_stream_t *c, proven_mem_v
             /* What was sealed leaves now: an owner that offers a last frame and then lets go of
              * the connection in the same callback still has it delivered. */
             if (!c->dead) proven_loop_flush_(c->h.server->loop, &c->lsock);
-        } else if (ev_put(c, data.ptr, n)) {
-            taken = n;
         }
     }
     if (c->dead) taken = 0;
-    else { c->raw_more = taken < data.size; ev_watch(c); }
+    else { c->raw_more = taken < total; ev_watch(c); }
     ev_leave(c);
     return taken;
 }

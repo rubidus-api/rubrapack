@@ -323,8 +323,12 @@ static void s_enter(proven_h3s_t *s) { s->h.depth++; }
 
 static void s_leave(proven_h3s_t *s) {
     if (--s->h.depth > 0 || !s->dead) return;
+#if PROVEN_HTTP_STREAM_CHECKS
+    proven_http_stream_gone_(s->h.server, s);
+#else
     proven_allocator_t a = s->h.server->alloc;
     a.free_fn(a.ctx, s);
+#endif
 }
 
 static void d_unlist(h3d_t *d) {

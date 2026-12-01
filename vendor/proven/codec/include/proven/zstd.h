@@ -141,6 +141,20 @@ proven_err_t proven_zstd_decode(proven_zstd_decoder_t *z, proven_mem_view_t in, 
 [[nodiscard]]
 proven_err_t proven_zstd_decode_all(proven_allocator_t alloc, proven_mem_view_t in, proven_mem_mut_t out, proven_size_t *written);
 
+/**
+ * @brief proven_zstd_decode_all with a window limit of the caller's.
+ *
+ * For frames whose window is above the default limit, such as those of levels 20 to 22. The
+ * limit bounds the memory a frame can make the call hold; a frame that states its size and
+ * fits in `out` holds no window, but its window is still held to the limit.
+ *
+ * @param window_max  As proven_zstd_decoder_create's: 0 for PROVEN_ZSTD_WINDOW_DEFAULT.
+ * @return As proven_zstd_decode_all; PROVEN_ERR_INVALID_ARG also for a `window_max` that
+ *         proven_zstd_decoder_create refuses.
+ */
+[[nodiscard]]
+proven_err_t proven_zstd_decode_all_max(proven_allocator_t alloc, proven_u64 window_max, proven_mem_view_t in, proven_mem_mut_t out, proven_size_t *written);
+
 // -----------------------------------------------------------------------------
 // Compression
 // -----------------------------------------------------------------------------

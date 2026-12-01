@@ -6,6 +6,13 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.66.1] - 2026-12-01
+
+### Changed
+
+- **proven_c_lib v0.125.0** (was v0.119.3), the same results: its RSA, X25519, Ed25519 and AES-GCM are faster on recent processors. Packages are byte for byte those of 0.66.0, but for the x86 helper parts, which are compiled from the new sources.
+- **The web edition's language switch** opens the same chapter in the other language (it opened that language's first page).
+
 ## [0.66.0] - 2026-11-30
 
 ### Added

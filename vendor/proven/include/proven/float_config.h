@@ -19,6 +19,18 @@
 #endif
 
 /*
+ * PROVEN_FLOAT_DECIMAL_SMALL=1 leaves out the fast paths of decimal conversion (Grisu3 when
+ * printing the shortest form, Eisel-Lemire when parsing) and their tables. The exact big-integer
+ * path that stands behind them answers instead: the same digits and the same bits, slower. It is
+ * a setting of the library's build, and every translation unit of the library takes the same.
+ * With it a call that the fast paths used to answer needs the exact path's stack, and its answer
+ * depends on PROVEN_FLOAT_BIGINT_LIMBS being large enough; the default is.
+ */
+#ifndef PROVEN_FLOAT_DECIMAL_SMALL
+#define PROVEN_FLOAT_DECIMAL_SMALL 0
+#endif
+
+/*
  * PROVEN_FLOAT_BIGINT_LIMBS sets the capacity, in 64-bit limbs, of the internal
  * big integer used by the exact decimal-to-binary64 fallback and by the bigint
  * division helper (proven_float_bigint_divmod_u64). It is the dominant factor in
