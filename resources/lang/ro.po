@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 8\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialoguri {6}{7}\n  1 nume, producător, versiune, arhitectură     2 folder de instalare, pentru cine\n  3 dialoguri, licență, limbi                   4 părți opționale\n  5 comenzi rapide                              6 fișiere: potrivire cu folderul programului\n  7 orice cheie                                 v vizualizare   l lint   s salvare   q ieșire\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nMesaje cu acest cod (* ține locul unui nume sau al unei valori):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nRezultatele merg la stdout, diagnosticele la stderr.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nCe trebuie făcut: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} nu mai există, dar o comandă rapidă îl deschide: modificați mai întâi comenzile rapide (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  acolo sunt {1} fișiere și {2} foldere\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialoguri {6}{7}\n  1 nume, producător, versiune, arhitectură     2 folder de instalare, pentru cine\n  3 dialoguri, licență, limbi                   4 părți opționale\n  5 comenzi rapide                              6 fișiere: potrivire cu folderul programului\n  7 orice cheie                                 v vizualizare   l lint   s salvare   q ieșire\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s sau q\n"
@@ -90,6 +84,12 @@ msgstr "  prea lung; încă o dată, vă rog\n"
 msgid "  y or n\n"
 msgstr "  y sau n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  acolo sunt {1} fișiere și {2} foldere\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} nu mai există, dar o comandă rapidă îl deschide: modificați mai întâi comenzile rapide (5)\n"
+
 msgid " (changed)"
 msgstr " (modificat)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) este un {2}: poate începe o cale sau ține locul unei valori pe 
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) nu este un folder de la care poate începe o cale (un ID dir, sau ProgramFiles, LOCALAPPDATA, ProgramData ... - vedeți Paths în manual){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  structură:    {2}\n  rezumat:      {3}\n  semnătură:    {4}\n  lanț:         {5}{6}{7}\n  revocare:     neverificată\n  marcaj de timp: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: variabila nu este setată"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' nu este un control al acestui dialog"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' nu este în {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': textul licenței are nevoie de numele englezesc al fontului, așa că apare în fontul propriu al limbii; scrieți numele englezesc (de exemplu \"Malgun Gothic\") pentru a folosi acest font și acolo"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' trebuie să fie un folder"
-
-msgid "{} component, but the package platform is {}"
-msgstr "componentă {1}, dar platforma pachetului este {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} nu aparține de kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} nu aparține de kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} conține LANGID-uri (1..65535), de exemplu 1041"
-
-msgid "{} holds strings"
-msgstr "{1} conține șiruri"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} are între {2} și {3} caractere"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} este o listă de texte \"Cheie=Valoare\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} este o listă de texte, de exemplu [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} este un nume de font de 1 până la 31 de caractere, de exemplu \"Segoe UI\" (primit {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} este o condiție MSI cu ghilimele închise și paranteze echilibrate"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} este un tablou de șiruri, câte unul pe valoare"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} este pentru pachete MSI: un MSIX nu este eliminat de msiexec"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} nu mai există. Eliminați [file.{2}]?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} are peste 240 de caractere"
-
-msgid "{} is new. Add it?"
-msgstr "{1} este nou. Îl adăugați?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} nu este un GUID în format registry"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} nu este un cod pe care îl folosește acest rubrapack{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} trebuie să fie \"file:<ID>\" și să numească un [file.*] al acestui pachet"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} trebuie să aibă între {2} și {3} litere, cifre, '.' sau '-' și să nu înceapă cu '.' (primit '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} trebuie să fie un GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} trebuie să fie un GUID ca {12345678-...} (primit '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} trebuie să fie o adresă http:// sau https:// (primit '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} trebuie să fie o adresă https://, http:// sau file://, ori o cale \\\\server\\share (primit '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} trebuie să difere de upgrade-code (o familie de actualizare pe arhitectură)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} necesită versiunea Windows {2} sau ulterioară: setați [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} necesită resources/bin/rubrapack_ca-{2}.dll, fără de care a fost construit acest rubrapack"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA neverificat (dați --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA de încredere"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA nu este de încredere - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} nu mai există sau este gol. Eliminați [files.{3}] și [dir.{4}]?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ este un folder nou. Îl adăugați?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: {2} erori{-3}, {4} avertismente{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: {2} erori{-3}, {4} avertismente{-5} (față de {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} fișiere, {3} octeți\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} fișiere, {3} erori, 0 avertismente\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: încă {2} diagnostice neafișate\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' nu este un program (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' nu este o acțiune standard pe care o plasează rubrapack"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: fișierul '{2}' nu este un [file.*] al acestui pachet"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: fișierul '{2}' nu este un program (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' nu este închis (scrieți '$$(' pentru textul '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' este limba proprie a pachetului ({2}); dați acel text fără sufix"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' face ca Windows Installer să scrie un șir multiplu; folosiți type = \"multi\" și un tablou"
+
+msgid "'_' in numbers is not supported"
+msgstr "'_' în numere nu este acceptat"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' primește cel mult un nume de comandă"
+
+msgid "'version' takes no arguments"
+msgstr "'version' nu primește argumente"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' există deja; este lăsat așa cum este"
@@ -414,18 +288,6 @@ msgstr "'{1}' nu numește transformări (proprietatea rezumat 8): nu este un pat
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' începe cu un folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' are {4}; nu s-a extras nimic"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} intrări, mai mult decât limita {3} (--limit-entries); nu s-a extras nimic"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' și '{3}' ar fi aceeași cale în Windows; nu s-a extras nimic"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': fișierul '{2}' nu corespunde cu MsiFileHash-ul său"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': fișierul '{2}' nu are componentă sau director"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': fișierul '{2}' are {3} octeți, tabelul File spune {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': fișierul '{2}' nu este în cabinet-ul '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': fișierul '{2}' are {3} octeți, tabelul File spune {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': cabinet-urile sale externe nu sunt acoperite de semnătură (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': marcaj de timp de la {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': transformarea '{2}' nu poate fi citită față de '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' este limba proprie a pachetului ({2}); dați acel text fără sufix"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' face ca Windows Installer să scrie un șir multiplu; folosiți type = \"multi\" și un tablou"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' are {4}; nu s-a extras nimic"
 
-msgid "'_' in numbers is not supported"
-msgstr "'_' în numere nu este acceptat"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} intrări, mai mult decât limita {3} (--limit-entries); nu s-a extras nimic"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' primește cel mult un nume de comandă"
-
-msgid "'version' takes no arguments"
-msgstr "'version' nu primește argumente"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs este pentru .msi"
@@ -549,14 +408,14 @@ msgstr "--key-store este un depozit de certificate Windows; în alte părți fol
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store primește amprenta SHA-1 a certificatului (40 de cifre hexazecimale)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: nu există o astfel de limbă (încorporate: {2}; alta are nevoie de pachetul ei de limbă, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (sau RUBRAPACK_LANG) alege limba acestor texte: {1} sau o limbă cu pachet de limbă.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang are nevoie de o limbă, de exemplu en sau ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: nu există o astfel de limbă (încorporate: {2}; alta are nevoie de pachetul ei de limbă, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages are nevoie de dialoguri: dați și --ui"
@@ -579,14 +438,14 @@ msgstr "--previous compară două pachete .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: certificatele rădăcină ale sistemului de operare nu pot fi citite"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target primește msi sau msix (primit '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} nu corespunde ieșirii '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} nu este implementat (msi sau msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target primește msi sau msix (primit '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots și --proxy merg cu --timestamp"
@@ -609,14 +468,14 @@ msgstr "--winget are nevoie de un tabel [winget]: identifier, installer-url, lic
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget are nevoie de pachet într-un singur fișier: winget descarcă unul, deci nu cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D are nevoie de NUME=VALOARE (primit '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} este dat de două ori"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' este un nume Windows; dați variabilei alt nume"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D are nevoie de NUME=VALOARE (primit '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i cere fiecare răspuns; dați fie -i, fie opțiunile"
@@ -792,11 +651,11 @@ msgstr "Subsetul TOML"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "Fișierele UTF-16 big-endian nu sunt acceptate; salvați ca UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} diferă de cel al versiunii anterioare {2}: acest pachet nu o înlocuiește"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode nu este un GUID în format registry"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} diferă de cel al versiunii anterioare {2}: acest pachet nu o înlocuiește"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Valoare (text, un număr, true/false, [\"a\", \"b\"]; - elimină cheia)"
@@ -821,30 +680,6 @@ msgstr "Windows nu a spus ce este instalat pentru '{1}'"
 
 msgid "Windows name"
 msgstr "nume Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] are nevoie de '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] nu poate intra într-un modul de îmbinare; îl are pachetul care îl îmbină"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] nu este încă acceptat (planificat pentru {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] nu poate intra într-un MSIX; adăugați msi-only = true pentru a construi MSIX-ul fără el"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] se află în AppData sau LocalAppData al utilizatorului: un pachet dual instalat pentru toți utilizatorii îl pune doar în profilul utilizatorului care instalează"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: un ID într-un modul de îmbinare are cel mult 35 de caractere (i se adaugă GUID-ul modulului)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] are nevoie de un ID: scrieți [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] nu primește un ID: scrieți [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml nu are </Types>"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] rulează un fișier al acestui pachet înainte de InstallFi
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] rulează un lucru: run (un exe), dll (o DLL instalată) sau binary (o DLL din pachet); sau do și undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} este pentru o singură acțiune, nu pentru o pereche do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: o acțiune amânată care rulează un fișier instalat trebuie să fie după InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data este pentru o acțiune amânată, commit sau rollback
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry este funcția unei DLL; run ia args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} este pentru o singură acțiune, nu pentru o pereche do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: args pentru un MSIX trebuie să fie text simplu (fără [...] completate la instalare)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: sursa sa trebuie să fie un fișier care intră în pachet"
 msgid "[define] values must be strings"
 msgstr "Valorile [define] trebuie să fie șiruri"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] are nevoie de '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] are nevoie de image"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] are nevoie de 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] are nevoie de 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] are {2} controale; cel mult 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] are nevoie de '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] nu are [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] are {2} controale; cel mult 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] este plasat după el însuși prin alte dialoguri"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] este deja în folderul programului său; isolate-for este pen
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] se află în profilul utilizatorului și are component-guid: calea cheie rămâne fișierul, unde regulile Windows cer o valoare HKCU (ICE38); omiteți component-guid pentru a obține una"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' nu este un ansamblu .NET (niciun antet CLI cu un rând Assembly)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: manifestul său '{2}' trebuie să fie în același dir și f
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: manifestul numește publicKeyToken \"{2}\", dar tokenul cheii --key este \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: fișierul '{2}' nu este o DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: manifestul '{2}' este al altui ansamblu sau este el însuși un ansamblu"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer încarcă un handler {2} dintr-un DLL; [com.{3}] este un program"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files nu are '{1}' (lansatorul)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: fișierul '{2}' nu este o DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: fișierul '{2}' nu este o DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] își indică driverul o dată: driver (un [odbc-driver]) sau driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded este pentru un MSI; un MSIX nu are propria interfață de 
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] are nevoie de ui = \"basic\" sau de un alt set de dialoguri în [package] (sau embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] se află în AppData sau LocalAppData al utilizatorului: un pachet dual instalat pentru toți utilizatorii îl pune doar în profilul utilizatorului care instalează"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: un ID într-un modul de îmbinare are cel mult 35 de caractere (i se adaugă GUID-ul modulului)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] nu poate intra într-un MSIX; adăugați msi-only = true pentru a construi MSIX-ul fără el"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] are nevoie de un ID: scrieți [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] nu primește un ID: scrieți [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] nu poate intra într-un modul de îmbinare; îl are pachetul care îl îmbină"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] nu este încă acceptat (planificat pentru {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] are nevoie de '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "secvența escape \\{1} nu este o valoare scalară Unicode"
 
@@ -1316,18 +1175,6 @@ msgstr "`lint` al unui pachet: dialoguri, pagină de cod, normalizarea textului"
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` al unui pachet sau pachet grupat MSIX"
-
-msgid "a {} control has no property"
-msgstr "un control {1} nu are property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "un control {1} nu are text; puneți un control text lângă el"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "un control {1} are nevoie de [property.{2}] cu una dintre valorile sale ca implicită (o folosește o instalare silențioasă)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "un pachet {1} nu poate scrie în HKLM; folosiți HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "o ieșire .msix are nevoie de un tabel [msix-app.ID] care numește executabilul"
@@ -1587,6 +1434,18 @@ msgstr "o valoare care merge 'with' un fișier preia caracteristica acelui fiși
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "o versiune înseamnă 3 sau 4 numere cu puncte, de exemplu 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "un control {1} nu are property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "un control {1} nu are text; puneți un control text lângă el"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "un control {1} are nevoie de [property.{2}] cu una dintre valorile sale ca implicită (o folosește o instalare silențioasă)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "un pachet {1} nu poate scrie în HKLM; folosiți HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account trebuie să fie LocalSystem, LocalService sau NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "as trebuie să fie \"system\" sau \"user\" (s-a primit '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly trebuie să fie \"dotnet\" sau \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "cel mult {1} limbi pe lângă engleză"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "cel mult 100 de tabele [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "cel mult 50 de tabele [action.*] (acest fișier are {1})"
+
+msgid "at most {} languages besides English"
+msgstr "cel mult {1} limbi pe lângă engleză"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color este \"transparent\" sau \"#RRGGBB\", de exemplu \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "fișierul sursă '{1}' nu poate fi citit"
 msgid "cannot read that folder"
 msgstr "acel folder nu poate fi citit"
 
-msgid "cannot read the {} file '{}'"
-msgstr "fișierul {1} '{2}' nu poate fi citit"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "fișierul PIN '{1}' nu poate fi citit"
 
@@ -1776,8 +1632,8 @@ msgstr "fișierul de parolă '{1}' nu poate fi citit"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "fișierul necomprimat '{1}' de lângă '{2}' nu poate fi citit"
 
-msgid "cannot write {}"
-msgstr "{1} nu poate fi scris"
+msgid "cannot read the {} file '{}'"
+msgstr "fișierul {1} '{2}' nu poate fi citit"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' nu poate fi scris"
@@ -1793,6 +1649,9 @@ msgstr "fișierele de meniu nu pot fi scrise lângă '{1}'"
 
 msgid "cannot write the resource package of {}"
 msgstr "pachetul de resurse al {1} nu poate fi scris"
+
+msgid "cannot write {}"
+msgstr "{1} nu poate fi scris"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities este un tablou de nume, de exemplu [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "verificați căile sursei (relative la fișierul sursă); setați any-ar
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "verificați ortografia (mesajul sugerează cel mai apropiat nume) și cheile tabelului"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class trebuie să fie un GUID ca {12345678-...} (primit '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "clasa {1} este deja servită de [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "clasa {1} este și în [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class trebuie să fie un GUID ca {12345678-...} (primit '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "close-programs nu are efect cu preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "coloana {1} nu este UTF-8 valid"
 msgid "column {} may not be null"
 msgstr "coloana {1} nu poate fi null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "coloana {1}: {2} este în afara intervalului coloanei"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "coloana {1}: {2} unități UTF-16, coloana conține {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "coloana {1}: {2} caractere, coloana conține {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "coloana {1}: {2} este în afara intervalului coloanei"
 
 msgid "command '{}' is not implemented yet"
 msgstr "comanda '{1}' nu este încă implementată"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true necesită versiunea Windows 19041 sau mai nouă
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files nu are efect cu preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "surrogate-host nu are efect cu preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files trebuie să fie \"ask\", \"keep\" sau \"delete\" (primit '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "caracteristica {1} a dispărut: instalările care o aveau pierd ce conținea"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "caracteristica '{1}' este propriul strămoș"
@@ -2015,6 +1868,9 @@ msgstr "caracteristica '{1}' nu este definită"
 
 msgid "feature parent '{}' is not defined"
 msgstr "caracteristica părinte '{1}' nu este definită"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "caracteristica {1} a dispărut: instalările care o aveau pierd ce conținea"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "fișierul '{1}' rulează deja serviciul '{2}'"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent are nevoie de un parent"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "fonturile au nevoie de scope = \"machine\" (acesta este {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} are nevoie de un rubrapack mai nou (acesta citește format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format este un număr întreg: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} are nevoie de un rubrapack mai nou (acesta citește format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "dați --pass-env sau --pass-file, nu ambele"
@@ -2340,12 +2196,6 @@ msgstr "launcher este numele fișierului lansatorului PSF din files, de exemplu 
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license trebuie să fie un fișier .txt, .md (afișat ca text simplu) sau .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} rândul {2}: coloana {3} nu este în NFC ({4} rânduri{-5}); build --nfc pune numele de foldere, fișiere și comenzi rapide în NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: pagina de cod {1}, nu 65001: textul nu este verificat ca UTF-8, lățimile doar pentru ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: nicio problemă\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: vedeți problemele de mai sus\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} rândul {2}: coloana {3} nu este în NFC ({4} rânduri{-5}); build --nfc pune numele de foldere, fișiere și comenzi rapide în NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "listează cheile cu care pot semna un token sau depozitul de certificate Windows"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "sigla '{1}' și varianta ei .scale-100 sunt ambele prezente: păstrați una"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "sigla '{1}' la scara {2} nu este un fișier PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "sigla '{1}' la scara {2} are {3}x{4} pixeli; trebuie să aibă {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "sigla '{1}' la scara {2} nu este un fișier PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "sigla '{1}' nu este un fișier PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "logoul '{1}' are {2}x{3} pixeli; logoul unui tip de fișier trebuie să fie pătrat"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "sigla '{1}' are {2}x{3} pixeli; trebuie să aibă {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "sigla '{1}' nu este un fișier PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "sigla '{1}' nu a fost găsită (nici ca variante .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "memorie insuficientă"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "ieșirea '{1}': rubrapack scrie .msi, .msm, .msix, .msixbundle, .msixupload și .exe-ul de instalare al unui lanț"
 
-msgid "package '{}' {}"
-msgstr "pachetul '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "pachetul '{1}' nu a fost găsit"
+
+msgid "package '{}' {}"
+msgstr "pachetul '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent trebuie să fie upgrade-code-ul altui produs, nu al acestui pachet"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true nu rulează niciodată când o actualizare elimină ace
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true elimină folderul cu tot ce este în el; nu primește 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} este peste versiunea {2} a acestui pachet"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' trebuie să fie o versiune ca 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} este peste versiunea {2} a acestui pachet"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message are nevoie de refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "informațiile rezumat nu pot fi încă afișate ca IDT"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name trebuie să fie ASCII (informațiile rezumat conțin doar ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host nu are efect cu preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols este o listă de fișiere .pdb, de exemplu [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "tabelul {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "tabelul '{1}' este ilizibil"
@@ -2906,6 +2762,9 @@ msgstr "se aștepta numele tabelului"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "numele de tabele au cel mult două părți: [kind] sau [kind.ID]"
+
+msgid "table {} {}"
+msgstr "tabelul {1} {2}"
 
 msgid "tables"
 msgstr "tabele"
@@ -3306,11 +3165,11 @@ msgstr "types: fiecare este \".ext\" sau \"*\" (orice fișier)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: fiecare este '.' și litere mici, cifre, '_' sau '-' (primit '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" îl lasă pe utilizator să aleagă folderul dir-ului '{2}', care nu există (setați [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" are nevoie de tabele [feature.*] din care să se aleagă"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" îl lasă pe utilizator să aleagă folderul dir-ului '{2}', care nu există (setați [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui trebuie să fie none, basic, minimal, installdir sau features (primit '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false este pentru on = \"uninstall\" sau \"both\" (o instalare
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code trebuie să fie un GUID ca {12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "utilizare: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "utilizare: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "utilizare: rubrapack inspect <file.cab> (fără tabel sau opțiune)"
 
@@ -3386,6 +3239,12 @@ msgstr "utilizare: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "utilizare: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "utilizare: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "utilizare: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "folosiți '/' în cale"
@@ -3444,6 +3303,9 @@ msgstr "avertisment"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "ce înseamnă un cod de diagnostic, mesajele care îl poartă, ce trebuie făcut și unde spune manualul mai mult"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "unde o politică blochează DLL-ul auxiliar rubrapack, acest pachet nu se instalează (Windows Installer nu poate face acestea fără el):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with trebuie să fie \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "x + width trebuie să fie cel mult 370 (lățimea paginii)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height trebuie să fie cel mult 234 (linia de deasupra butoanelor)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  structură:    {2}\n  rezumat:      {3}\n  semnătură:    {4}\n  lanț:         {5}{6}{7}\n  revocare:     neverificată\n  marcaj de timp: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' nu este un control al acestui dialog"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' nu este în {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': textul licenței are nevoie de numele englezesc al fontului, așa că apare în fontul propriu al limbii; scrieți numele englezesc (de exemplu \"Malgun Gothic\") pentru a folosi acest font și acolo"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' trebuie să fie un folder"
+
+msgid "{} component, but the package platform is {}"
+msgstr "componentă {1}, dar platforma pachetului este {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} nu aparține de kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} nu aparține de kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} conține LANGID-uri (1..65535), de exemplu 1041"
+
+msgid "{} holds strings"
+msgstr "{1} conține șiruri"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} este o listă de texte \"Cheie=Valoare\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} este o listă de texte, de exemplu [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} este un nume de font de 1 până la 31 de caractere, de exemplu \"Segoe UI\" (primit {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} este o condiție MSI cu ghilimele închise și paranteze echilibrate"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} este un tablou de șiruri, câte unul pe valoare"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} este pentru pachete MSI: un MSIX nu este eliminat de msiexec"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} nu mai există. Eliminați [file.{2}]?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} are peste 240 de caractere"
+
+msgid "{} is new. Add it?"
+msgstr "{1} este nou. Îl adăugați?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} nu este un GUID în format registry"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} nu este un cod pe care îl folosește acest rubrapack{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} are între {2} și {3} caractere"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} trebuie să fie \"file:<ID>\" și să numească un [file.*] al acestui pachet"
+
+msgid "{} must be a GUID"
+msgstr "{1} trebuie să fie un GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} trebuie să fie un GUID ca {12345678-...} (primit '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} trebuie să fie o adresă http:// sau https:// (primit '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} trebuie să fie o adresă https://, http:// sau file://, ori o cale \\\\server\\share (primit '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} trebuie să aibă între {2} și {3} litere, cifre, '.' sau '-' și să nu înceapă cu '.' (primit '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} trebuie să difere de upgrade-code (o familie de actualizare pe arhitectură)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} necesită versiunea Windows {2} sau ulterioară: setați [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} necesită resources/bin/rubrapack_ca-{2}.dll, fără de care a fost construit acest rubrapack"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: variabila nu este setată"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA neverificat (dați --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA de încredere"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA nu este de încredere - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} nu mai există sau este gol. Eliminați [files.{3}] și [dir.{4}]?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ este un folder nou. Îl adăugați?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' nu este un program (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' nu este o acțiune standard pe care o plasează rubrapack"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: fișierul '{2}' nu este un [file.*] al acestui pachet"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: fișierul '{2}' nu este un program (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: {2} erori{-3}, {4} avertismente{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: {2} erori{-3}, {4} avertismente{-5} (față de {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} fișiere, {3} octeți\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} fișiere, {3} erori, 0 avertismente\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: încă {2} diagnostice neafișate\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "Aceeași versiune sau una mai nouă a [ProductName] este deja instalată."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] nu poate fi instalat pe acest computer: instalarea are nevoie de un program auxiliar pe care o politică a acestui computer nu îl permite. Cereți administratorului să îl permită."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Acest pachet nu poate actualiza versiunea mai veche instalată a [ProductName]. Eliminați-o mai întâi, apoi rulați din nou această instalare:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Copiere fișier"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Eliminare fișier"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Corecție fișier"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Creare folder"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Eliminare folder"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Scriere valoare registry"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Eliminare valoare registry"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Eliminare cheie registry"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Creare comandă rapidă"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Eliminare comandă rapidă"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Instalare serviciu"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Control serviciu"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "Scriere valoare INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Setare variabilă de mediu"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Înregistrare font"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Anulare înregistrare font"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Rulare acțiune"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

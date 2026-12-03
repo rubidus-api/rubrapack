@@ -19,7 +19,7 @@ enum { RP_SRCDIAG_MAX = 20 };
 typedef struct {
     rp_pos_t pos;
     char     code[8];
-    char     msg[240];
+    char     msg[1100];        // RP1902 lists every place
     bool     warning;
 } rp_srcdiag_t;
 

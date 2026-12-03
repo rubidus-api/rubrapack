@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 2\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, hộp thoại {6}{7}\n  1 tên, nhà sản xuất, phiên bản, kiến trúc      2 thư mục cài đặt, cài cho ai\n  3 hộp thoại, giấy phép, ngôn ngữ               4 phần tùy chọn\n  5 lối tắt                                      6 tệp: khớp với thư mục chương trình\n  7 khóa bất kỳ                                  v xem   l lint   s lưu   q thoát\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nCác thông báo có mã này (* thay cho một tên hoặc một giá trị):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nKết quả ra stdout, chẩn đoán ra stderr.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nCần làm gì: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} không còn nữa, nhưng một lối tắt mở nó: hãy đổi lối tắt (5) trước\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  {1} tệp và {2} thư mục ở đó\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, hộp thoại {6}{7}\n  1 tên, nhà sản xuất, phiên bản, kiến trúc      2 thư mục cài đặt, cài cho ai\n  3 hộp thoại, giấy phép, ngôn ngữ               4 phần tùy chọn\n  5 lối tắt                                      6 tệp: khớp với thư mục chương trình\n  7 khóa bất kỳ                                  v xem   l lint   s lưu   q thoát\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s hoặc q\n"
@@ -90,6 +84,12 @@ msgstr "  quá dài; vui lòng nhập lại\n"
 msgid "  y or n\n"
 msgstr "  y hoặc n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  {1} tệp và {2} thư mục ở đó\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} không còn nữa, nhưng một lối tắt mở nó: hãy đổi lối tắt (5) trước\n"
+
 msgid " (changed)"
 msgstr " (đã đổi)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) là {2}: nó có thể mở đầu một đường dẫn, hoặc 
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) không phải thư mục mà đường dẫn có thể bắt đầu từ đó (một dir ID, hoặc ProgramFiles, LOCALAPPDATA, ProgramData ... - xem Paths trong sách hướng dẫn){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  cấu trúc:     {2}\n  digest:       {3}\n  chữ ký:       {4}\n  chuỗi:        {5}{6}{7}\n  thu hồi:      chưa kiểm tra\n  dấu thời gian: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: biến chưa được đặt"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' không phải điều khiển của hộp thoại này"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' không có trong {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': văn bản giấy phép cần tên tiếng Anh của phông chữ, nên nó hiển thị bằng phông của ngôn ngữ; hãy ghi tên tiếng Anh (như \"Malgun Gothic\") để dùng phông này ở đó nữa"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' phải là một thư mục"
-
-msgid "{} component, but the package platform is {}"
-msgstr "thành phần {1}, nhưng nền tảng của gói là {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} không thuộc kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} không thuộc kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} chứa LANGID (1..65535), như 1041"
-
-msgid "{} holds strings"
-msgstr "{1} chứa chuỗi"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} dài {2} đến {3} ký tự"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} là danh sách các văn bản \"Khóa=Giá trị\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} là danh sách văn bản, chẳng hạn [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} là tên phông dài 1 đến 31 ký tự, như \"Segoe UI\" (nhận được {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} là điều kiện MSI với dấu ngoặc kép đóng đủ và dấu ngoặc đơn cân đối"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} là mảng chuỗi, mỗi giá trị một chuỗi"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} dành cho gói MSI: msiexec không gỡ được MSIX"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} không còn nữa. Xóa [file.{2}]?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} dài hơn 240 ký tự"
-
-msgid "{} is new. Add it?"
-msgstr "{1} là mới. Thêm vào?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} không phải GUID theo định dạng registry"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} không phải mã mà rubrapack này dùng{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} phải là \"file:<ID>\" chỉ tới một [file.*] của gói này"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} phải gồm {2} đến {3} chữ cái, chữ số, '.' hoặc '-', không bắt đầu bằng '.' (nhận được '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} phải là GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} phải là GUID như {{12345678-...} (nhận được '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} phải là địa chỉ http:// hoặc https:// (nhận '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} phải là địa chỉ https://, http:// hoặc file://, hoặc đường dẫn \\\\server\\share (nhận được '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} phải khác upgrade-code (mỗi kiến trúc một họ nâng cấp)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} cần Windows build {2} trở lên: đặt [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} cần resources/bin/rubrapack_ca-{2}.dll, mà rubrapack này được dựng mà không có"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA chưa kiểm tra (dùng --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA đáng tin cậy"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA không đáng tin cậy - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} không còn hoặc trống. Xóa [files.{3}] và [dir.{4}]?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ là thư mục mới. Thêm vào?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: {2} lỗi{-3}, {4} cảnh báo{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: {2} lỗi{-3}, {4} cảnh báo{-5} (so với {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} tệp, {3} byte\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} tệp, {3} lỗi, 0 cảnh báo\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: còn {2} chẩn đoán không được hiển thị\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' không phải chương trình (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' không phải là hành động chuẩn mà rubrapack đặt"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: tệp '{2}' không phải [file.*] của gói này"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: tệp '{2}' không phải chương trình (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' chưa được đóng (viết '$$(' cho văn bản '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' là ngôn ngữ của chính gói ({2}); hãy ghi văn bản đó không có hậu tố"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' khiến Windows Installer ghi chuỗi đa trị; hãy dùng type = \"multi\" và một mảng"
+
+msgid "'_' in numbers is not supported"
+msgstr "Không hỗ trợ '_' trong số"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' nhận tối đa một tên lệnh"
+
+msgid "'version' takes no arguments"
+msgstr "'version' không nhận đối số"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' đã tồn tại; được giữ nguyên"
@@ -414,18 +288,6 @@ msgstr "'{1}' không nêu transform nào (thuộc tính tóm tắt 8): không ph
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' bắt đầu bằng một thư mục: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' có {4}; không giải nén gì"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} mục, nhiều hơn giới hạn {3} (--limit-entries); không giải nén gì"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' và '{3}' sẽ là cùng một đường dẫn trên Windows; không giải nén gì"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': tệp '{2}' không khớp với MsiFileHash của nó"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': tệp '{2}' không có thành phần hoặc thư mục"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': tệp '{2}' có {3} byte, bảng File ghi {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': tệp '{2}' không có trong cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': tệp '{2}' có {3} byte, bảng File ghi {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': các cabinet bên ngoài của nó không được chữ ký bao phủ (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': dấu thời gian từ {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': không đọc được transform '{2}' so với '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' là ngôn ngữ của chính gói ({2}); hãy ghi văn bản đó không có hậu tố"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' khiến Windows Installer ghi chuỗi đa trị; hãy dùng type = \"multi\" và một mảng"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' có {4}; không giải nén gì"
 
-msgid "'_' in numbers is not supported"
-msgstr "Không hỗ trợ '_' trong số"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} mục, nhiều hơn giới hạn {3} (--limit-entries); không giải nén gì"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' nhận tối đa một tên lệnh"
-
-msgid "'version' takes no arguments"
-msgstr "'version' không nhận đối số"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs dành cho .msi"
@@ -549,14 +408,14 @@ msgstr "--key-store là kho chứng chỉ của Windows; ở nơi khác hãy dù
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store nhận dấu vân tay SHA-1 của chứng chỉ (40 chữ số thập lục phân)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: không có ngôn ngữ này (có sẵn: {2}; ngôn ngữ khác cần gói ngôn ngữ của nó, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (hoặc RUBRAPACK_LANG) chọn ngôn ngữ của các văn bản này: {1}, hoặc một ngôn ngữ có gói ngôn ngữ.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang cần một ngôn ngữ, như en hoặc ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: không có ngôn ngữ này (có sẵn: {2}; ngôn ngữ khác cần gói ngôn ngữ của nó, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages cần hộp thoại: hãy thêm --ui"
@@ -579,14 +438,14 @@ msgstr "--previous so sánh hai gói .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: không đọc được chứng chỉ gốc của hệ điều hành"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target nhận msi hoặc msix (nhận được '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} không khớp với đầu ra '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} chưa được hiện thực (msi hoặc msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target nhận msi hoặc msix (nhận được '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots và --proxy đi cùng --timestamp"
@@ -609,14 +468,14 @@ msgstr "--winget cần một bảng [winget]: identifier, installer-url, license
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget cần gói trong một tệp: winget tải một tệp, nên không dùng cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D cần NAME=VALUE (nhận được '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} được đưa hai lần"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' là tên của Windows; hãy đặt tên khác cho biến"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D cần NAME=VALUE (nhận được '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i hỏi mọi câu trả lời; hãy dùng -i hoặc các tùy chọn"
@@ -792,11 +651,11 @@ msgstr "Tập con TOML"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "Không hỗ trợ tệp UTF-16 big-endian; hãy lưu dưới dạng UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} khác với {2} của phiên bản trước: gói này không thay thế nó"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode không phải GUID theo định dạng registry"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} khác với {2} của phiên bản trước: gói này không thay thế nó"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Giá trị (văn bản, số, true/false, [\"a\", \"b\"]; - xóa khóa)"
@@ -821,30 +680,6 @@ msgstr "Windows không cho biết những gì đã được cài đặt cho '{1}
 
 msgid "Windows name"
 msgstr "tên Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] cần '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] không thể đưa vào mô-đun hợp nhất; gói hợp nhất nó mới có nó"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] chưa được hỗ trợ (dự kiến cho {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] không thể đưa vào MSIX; thêm msi-only = true để tạo MSIX không có nó"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] nằm trong AppData hoặc LocalAppData của người dùng: gói dual cài cho mọi người dùng chỉ đặt nó vào hồ sơ của người cài đặt"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: ID trong mô-đun hợp nhất dài tối đa 35 ký tự (GUID của mô-đun được thêm vào)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] cần ID: viết [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] không nhận ID: viết [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml không có </Types>"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] chạy một tệp của gói này trước InstallFinalize
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] chạy một thứ: run (exe), dll (DLL đã cài) hoặc binary (DLL trong gói); hoặc do và undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} dành cho một hành động, không phải cặp do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: hành động hoãn lại chạy một tệp đã cài phải nằm sau InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data dành cho hành động hoãn lại, commit hoặc ro
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry là hàm của một DLL; run nhận args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} dành cho một hành động, không phải cặp do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: args cho MSIX phải là văn bản thuần (không có [...] điền lúc cài đặt)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: nguồn của nó phải là tệp có trong gói"
 msgid "[define] values must be strings"
 msgstr "Giá trị [define] phải là chuỗi"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] cần '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] cần image"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] cần 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] cần 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] có {2} điều khiển; tối đa 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] cần '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] không có [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] có {2} điều khiển; tối đa 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] được đặt sau chính nó thông qua các hộp thoại khác"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] đã ở trong thư mục chương trình của nó; isolate-
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] nằm trong hồ sơ người dùng và có component-guid: đường dẫn khóa vẫn là tệp, trong khi quy tắc của Windows muốn một giá trị HKCU ở đó (ICE38); bỏ component-guid để có giá trị đó"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' không phải assembly .NET (không có tiêu đề CLI với hàng Assembly)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: manifest '{2}' của nó phải ở cùng dir và feature (v
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: manifest ghi publicKeyToken \"{2}\", nhưng token của --key là \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: tệp '{2}' không phải là DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: manifest '{2}' thuộc về assembly khác hoặc bản thân là một assembly"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer nạp trình xử lý {2} từ DLL; [com.{3}] là chương trình"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files không có '{1}' (trình khởi chạy)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: tệp '{2}' không phải là DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: tệp '{2}' không phải là DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] nêu trình điều khiển của nó một lần: driver (một [odbc-driver]) hoặc driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded là dành cho MSI; MSIX không có giao diện trình cài
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] cần ui = \"basic\" hoặc một bộ hộp thoại khác trong [package] (hoặc embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] nằm trong AppData hoặc LocalAppData của người dùng: gói dual cài cho mọi người dùng chỉ đặt nó vào hồ sơ của người cài đặt"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: ID trong mô-đun hợp nhất dài tối đa 35 ký tự (GUID của mô-đun được thêm vào)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] không thể đưa vào MSIX; thêm msi-only = true để tạo MSIX không có nó"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] cần ID: viết [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] không nhận ID: viết [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] không thể đưa vào mô-đun hợp nhất; gói hợp nhất nó mới có nó"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] chưa được hỗ trợ (dự kiến cho {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] cần '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "Chuỗi thoát \\{1} không phải giá trị vô hướng Unicode"
 
@@ -1316,18 +1175,6 @@ msgstr "`lint` của gói: hộp thoại, trang mã, chuẩn hóa văn bản"
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` của gói hoặc bó MSIX"
-
-msgid "a {} control has no property"
-msgstr "điều khiển {1} không có property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "điều khiển {1} không có văn bản; hãy đặt một điều khiển văn bản cạnh nó"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "điều khiển {1} cần [property.{2}] với một trong các giá trị của nó làm mặc định (cài đặt im lặng dùng nó)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "gói {1} không ghi được HKLM; hãy dùng HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "đầu ra .msix cần bảng [msix-app.ID] nêu tệp thực thi"
@@ -1587,6 +1434,18 @@ msgstr "giá trị đi 'with' một tệp nhận tính năng của tệp đó"
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "phiên bản là 3 hoặc 4 số cách nhau bởi dấu chấm, như 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "điều khiển {1} không có property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "điều khiển {1} không có văn bản; hãy đặt một điều khiển văn bản cạnh nó"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "điều khiển {1} cần [property.{2}] với một trong các giá trị của nó làm mặc định (cài đặt im lặng dùng nó)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "gói {1} không ghi được HKLM; hãy dùng HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account phải là LocalSystem, LocalService hoặc NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "as phải là \"system\" hoặc \"user\" (nhận được '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly phải là \"dotnet\" hoặc \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "tối đa {1} ngôn ngữ ngoài tiếng Anh"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "tối đa 100 bảng [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "tối đa 50 bảng [action.*] (tệp này có {1})"
+
+msgid "at most {} languages besides English"
+msgstr "tối đa {1} ngôn ngữ ngoài tiếng Anh"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color là \"transparent\" hoặc \"#RRGGBB\", như \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "không đọc được tệp nguồn '{1}'"
 msgid "cannot read that folder"
 msgstr "không đọc được thư mục đó"
 
-msgid "cannot read the {} file '{}'"
-msgstr "không đọc được tệp {1} '{2}'"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "không đọc được tệp PIN '{1}'"
 
@@ -1776,8 +1632,8 @@ msgstr "không đọc được tệp mật khẩu '{1}'"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "không đọc được tệp không nén '{1}' cạnh '{2}'"
 
-msgid "cannot write {}"
-msgstr "không ghi được {1}"
+msgid "cannot read the {} file '{}'"
+msgstr "không đọc được tệp {1} '{2}'"
 
 msgid "cannot write '{}'"
 msgstr "không ghi được '{1}'"
@@ -1793,6 +1649,9 @@ msgstr "không ghi được các tệp menu cạnh '{1}'"
 
 msgid "cannot write the resource package of {}"
 msgstr "không ghi được gói tài nguyên của {1}"
+
+msgid "cannot write {}"
+msgstr "không ghi được {1}"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities là mảng tên, như [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "kiểm tra đường dẫn nguồn (tương đối với tệp nguồn);
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "kiểm tra chính tả (thông báo gợi ý tên gần nhất) và các khóa của bảng"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class phải là GUID như {{12345678-...} (nhận được '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "lớp {1} đã được [com.{2}] phục vụ"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "lớp {1} cũng có trong [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class phải là GUID như {{12345678-...} (nhận được '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "close-programs không có tác dụng khi preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "cột {1} không phải UTF-8 hợp lệ"
 msgid "column {} may not be null"
 msgstr "cột {1} không được null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "cột {1}: {2} nằm ngoài phạm vi của cột"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "cột {1}: {2} đơn vị UTF-16, cột chứa được {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "cột {1}: {2} ký tự, cột chứa được {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "cột {1}: {2} nằm ngoài phạm vi của cột"
 
 msgid "command '{}' is not implemented yet"
 msgstr "lệnh '{1}' chưa được hiện thực"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true cần Windows bản dựng 19041 trở lên: đ
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files không có tác dụng khi preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "surrogate-host không có tác dụng khi preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files phải là \"ask\", \"keep\" hoặc \"delete\" (nhận được '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "tính năng {1} không còn: các bản cài có nó sẽ mất những gì nó chứa"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "tính năng '{1}' là tổ tiên của chính nó"
@@ -2015,6 +1868,9 @@ msgstr "tính năng '{1}' chưa được định nghĩa"
 
 msgid "feature parent '{}' is not defined"
 msgstr "tính năng cha '{1}' chưa được định nghĩa"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "tính năng {1} không còn: các bản cài có nó sẽ mất những gì nó chứa"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "tệp '{1}' đã chạy dịch vụ '{2}'"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent cần parent"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "phông chữ cần scope = \"machine\" (đây là {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} cần rubrapack mới hơn (bản này đọc format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format là số nguyên: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} cần rubrapack mới hơn (bản này đọc format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "dùng --pass-env hoặc --pass-file, không dùng cả hai"
@@ -2340,12 +2196,6 @@ msgstr "launcher là tên tệp của trình khởi chạy PSF trong files, như
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license phải là tệp .txt, .md (hiển thị dạng văn bản thuần) hoặc .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} hàng {2}: cột {3} không ở dạng NFC ({4} hàng{-5}); build --nfc đưa tên thư mục, tệp và lối tắt về NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: trang mã {1}, không phải 65001: văn bản không được kiểm tra như UTF-8, độ rộng chỉ cho ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: không có vấn đề\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: xem các vấn đề ở trên\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} hàng {2}: cột {3} không ở dạng NFC ({4} hàng{-5}); build --nfc đưa tên thư mục, tệp và lối tắt về NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "liệt kê các khóa mà token hoặc kho chứng chỉ Windows có thể dùng để ký"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "cả logo '{1}' và biến thể .scale-100 của nó đều có: hãy giữ một"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "logo '{1}' ở tỷ lệ {2} không phải tệp PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "logo '{1}' ở tỷ lệ {2} có kích thước {3}x{4} điểm ảnh; phải là {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "logo '{1}' ở tỷ lệ {2} không phải tệp PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "logo '{1}' không phải tệp PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "logo '{1}' có {2}x{3} điểm ảnh; logo của một loại tệp phải là hình vuông"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "logo '{1}' có kích thước {2}x{3} điểm ảnh; phải là {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "logo '{1}' không phải tệp PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "không tìm thấy logo '{1}' (kể cả các biến thể .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "hết bộ nhớ"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "đầu ra '{1}': rubrapack ghi .msi, .msm, .msix, .msixbundle, .msixupload và setup .exe của chain"
 
-msgid "package '{}' {}"
-msgstr "gói '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "không tìm thấy gói '{1}'"
+
+msgid "package '{}' {}"
+msgstr "gói '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent phải là upgrade-code của sản phẩm khác, không phải của chính gói này"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true không bao giờ chạy khi một bản nâng cấp g�
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true xóa thư mục cùng mọi thứ bên trong; nó không nhận 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} cao hơn phiên bản {2} của gói này"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' phải là phiên bản như 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} cao hơn phiên bản {2} của gói này"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message cần refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "chưa thể hiển thị thông tin tóm tắt dạng IDT"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name phải là ASCII (thông tin tóm tắt chỉ chứa ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host không có tác dụng khi preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols là danh sách tệp .pdb, như [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "bảng {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "bảng '{1}' không đọc được"
@@ -2906,6 +2762,9 @@ msgstr "cần tên bảng"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "tên bảng có tối đa hai phần: [kind] hoặc [kind.ID]"
+
+msgid "table {} {}"
+msgstr "bảng {1} {2}"
 
 msgid "tables"
 msgstr "bảng"
@@ -3306,11 +3165,11 @@ msgstr "types: mỗi mục là \".ext\" hoặc \"*\" (mọi tệp)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: mỗi mục là '.' và chữ thường, chữ số, '_' hoặc '-' (nhận được '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" cho người dùng chọn thư mục của dir '{2}', vốn không tồn tại (đặt [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" cần bảng [feature.*] để chọn"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" cho người dùng chọn thư mục của dir '{2}', vốn không tồn tại (đặt [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui phải là none, basic, minimal, installdir hoặc features (nhận được '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false dành cho on = \"uninstall\" hoặc \"both\" (cài đặ
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code phải là GUID như {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "cách dùng: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "cách dùng: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "cách dùng: rubrapack inspect <file.cab> (không có bảng hay tùy chọn)"
 
@@ -3386,6 +3239,12 @@ msgstr "cách dùng: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "cách dùng: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "cách dùng: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "cách dùng: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "dùng '/' trong đường dẫn"
@@ -3444,6 +3303,9 @@ msgstr "cảnh báo"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "ý nghĩa của một mã chẩn đoán, các thông báo mang nó, cần làm gì và sách hướng dẫn nói thêm ở đâu"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "ở nơi chính sách chặn DLL trợ giúp của rubrapack, gói này không cài đặt được (Windows Installer không thể làm những việc sau khi không có nó):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with phải là \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "x + width phải tối đa 370 (chiều rộng trang)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height phải tối đa 234 (đường kẻ phía trên các nút)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  cấu trúc:     {2}\n  digest:       {3}\n  chữ ký:       {4}\n  chuỗi:        {5}{6}{7}\n  thu hồi:      chưa kiểm tra\n  dấu thời gian: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' không phải điều khiển của hộp thoại này"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' không có trong {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': văn bản giấy phép cần tên tiếng Anh của phông chữ, nên nó hiển thị bằng phông của ngôn ngữ; hãy ghi tên tiếng Anh (như \"Malgun Gothic\") để dùng phông này ở đó nữa"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' phải là một thư mục"
+
+msgid "{} component, but the package platform is {}"
+msgstr "thành phần {1}, nhưng nền tảng của gói là {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} không thuộc kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} không thuộc kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} chứa LANGID (1..65535), như 1041"
+
+msgid "{} holds strings"
+msgstr "{1} chứa chuỗi"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} là danh sách các văn bản \"Khóa=Giá trị\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} là danh sách văn bản, chẳng hạn [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} là tên phông dài 1 đến 31 ký tự, như \"Segoe UI\" (nhận được {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} là điều kiện MSI với dấu ngoặc kép đóng đủ và dấu ngoặc đơn cân đối"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} là mảng chuỗi, mỗi giá trị một chuỗi"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} dành cho gói MSI: msiexec không gỡ được MSIX"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} không còn nữa. Xóa [file.{2}]?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} dài hơn 240 ký tự"
+
+msgid "{} is new. Add it?"
+msgstr "{1} là mới. Thêm vào?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} không phải GUID theo định dạng registry"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} không phải mã mà rubrapack này dùng{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} dài {2} đến {3} ký tự"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} phải là \"file:<ID>\" chỉ tới một [file.*] của gói này"
+
+msgid "{} must be a GUID"
+msgstr "{1} phải là GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} phải là GUID như {{12345678-...} (nhận được '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} phải là địa chỉ http:// hoặc https:// (nhận '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} phải là địa chỉ https://, http:// hoặc file://, hoặc đường dẫn \\\\server\\share (nhận được '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} phải gồm {2} đến {3} chữ cái, chữ số, '.' hoặc '-', không bắt đầu bằng '.' (nhận được '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} phải khác upgrade-code (mỗi kiến trúc một họ nâng cấp)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} cần Windows build {2} trở lên: đặt [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} cần resources/bin/rubrapack_ca-{2}.dll, mà rubrapack này được dựng mà không có"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: biến chưa được đặt"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA chưa kiểm tra (dùng --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA đáng tin cậy"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA không đáng tin cậy - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} không còn hoặc trống. Xóa [files.{3}] và [dir.{4}]?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ là thư mục mới. Thêm vào?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' không phải chương trình (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' không phải là hành động chuẩn mà rubrapack đặt"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: tệp '{2}' không phải [file.*] của gói này"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: tệp '{2}' không phải chương trình (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: {2} lỗi{-3}, {4} cảnh báo{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: {2} lỗi{-3}, {4} cảnh báo{-5} (so với {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} tệp, {3} byte\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} tệp, {3} lỗi, 0 cảnh báo\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: còn {2} chẩn đoán không được hiển thị\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "Phiên bản giống hoặc mới hơn của [ProductName] đã được cài."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "Không thể cài đặt [ProductName] trên máy tính này: quá trình cài đặt cần một chương trình trợ giúp mà chính sách của máy tính này không cho phép chạy. Hãy yêu cầu quản trị viên cho phép."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Gói này không thể nâng cấp phiên bản cũ đã cài của [ProductName]. Hãy gỡ nó trước, rồi chạy lại cài đặt này:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Sao chép tệp"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Xóa tệp"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Vá tệp"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Tạo thư mục"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Xóa thư mục"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Ghi giá trị registry"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Xóa giá trị registry"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Xóa khóa registry"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Tạo lối tắt"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Xóa lối tắt"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Cài dịch vụ"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Điều khiển dịch vụ"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "Ghi giá trị INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Đặt biến môi trường"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Đăng ký phông chữ"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Hủy đăng ký phông chữ"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Chạy hành động"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

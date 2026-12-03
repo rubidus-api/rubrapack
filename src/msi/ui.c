@@ -9,6 +9,7 @@
 #include "rubrapack/lang.h"
 #include "rubrapack/le.h"
 #include "rubrapack/mem.h"
+#include "../ca/rp_actions.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -137,6 +138,8 @@ static const text_t texts[] = {
     // Messages of a package whatever its dialogs: in the package's language ([package] language).
     { "PerUserOnly", "[ProductName] installs for the current user only (MSIINSTALLPERUSER=1)." },
     { "NewerInstalled", "The same or a newer version of [ProductName] is already installed." },
+    // A package with guard = true or REG_QWORD values where a policy blocks the helper DLL (lower.c).
+    { "DllBlocked", "[ProductName] cannot be installed on this computer: its setup needs a helper program that a policy here does not allow to run. Ask your administrator to allow it." },
     { "OlderRefused", "The installed older version of [ProductName] cannot be upgraded by this package. Remove it first, then run this installation again:" },
     // The install folder page of a package that wipes that folder at removal ([remove] recursive):
     // a folder that already holds something is asked about (RpDirWarnDlg).
@@ -218,53 +221,9 @@ typedef struct {
 } action_text_t;
 
 static const action_text_t action_texts[] = {
-    { "AppSearch", "Searching for installed applications", "Property: [1], Signature: [2]" },
-    { "CostFinalize", "Computing space requirements", NULL },
-    { "CostInitialize", "Computing space requirements", NULL },
-    { "CreateFolders", "Creating folders", "Folder: [1]" },
-    { "CreateShortcuts", "Creating shortcuts", "Shortcut: [1]" },
-    { "DeleteServices", "Deleting services", "Service: [1]" },
-    { "DuplicateFiles", "Creating duplicate files", "File: [1], Directory: [9], Size: [6]" },
-    { "FileCost", "Computing space requirements", NULL },
-    { "FindRelatedProducts", "Searching for related applications", "Found application: [1]" },
-    { "GenerateScript", "Generating script operations for action:", "[1]" },
-    { "InstallFiles", "Copying new files", "File: [1], Directory: [9], Size: [6]" },
-    { "InstallServices", "Installing new services", "Service: [2]" },
-    { "InstallValidate", "Validating install", NULL },
-    { "LaunchConditions", "Evaluating launch conditions", NULL },
-    { "MigrateFeatureStates", "Migrating feature states from related applications", "Application: [1]" },
-    { "MoveFiles", "Moving files", "File: [1], Directory: [9], Size: [6]" },
-    { "PatchFiles", "Patching files", "File: [1], Directory: [2], Size: [3]" },
-    { "ProcessComponents", "Updating component registration", NULL },
-    { "PublishFeatures", "Publishing product features", "Feature: [1]" },
-    { "PublishProduct", "Publishing product information", NULL },
-    { "RegisterClassInfo", "Registering class servers", "Class ID: [1]" },
-    { "RegisterExtensionInfo", "Registering extension servers", "Extension: [1]" },
-    { "RegisterFonts", "Registering fonts", "Font: [1]" },
-    { "RegisterMIMEInfo", "Registering MIME info", "MIME Content Type: [1], Extension: [2]" },
-    { "RegisterProduct", "Registering product", "[1]" },
-    { "RegisterProgIdInfo", "Registering program identifiers", "ProgID: [1]" },
-    { "RegisterUser", "Registering user", "[1]" },
-    { "RemoveEnvironmentStrings", "Updating environment strings", "Name: [1], Value: [2], Action [3]" },
-    { "RemoveExistingProducts", "Removing the older version", "Application: [1], Command line: [2]" },
-    { "RemoveFiles", "Removing files", "File: [1], Directory: [9]" },
-    { "RemoveFolders", "Removing folders", "Folder: [1]" },
-    { "RemoveIniValues", "Removing INI file entries", "File: [1], Section: [2], Key: [3], Value: [4]" },
-    { "RemoveRegistryValues", "Removing system registry values", "Key: [1], Name: [2]" },
-    { "RemoveShortcuts", "Removing shortcuts", "Shortcut: [1]" },
-    { "Rollback", "Rolling back action:", "[1]" },
-    { "RollbackCleanup", "Removing backup files", "File: [1]" },
-    { "StartServices", "Starting services", "Service: [1]" },
-    { "StopServices", "Stopping services", "Service: [1]" },
-    { "UnpublishFeatures", "Unpublishing product features", "Feature: [1]" },
-    { "UnregisterClassInfo", "Unregistering class servers", "Class ID: [1]" },
-    { "UnregisterExtensionInfo", "Unregistering extension servers", "Extension: [1]" },
-    { "UnregisterFonts", "Unregistering fonts", "Font: [1]" },
-    { "UnregisterMIMEInfo", "Unregistering MIME info", "MIME Content Type: [1], Extension: [2]" },
-    { "UnregisterProgIdInfo", "Unregistering program identifiers", "ProgID: [1]" },
-    { "WriteEnvironmentStrings", "Updating environment strings", "Name: [1], Value: [2], Action [3]" },
-    { "WriteIniValues", "Writing INI file values", "File: [1], Section: [2], Key: [3], Value: [4]" },
-    { "WriteRegistryValues", "Writing system registry values", "Key: [1], Name: [2], Value: [3]" },
+#define X(name, en, tmpl) { #name, en, tmpl },
+    RP_ACTIONS(X)
+#undef X
 };
 
 static const text_t uitexts[] = {
@@ -655,6 +614,8 @@ static void control(ctx_t *c, const char *dlg, const char *name, const char *typ
     // A disabled Text is drawn in the grey of disabled text and its access key does nothing
     // (RFC-0034 P1: every label, title and description was grey). Texts never take the focus.
     if (strcmp(type, "Text") == 0) attrs |= EN;
+    // What was done is written in English in every language: those boxes read left to right in a mirrored page too.
+    bool ltr = strcmp(name, "Details") == 0 || strcmp(name, "LogView") == 0;
     if (merged(c, dlg)) {
         // One tab cycle through both sets: the last control of each leads to the other's first.
         bool to_first = next && c->dfirst && strcmp(next, c->dfirst) == 0;
@@ -668,7 +629,8 @@ static void control(ctx_t *c, const char *dlg, const char *name, const char *typ
     if (c->rtl) {
         dlg = dn(c, dlg);
         x = c->dw - x - w;
-        if (strcmp(type, "PathEdit") == 0 || strcmp(type, "Edit") == 0 || strcmp(type, "DirectoryCombo") == 0) attrs |= CTL_RIGHT | CTL_LEFTSCROLL;
+        if (ltr) ;
+        else if (strcmp(type, "PathEdit") == 0 || strcmp(type, "Edit") == 0 || strcmp(type, "DirectoryCombo") == 0) attrs |= CTL_RIGHT | CTL_LEFTSCROLL;
         else if (strcmp(type, "Line") != 0 && strcmp(type, "Bitmap") != 0 && strcmp(type, "Icon") != 0 && strcmp(type, "ProgressBar") != 0)
             attrs |= CTL_RTLRO | CTL_RIGHT | CTL_LEFTSCROLL;
     }
@@ -823,7 +785,7 @@ static void buttons(ctx_t *c, const char *dlg, const char *back, const char *nex
     // The ready page lists the features chosen: the helper DLL writes them (RpReadySummary) before
     // the page opens - after this page's own settings (ordering 0, the folder check at 2).
     bool to_ready = next && strcmp(next, "RpReadyDlg") == 0 && c->ready_features;
-    if (to_ready) event(c, dlg, "Next", "DoAction", "RP_ReadySummary", NULL, c->next_when ? 4 : 1);
+    if (to_ready) event(c, dlg, "Next", "DoAction", "RP_ReadySummary", "RpDll", c->next_when ? 4 : 1);
     if (next && next[0] && c->next_when) event(c, dlg, "Next", "NewDialog", next, c->next_when, 5);
     else if (next && next[0]) event(c, dlg, "Next", "NewDialog", next, next_cond_disable ? keep(c, "NOT (", keep(c, next_cond_disable, ")")) : NULL, to_ready ? 3 : 1);
     else event(c, dlg, "Next", "EndDialog", "Return", next_cond_disable ? keep(c, "NOT (", keep(c, next_cond_disable, ")")) : c->end_when, 1);
@@ -932,6 +894,8 @@ static void progress_and_exits(ctx_t *c) {
     if (details) {
         control(c, d, "Details", "ScrollableText", 25, 132, 320, 82, VIS | EN, NULL, "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Segoe UI;}}\\fs18 }", "FullLog");   // Tab reaches it: scrolled by keys too (RFC-0034 F8)
         control(c, d, "FullLog", "CheckBox", 25, 218, 320, 12, VIS | EN, "RPDETAILSFULL", T(c, "DetailsFull"), "Cancel");
+        cond(c, d, "Details", "Hide", "NOT RpDll");         // nothing would fill it
+        cond(c, d, "FullLog", "Hide", "NOT RpDll");
     }
     control(c, d, "Cancel", "PushButton", 300, 243, 60, 17, VIS | EN, NULL, T(c, "Cancel"), details ? "Details" : NULL);
     event(c, d, "Cancel", "SpawnDialog", "RpCancelDlg", NULL, 1);
@@ -955,8 +919,8 @@ static void progress_and_exits(ctx_t *c) {
         const char *after_finish = launch ? "Launch" : NULL;
         if (c->ir->ui_save_log) {
             control(c, exits[i][0], "SaveLog", "PushButton", 25, 243, 96, 17, VIS | EN, NULL, T(c, "SaveLog"), launch ? "Launch" : "Finish");
-            cond(c, exits[i][0], "SaveLog", "Hide", "NOT MsiLogFileLocation");
-            event(c, exits[i][0], "SaveLog", "DoAction", "RP_SaveLog", "MsiLogFileLocation", 1);
+            cond(c, exits[i][0], "SaveLog", "Hide", "NOT MsiLogFileLocation OR NOT RpDll");
+            event(c, exits[i][0], "SaveLog", "DoAction", "RP_SaveLog", "MsiLogFileLocation AND RpDll", 1);
             after_finish = "SaveLog";
         }
         if (launch) {
@@ -1113,11 +1077,11 @@ static void installdir_dlg(ctx_t *c, const char *back, const char *next, const c
         // RFC-0033: Windows' folder picker (the helper's RpBrowseFolder); the folder it leaves is
         // checked by SetTargetPath as a typed one is. The page's own browse page only when the
         // picker cannot be shown.
-        event(c, d, "Browse", "DoAction", "RP_BrowseFolder", NULL, 1);
+        event(c, d, "Browse", "DoAction", "RP_BrowseFolder", "RpDll", 1);
         event(c, d, "Browse", keep(c, "[", keep(c, dir, "]")), "[RP_BROWSE_PATH]", "RP_BROWSE_PATH", 2);
         event(c, d, "Browse", "SetTargetPath", dir, "RP_BROWSE_PATH", 3);
-        event(c, d, "Browse", "[_RpBrowseProperty]", dir, "RP_BROWSE_FAILED = \"1\"", 4);
-        event(c, d, "Browse", "SpawnDialog", "RpBrowseDlg", "RP_BROWSE_FAILED = \"1\"", 5);
+        event(c, d, "Browse", "[_RpBrowseProperty]", dir, "RP_BROWSE_FAILED = \"1\" OR NOT RpDll", 4);
+        event(c, d, "Browse", "SpawnDialog", "RpBrowseDlg", "RP_BROWSE_FAILED = \"1\" OR NOT RpDll", 5);
     } else {
         event(c, d, "Browse", "[_RpBrowseProperty]", dir, NULL, 1);
         event(c, d, "Browse", "SpawnDialog", "RpBrowseDlg", NULL, 2);
@@ -1132,7 +1096,9 @@ static void installdir_dlg(ctx_t *c, const char *back, const char *next, const c
     // Next first commits the path (SetTargetPath checks it), then moves on.
     event(c, d, "Next", "SetTargetPath", dir, NULL, 0);
     if (ask) {
-        event(c, d, "Next", "DoAction", "RP_DirCheck", "NOT Installed", 2);
+        event(c, d, "Next", "DoAction", "RP_DirCheck", "RpDll AND NOT Installed", 2);
+        // The helper DLL blocked: the folder cannot be looked into, so the question is asked.
+        event(c, d, "Next", "[RP_DIR_NOTEMPTY]", "1", "NOT RpDll AND NOT Installed", 2);
         event(c, d, "Next", "NewDialog", "RpDirWarnDlg", "RP_DIR_NOTEMPTY = \"1\" AND NOT Installed", 5);
         const char *w = "RpDirWarnDlg";         // Back ("Choose another") is the default button
         dialog(c, w, 370, 270, 3, "Back", "Back", "Cancel");
@@ -1643,7 +1609,7 @@ static void grouped_page(ctx_t *c, const char *title, const char *text) {
         }
         (void)proven_fmt_to(cnd, sizeof cnd, "RpLangGroup = \"{}\"", proven_arg_i32(g));
         cond(c, d, ctl, "Show", keep(c, cnd, NULL));
-        event(c, d, "Next", "[RPLANGUAGE]", keep(c, "[", keep(c, ctl, "]")), keep(c, cnd, NULL), 0);
+        event(c, d, "Next", "[RPLANGUAGE]", keep(c, "[", keep(c, ctl, "]")), keep(c, cnd, c->table ? " AND RpDll" : ""), 0);
         (void)proven_fmt_to(cnd, sizeof cnd, "RpLangGroup <> \"{}\"", proven_arg_i32(g));
         cond(c, d, ctl, "Hide", keep(c, cnd, NULL));
     }
@@ -1651,7 +1617,7 @@ static void grouped_page(ctx_t *c, const char *title, const char *text) {
     control(c, d, "Next", "PushButton", 228, 243, 60, 17, VIS | EN, NULL, T(c, "Next"), "Cancel");
     control(c, d, "Cancel", "PushButton", 300, 243, 60, 17, VIS | EN, NULL, T(c, "Cancel"), "RpLangGroup");
     event(c, d, "Cancel", "SpawnDialog", "RpCancelDlg", NULL, 1);
-    if (c->uitext_dll) event(c, d, "Next", "DoAction", "RP_UiText", NULL, 1);
+    if (c->uitext_dll) event(c, d, "Next", "DoAction", "RP_UiText", "RpDll", 1);
     event(c, d, "Next", "NewDialog", "RpWelcomeDlg", "NOT Installed", 2);
     event(c, d, "Next", "NewDialog", "RpMaintenanceDlg", "Installed", 2);
     dseq(c, d, "NOT Installed OR (NOT RESUME AND NOT Preselected)", 1225);
@@ -1692,9 +1658,9 @@ static void language_dlg(ctx_t *c) {
     control(c, d, "Next", "PushButton", 228, 243, 60, 17, VIS | EN, NULL, T(c, "Next"), "Cancel");
     control(c, d, "Cancel", "PushButton", 300, 243, 60, 17, VIS | EN, NULL, T(c, "Cancel"), "Lang");
     event(c, d, "Cancel", "SpawnDialog", "RpCancelDlg", NULL, 1);
-    event(c, d, "Next", "[RPLANGUAGE]", "[RPLANGUAGEUI]", NULL, 0);
+    event(c, d, "Next", "[RPLANGUAGE]", "[RPLANGUAGEUI]", c->table ? "RpDll" : NULL, 0);
     // Next: the texts and fonts of the chosen language first (language_rows), then the page.
-    if (c->uitext_dll) event(c, d, "Next", "DoAction", "RP_UiText", NULL, 1);
+    if (c->uitext_dll) event(c, d, "Next", "DoAction", "RP_UiText", "RpDll", 1);
     event(c, d, "Next", "NewDialog", "RpWelcomeDlg", "NOT Installed", 2);
     event(c, d, "Next", "NewDialog", "RpMaintenanceDlg", "Installed", 2);
     dseq(c, d, "NOT Installed OR (NOT RESUME AND NOT Preselected)", 1225);
@@ -1737,13 +1703,46 @@ static const char *settle(ctx_t *c, const char *src) {
     return out;
 }
 
+// `s` as a formatted text that shows it as it is: [ ] { } each as [\x] (a text style prefix too, so it
+// reaches the property whatever the braces' rule).
+static const char *fmt_lit(ctx_t *c, const char *s) {
+    size_t n = 0;
+    for (const char *p = s; *p; ++p) n += strchr("[]{}", *p) ? 4 : 1;
+    char *out = rp_mem_alloc(c->alloc, n + 1, 1);
+    if (out == NULL) {
+        c->nomem = true;
+        return "";
+    }
+    char *q = out;
+    for (const char *p = s; *p; ++p) {
+        if (strchr("[]{}", *p)) {
+            *q++ = '['; *q++ = '\\'; *q++ = *p; *q++ = ']';
+        } else {
+            *q++ = *p;
+        }
+    }
+    *q = 0;
+    const char *kept = keep(c, out, NULL);
+    rp_mem_free(c->alloc, out);
+    return kept;
+}
+
+// Characters of UTF-8 text (a column's width counts characters).
+static size_t u8_chars(const char *s) {
+    size_t n = 0;
+    for (; *s; ++s) n += ((unsigned char)*s & 0xC0) != 0x80;
+    return n;
+}
+
 // The status line's texts (ActionText) are set in InstallExecuteSequence as well: RPLANGUAGE
 // reaches it from the dialogs (it is a secure property); a run without them (/qb) settles the
 // language there, by the same rules (RpLangU_*, RpLangS_*, RpLangEn).
 // Rows that put the chosen language's texts into the RpT_* properties (the oracle of RFC-0012: a
 // property's value is shown as it is, so each text is formatted when it is put in):
-//   - Property RpT_<key>_<code>: the text settled at build time (with its title style);
-//     RpT_<key>: the English one, the default;
+//   - RpT_<key>: the English text settled at build time (with its title style), the default;
+//     another language's settled text is the action's target and the event's argument itself,
+//     escaped (plan 2026-12-01-texts-in-tables M2'); only one longer than those columns (255) is a
+//     property RpT_<key>_<code> they name;
 //   - InstallUISequence, before anything is shown: RPLANGUAGE from the command line, else the
 //     first language whose LANGIDs hold UserLanguageID, then SystemLanguageID, else English; then
 //     one type-51 action per text of that language (English needs them only for formatted texts);
@@ -1831,11 +1830,14 @@ static void language_rows(ctx_t *c) {
             const char *target = keep(c, "RpT_", r->key);
             const char *arg;
             if (v) {
-                const char *pname = keep(c, target, keep(c, "_", code));
                 const char *val = keep(c, pre, v);
-                if (val[0]) prop(c, pname, val);        // an empty text: the property stays unset
                 if (li == 0 && val[0]) prop(c, target, val);
-                arg = keep(c, "[", keep(c, pname, "]"));
+                arg = val[0] ? fmt_lit(c, val) : "{}";  // an empty text empties the property
+                if (u8_chars(arg) > 255) {
+                    const char *pname = keep(c, target, keep(c, "_", code));
+                    prop(c, pname, val);
+                    arg = keep(c, "[", keep(c, pname, "]"));
+                }
             } else {
                 arg = keep(c, pre, src);
             }
@@ -1884,7 +1886,11 @@ static void language_table(ctx_t *c) {
         ca(c, "RpLangUi", "RPLANGUAGEUI", "[RPLANGUAGE]");
         seq(c, "RpLangUi", NULL, 20);
     }
-    if (c->page) page_event(c, "DoAction", "RpLangApply", NULL);
+    // The helper DLL blocked: the texts stay English, so the language is English too (no mirrored page).
+    ca(c, "RpLangOff", "RPLANGUAGE", "en");
+    seq(c, "RpLangOff", "NOT RpDll", 18);
+    if (c->nseqs) c->seqs[c->nseqs - 1].exec = c->act;
+    if (c->page) page_event(c, "DoAction", "RpLangApply", "RpDll");
     rtl_rows(c);
     rows_t *t = &c->rptext;
     for (size_t li = 0; li < c->nlang; ++li) {

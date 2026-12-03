@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 4\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialoqlar {6}{7}\n  1 ad, istehsalçı, versiya, arxitektura        2 quraşdırma qovluğu, kim üçün\n  3 dialoqlar, lisenziya, dillər                 4 isteğe bağlı hissələr\n  5 qısayollar                                   6 fayllar: proqram qovluğuna uyğunlaşdır\n  7 istənilən açar                               v bax   l lint   s saxla   q çıx\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nBu kodlu mesajlar (* ad və ya dəyər yerinə durur):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nNəticələr stdout-a, diaqnostika stderr-ə gedir.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nNə etməli: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} yoxdur, amma bir qısayol onu açır: əvvəlcə qısayolları dəyişin (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  orada {1} fayl və {2} qovluq var\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialoqlar {6}{7}\n  1 ad, istehsalçı, versiya, arxitektura        2 quraşdırma qovluğu, kim üçün\n  3 dialoqlar, lisenziya, dillər                 4 isteğe bağlı hissələr\n  5 qısayollar                                   6 fayllar: proqram qovluğuna uyğunlaşdır\n  7 istənilən açar                               v bax   l lint   s saxla   q çıx\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s və ya q\n"
@@ -90,6 +84,12 @@ msgstr "  çox uzundur; yenidən, xahiş edirik\n"
 msgid "  y or n\n"
 msgstr "  y və ya n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  orada {1} fayl və {2} qovluq var\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} yoxdur, amma bir qısayol onu açır: əvvəlcə qısayolları dəyişin (5)\n"
+
 msgid " (changed)"
 msgstr " (dəyişdirildi)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) {2}-dır: yolu başlada və ya Windows Installer-in doldurduğu d
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) yolun başlaya biləcəyi qovluq deyil (dir ID və ya ProgramFiles, LOCALAPPDATA, ProgramData ... - təlimatdakı Yollar bölməsinə baxın){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  struktur:    {2}\n  həzm:        {3}\n  imza:        {4}\n  zəncir:      {5}{6}{7}\n  ləğv:        yoxlanılmayıb\n  vaxt möhürü: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: dəyişən təyin edilməyib"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' bu dialoqun idarəetmə elementi deyil"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' {3} daxilində yoxdur"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': lisenziya mətninə şriftin ingiliscə adı lazımdır, ona görə o dilin öz şriftində göstərilir; bu şrifti orada da istifadə etmək üçün ingiliscə adını yazın (məsələn, \"Malgun Gothic\")"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' qovluq olmalıdır"
-
-msgid "{} component, but the package platform is {}"
-msgstr "{1} komponent, amma paketin platforması {2}-dir"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} kind = \"{2}\" növünə aid deyil"
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} kind = \"firewall\" növünə aid deyil"
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} LANGID-ləri saxlayır (1..65535), məsələn 1041"
-
-msgid "{} holds strings"
-msgstr "{1} sətirləri saxlayır"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} uzunluğu {2}-{3} simvoldur"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} \"Açar=Dəyər\" mətnlərinin siyahısıdır"
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} mətnlər siyahısıdır, məsələn [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} 1-31 simvollu şrift adıdır, məsələn \"Segoe UI\" ({2} alındı)"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} bağlı dırnaqları və balanslı mötərizələri olan MSI şərtidir"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} sətirlər massividir, hər dəyər üçün biri"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} MSI paketləri üçündür: MSIX msiexec ilə silinmir"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} yoxdur. [file.{2}] silinsin?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} 240 simvoldan uzundur"
-
-msgid "{} is new. Add it?"
-msgstr "{1} yenidir. Əlavə edilsin?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} reyestr formatında GUID deyil"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} bu rubrapack-in istifadə etdiyi kod deyil{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} bu paketin [file.*]-ını göstərən \"file:<ID>\" olmalıdır"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} {2}-{3} hərf, rəqəm, '.' və ya '-' olmalı, '.' ilə başlamamalıdır ('{4}' alındı)"
-
-msgid "{} must be a GUID"
-msgstr "{1} GUID olmalıdır"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} {{12345678-...} kimi GUID olmalıdır ('{2}' alındı)"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} http:// və ya https:// ünvanı olmalıdır ('{2}' alındı)"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} https://, http:// və ya file:// ünvanı, ya da \\\\server\\share yolu olmalıdır ('{2}' alındı)"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} upgrade-code-dan fərqli olmalıdır (hər arxitektura üçün bir təkmilləşdirmə ailəsi)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} üçün Windows {2} və ya daha yeni quruluş lazımdır: [msix] min-version = \"10.0.{3}.0\" təyin edin"
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} üçün resources/bin/rubrapack_ca-{2}.dll lazımdır, bu rubrapack onsuz qurulub"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA yoxlanılmayıb (--tsa-trust verin)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA etibarlıdır"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA etibarsızdır - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} yoxdur və ya boşdur. [files.{3}] və [dir.{4}] silinsin?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ yeni qovluqdur. Əlavə edilsin?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: xətalar: {2}{-3}, xəbərdarlıqlar: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: xətalar: {2}{-3}, xəbərdarlıqlar: {4}{-5} ({6} ilə müqayisədə)\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} fayl, {3} bayt\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} fayl, {3} xəta, 0 xəbərdarlıq\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: daha {2} diaqnostika göstərilmədi\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' proqram (.exe) deyil"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' rubrapack-ın yerləşdirdiyi standart əməliyyat deyil"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: '{2}' faylı bu paketin [file.*]-ı deyil"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' faylı proqram deyil (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' bağlanmayıb ('$(' mətni üçün '$$(' yazın)"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' paketin öz dilidir ({2}); o mətni şəkilçisiz verin"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' Windows Installer-ə çoxsətirli dəyər yazdırır; type = \"multi\" və massivdən istifadə edin"
+
+msgid "'_' in numbers is not supported"
+msgstr "ədədlərdə '_' dəstəklənmir"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' ən çoxu bir əmr adı qəbul edir"
+
+msgid "'version' takes no arguments"
+msgstr "'version' arqument qəbul etmir"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' artıq mövcuddur; olduğu kimi saxlanılır"
@@ -414,18 +288,6 @@ msgstr "'{1}' heç bir transformasiyanı adlandırmır (xülasə xassəsi 8): ya
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' qovluqla başlayır: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' {4}-a malikdir; heç nə çıxarılmadı"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} giriş, {3} limitindən çox (--limit-entries); heç nə çıxarılmadı"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' və '{3}' Windows-da eyni yol olardı; heç nə çıxarılmadı"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': '{2}' faylı öz MsiFileHash-inə uyğun deyil"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': '{2}' faylının komponenti və ya kataloqu yoxdur"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': '{2}' faylı {3} baytdır, File cədvəli {4} deyir"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': '{2}' faylı '{3}' cabinet-ində yoxdur"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': '{2}' faylı {3} baytdır, File cədvəli {4} deyir"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': xarici cabinet-ləri imza ilə əhatə olunmur (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': {2}-dən vaxt möhürü: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': '{2}' transformasiyası '{3}' ilə müqayisədə oxuna bilmir: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' paketin öz dilidir ({2}); o mətni şəkilçisiz verin"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' Windows Installer-ə çoxsətirli dəyər yazdırır; type = \"multi\" və massivdən istifadə edin"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' {4}-a malikdir; heç nə çıxarılmadı"
 
-msgid "'_' in numbers is not supported"
-msgstr "ədədlərdə '_' dəstəklənmir"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} giriş, {3} limitindən çox (--limit-entries); heç nə çıxarılmadı"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' ən çoxu bir əmr adı qəbul edir"
-
-msgid "'version' takes no arguments"
-msgstr "'version' arqument qəbul etmir"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs .msi üçündür"
@@ -549,14 +408,14 @@ msgstr "--key-store Windows sertifikat anbarıdır; başqa yerdə açar faylınd
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store sertifikatın SHA-1 barmaq izini qəbul edir (40 onaltılıq rəqəm)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: belə dil yoxdur (daxili: {2}; başqası üçün öz dil paketi lazımdır, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (və ya RUBRAPACK_LANG) bu mətnlərin dilini seçir: {1} və ya dil paketi olan dil.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang üçün dil lazımdır, məsələn en və ya ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: belə dil yoxdur (daxili: {2}; başqası üçün öz dil paketi lazımdır, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages dialoqlar tələb edir: --ui də verin"
@@ -579,14 +438,14 @@ msgstr "--previous iki .msi paketini müqayisə edir"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: əməliyyat sisteminin kök sertifikatları oxuna bilmir"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target msi və ya msix qəbul edir ('{1}' alındı)"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} '{2}' çıxışına uyğun deyil"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} həyata keçirilməyib (msi və ya msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target msi və ya msix qəbul edir ('{1}' alındı)"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots və --proxy --timestamp ilə birlikdə gedir"
@@ -609,14 +468,14 @@ msgstr "--winget üçün [winget] cədvəli lazımdır: identifier, installer-ur
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget paketin bir faylda olmasını tələb edir: winget bir fayl yükləyir, deməli cab = \"external\" olmaz"
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D üçün AD=DƏYƏR lazımdır ('{1}' alındı)"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} iki dəfə verilib"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' Windows adıdır; dəyişənə başqa ad verin"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D üçün AD=DƏYƏR lazımdır ('{1}' alındı)"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i hər cavabı soruşur; ya -i, ya da seçimləri verin"
@@ -792,11 +651,11 @@ msgstr "TOML alt dəsti"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "UTF-16 big-endian faylları dəstəklənmir; UTF-8 kimi saxlayın"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} əvvəlki versiyanın {2}-dən fərqlidir: bu paket onu əvəz etmir"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode reyestr formatında GUID deyil"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} əvvəlki versiyanın {2}-dən fərqlidir: bu paket onu əvəz etmir"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Dəyər (mətn, ədəd, true/false, [\"a\", \"b\"]; - açarı silir)"
@@ -821,30 +680,6 @@ msgstr "Windows '{1}' üçün nəyin quraşdırıldığını demədi"
 
 msgid "Windows name"
 msgstr "Windows adı"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] üçün '{4}' lazımdır"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] birləşdirmə moduluna daxil ola bilməz; onu birləşdirən paketdə olur"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] hələ dəstəklənmir ({3} üçün planlaşdırılıb)"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] MSIX-ə daxil ola bilməz; MSIX-i onsuz qurmaq üçün msi-only = true əlavə edin"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] istifadəçinin AppData və ya LocalAppData qovluğundadır: bütün istifadəçilər üçün quraşdırılan dual paket onu yalnız quraşdıran istifadəçinin profilinə qoyur"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: birləşdirmə modulunda ID ən çoxu 35 simvoldur (ona modulun GUID-i əlavə olunur)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] üçün ID lazımdır: [{2}.ID] yazın"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] ID qəbul etmir: [{2}] yazın"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml-də </Types> yoxdur"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] InstallFinalize-dən əvvəl bu paketin faylını işə sal
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] bir şeyi işə salır: run (exe), dll (quraşdırılmış DLL) və ya binary (paketdəki DLL); və ya do və undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} tək əməliyyat üçündür, do/undo cütü üçün deyil"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: quraşdırılmış faylı işə salan təxirə salınmış əməliyyat InstallFiles-dan sonra olmalıdır (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data təxirə salınmış, commit və ya rollback əməliy
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry DLL-in funksiyasıdır; run args alır"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} tək əməliyyat üçündür, do/undo cütü üçün deyil"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: MSIX üçün args sadə mətn olmalıdır (quraşdırmada doldurulan [...] yox)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: onun mənbəyi paketə daxil olan fayl olmalıdır"
 msgid "[define] values must be strings"
 msgstr "[define] dəyərləri sətir olmalıdır"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] üçün '{2}' lazımdır"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] image tələb edir"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] üçün 'text' lazımdır"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] üçün 'values' lazımdır"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}]-də {2} idarəetmə elementi var; ən çoxu 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] üçün '{2}' lazımdır"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}]-də [dialog-control.*] yoxdur"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}]-də {2} idarəetmə elementi var; ən çoxu 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] digər dialoqlar vasitəsilə özündən sonra yerləşdirilib"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] artıq öz proqramının qovluğundadır; isolate-for başqa 
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] istifadəçi profilindədir və component-guid var: onun açar yolu fayl olaraq qalır, Windows qaydaları isə orada HKCU dəyəri istəyir (ICE38); onu almaq üçün component-guid-i çıxarın"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' .NET assembly deyil (Assembly sətri olan CLI başlığı yoxdur)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: '{2}' manifesti eyni dir və feature-də (eyni when ilə) ol
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: manifest publicKeyToken \"{2}\" adlandırır, lakin --key açarının tokeni \"{3}\"-dir"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: '{2}' faylı DLL deyil"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: '{2}' manifesti başqa assembly-nindir və ya özü assembly-dir"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer {2} işləyicisini DLL-dən yükləyir; [com.{3}] proqramdır"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files-da '{1}' yoxdur (başladıcı)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: '{2}' faylı DLL deyil"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: '{2}' faylı DLL deyil"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] sürücüsünü bir dəfə göstərir: driver (bir [odbc-driver]) və ya driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded bir MSI üçündür; MSIX-in öz quraşdırıcı interfeys
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] üçün [package] daxilində ui = \"basic\" və ya başqa dialoq dəsti lazımdır (və ya embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] istifadəçinin AppData və ya LocalAppData qovluğundadır: bütün istifadəçilər üçün quraşdırılan dual paket onu yalnız quraşdıran istifadəçinin profilinə qoyur"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: birləşdirmə modulunda ID ən çoxu 35 simvoldur (ona modulun GUID-i əlavə olunur)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] MSIX-ə daxil ola bilməz; MSIX-i onsuz qurmaq üçün msi-only = true əlavə edin"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] üçün ID lazımdır: [{2}.ID] yazın"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] ID qəbul etmir: [{2}] yazın"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] birləşdirmə moduluna daxil ola bilməz; onu birləşdirən paketdə olur"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] hələ dəstəklənmir ({3} üçün planlaşdırılıb)"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] üçün '{4}' lazımdır"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} idarəetmə ardıcıllığı Unicode skalyar dəyəri deyil"
 
@@ -1316,18 +1175,6 @@ msgstr "paketin `lint`-i: dialoqlar, kod səhifəsi, mətnin normallaşdırılma
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "MSIX paketinin və ya dəstinin `lint`-i"
-
-msgid "a {} control has no property"
-msgstr "{1} idarəetməsinin property-si yoxdur"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "{1} idarəetmə elementinin mətni yoxdur; yanına mətn elementi qoyun"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "{1} idarəetmə elementinə dəyərlərindən biri standart olan [property.{2}] lazımdır (səssiz quraşdırma ondan istifadə edir)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "{1} paketi HKLM-ə yaza bilməz; HKMU istifadə edin"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr ".msix çıxışı icra faylını adlandıran [msix-app.ID] cədvəli tələb edir"
@@ -1587,6 +1434,18 @@ msgstr "faylla 'with' gedən dəyər o faylın xüsusiyyətini götürür"
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "versiya nöqtələrlə 3 və ya 4 ədəddir, məsələn 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "{1} idarəetməsinin property-si yoxdur"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "{1} idarəetmə elementinin mətni yoxdur; yanına mətn elementi qoyun"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "{1} idarəetmə elementinə dəyərlərindən biri standart olan [property.{2}] lazımdır (səssiz quraşdırma ondan istifadə edir)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "{1} paketi HKLM-ə yaza bilməz; HKMU istifadə edin"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account LocalSystem, LocalService və ya NetworkService olmalıdır"
 
@@ -1677,14 +1536,14 @@ msgstr "as \"system\" və ya \"user\" olmalıdır (alındı '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly \"dotnet\" və ya \"win32\" olmalıdır"
 
-msgid "at most {} languages besides English"
-msgstr "ingiliscədən əlavə ən çoxu {1} dil"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "ən çoxu 100 [msix-app.*] cədvəli"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "ən çoxu 50 [action.*] cədvəli (bu faylda {1})"
+
+msgid "at most {} languages besides English"
+msgstr "ingiliscədən əlavə ən çoxu {1} dil"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color \"transparent\" və ya \"#RRGGBB\"-dir, məsələn \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "'{1}' mənbə faylı oxuna bilmir"
 msgid "cannot read that folder"
 msgstr "o qovluq oxuna bilmir"
 
-msgid "cannot read the {} file '{}'"
-msgstr "{1} faylı '{2}' oxuna bilmir"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "PIN faylı '{1}' oxuna bilmir"
 
@@ -1776,8 +1632,8 @@ msgstr "parol faylı '{1}' oxuna bilmir"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "'{2}' yanındakı sıxılmamış '{1}' faylı oxuna bilmir"
 
-msgid "cannot write {}"
-msgstr "{1} yazıla bilmir"
+msgid "cannot read the {} file '{}'"
+msgstr "{1} faylı '{2}' oxuna bilmir"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' yazıla bilmir"
@@ -1793,6 +1649,9 @@ msgstr "menyu faylları '{1}' yanına yazıla bilmir"
 
 msgid "cannot write the resource package of {}"
 msgstr "{1}-in resurs paketi yazıla bilmir"
+
+msgid "cannot write {}"
+msgstr "{1} yazıla bilmir"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities adlar massividir, məsələn [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "mənbə yollarını yoxlayın (mənbə faylına nisbətən); başqa arxi
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "yazılışı (mesaj ən yaxın adı təklif edir) və cədvəlin açarlarını yoxlayın"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class {{12345678-...} kimi GUID olmalıdır ('{1}' alındı)"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "{1} sinfinə artıq [com.{2}] xidmət edir"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "{1} sinfi [msix-extension.{2}]-də də var"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class {{12345678-...} kimi GUID olmalıdır ('{1}' alındı)"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "preflight = false ilə close-programs-ın təsiri yoxdur"
@@ -1848,14 +1707,14 @@ msgstr "{1} sütunu etibarlı UTF-8 deyil"
 msgid "column {} may not be null"
 msgstr "{1} sütunu null ola bilməz"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "{1} sütunu: {2} sütunun diapazonundan kənardadır"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "{1} sütunu: {2} UTF-16 vahidi, sütun {3} saxlayır"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "{1} sütunu: {2} simvol, sütun {3} saxlayır"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "{1} sütunu: {2} sütunun diapazonundan kənardadır"
 
 msgid "command '{}' is not implemented yet"
 msgstr "'{1}' əmri hələ həyata keçirilməyib"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true Windows 19041 və ya daha yeni quruluş tələb
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false ilə extra-files-ın təsiri yoxdur"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "preflight = false ilə surrogate-host-ın təsiri yoxdur"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" və ya \"delete\" olmalıdır ('{1}' alındı)"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "{1} xüsusiyyəti yoxdur: onu olan quraşdırmalar içindəkini itirir"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "'{1}' xüsusiyyəti öz əcdadıdır"
@@ -2015,6 +1868,9 @@ msgstr "'{1}' xüsusiyyəti təyin edilməyib"
 
 msgid "feature parent '{}' is not defined"
 msgstr "'{1}' valideyn xüsusiyyəti təyin edilməyib"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "{1} xüsusiyyəti yoxdur: onu olan quraşdırmalar içindəkini itirir"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "'{1}' faylı artıq '{2}' xidmətini işlədir"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent üçün valideyn lazımdır"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "şriftlərə scope = \"machine\" lazımdır (bu {1}-dir)"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "{1} formatı daha yeni rubrapack tələb edir (bu, {2} formatını oxuyur)"
-
 msgid "format is a whole number: format = {}"
 msgstr "format tam ədəddir: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "{1} formatı daha yeni rubrapack tələb edir (bu, {2} formatını oxuyur)"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "--pass-env və ya --pass-file verin, ikisini birlikdə yox"
@@ -2340,12 +2196,6 @@ msgstr "launcher files-dakı PSF başladıcısının fayl adıdır, məsələn \
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license .txt, .md (sadə mətn kimi göstərilir) və ya .rtf faylı olmalıdır"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} sətir {2}: {3} sütunu NFC-də deyil ({4} sətir{-5}); build --nfc qovluq, fayl və qısayol adlarını NFC-yə gətirir"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: kod səhifəsi {1}, 65001 deyil: mətn UTF-8 kimi yoxlanılmır, enlər yalnız ASCII üçün"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: problem yoxdur\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: yuxarıdakı problemlərə baxın\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} sətir {2}: {3} sütunu NFC-də deyil ({4} sətir{-5}); build --nfc qovluq, fayl və qısayol adlarını NFC-yə gətirir"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "tokenin və ya Windows sertifikat anbarının imzalaya biləcəyi açarları siyahılayır"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "'{1}' loqosu və onun .scale-100 variantı hər ikisi var: birini saxlayın"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "{2} miqyasında '{1}' loqosu PNG faylı deyil"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "{2} miqyasında '{1}' loqosu {3}x{4} pikseldir; {5}x{6} olmalıdır"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "{2} miqyasında '{1}' loqosu PNG faylı deyil"
+msgid "logo '{}' is not a PNG file"
+msgstr "'{1}' loqosu PNG faylı deyil"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "'{1}' loqosu {2}x{3} pikseldir; fayl növünün loqosu kvadrat olmalıdır"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "'{1}' loqosu {2}x{3} pikseldir; {4}x{5} olmalıdır"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "'{1}' loqosu PNG faylı deyil"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "'{1}' loqosu tapılmadı (.scale-100 ... .scale-400 variantları kimi də)"
@@ -2598,11 +2454,11 @@ msgstr "yaddaş çatışmır"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "'{1}' çıxışı: rubrapack .msi, .msm, .msix, .msixbundle, .msixupload və zəncirin quraşdırma .exe-sini yazır"
 
-msgid "package '{}' {}"
-msgstr "'{1}' paketi {2}"
-
 msgid "package '{}' not found"
 msgstr "'{1}' paketi tapılmadı"
+
+msgid "package '{}' {}"
+msgstr "'{1}' paketi {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent başqa məhsulun upgrade-code-u olmalıdır, bu paketinki yox"
@@ -2721,11 +2577,11 @@ msgstr "təkmilləşdirmə bu versiyanı siləndə recursive = true heç vaxt i�
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true qovluğu içindəki hər şeylə silir; 'name' qəbul etmir"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} bu paketin {2} versiyasından yuxarıdır"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' 1.2.3 kimi versiya olmalıdır"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} bu paketin {2} versiyasından yuxarıdır"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message üçün refuse-upgrade-below lazımdır"
@@ -2889,11 +2745,11 @@ msgstr "xülasə məlumatı hələ IDT kimi göstərilə bilmir"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name ASCII olmalıdır (xülasə məlumatı yalnız ASCII saxlayır)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false ilə surrogate-host-ın təsiri yoxdur"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols .pdb fayllarının siyahısıdır, məsələn [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "cədvəl {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "'{1}' cədvəli oxunmazdır"
@@ -2906,6 +2762,9 @@ msgstr "cədvəl adı gözlənilirdi"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "cədvəl adlarının ən çoxu iki hissəsi olur: [kind] və ya [kind.ID]"
+
+msgid "table {} {}"
+msgstr "cədvəl {1} {2}"
 
 msgid "tables"
 msgstr "cədvəllər"
@@ -3306,11 +3165,11 @@ msgstr "types: hər biri \".ext\" və ya \"*\"-dır (hər fayl)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: hər biri '.' və kiçik hərflər, rəqəmlər, '_' və ya '-'-dir (alındı '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" istifadəçiyə mövcud olmayan '{2}' dir-in qovluğunu seçməyə imkan verir ([ui] install-dir təyin edin)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" seçim üçün [feature.*] cədvəllərini tələb edir"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" istifadəçiyə mövcud olmayan '{2}' dir-in qovluğunu seçməyə imkan verir ([ui] install-dir təyin edin)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui none, basic, minimal, installdir və ya features olmalıdır (alındı '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false on = \"uninstall\" və ya \"both\" üçündür (quraşd�
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code {{12345678-1234-1234-1234-123456789ABC} kimi GUID olmalıdır"
 
-msgid "usage: rubrapack {}"
-msgstr "istifadə: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "istifadə: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "istifadə: rubrapack inspect <file.cab> (cədvəlsiz və ya seçimsiz)"
 
@@ -3386,6 +3239,12 @@ msgstr "istifadə: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "istifadə: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "istifadə: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "istifadə: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "yolda '/' istifadə edin"
@@ -3444,6 +3303,9 @@ msgstr "xəbərdarlıq"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "diaqnostik kodun mənası, onu daşıyan mesajlar, nə etmək lazımdır və təlimat harada ətraflı danışır"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "siyasətin rubrapack köməkçi DLL-ni blokladığı yerdə bu paket quraşdırılmır (Windows Installer onsuz bunları edə bilmir):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with \"file:<ID>\" olmalıdır"
 
@@ -3485,6 +3347,147 @@ msgstr "x + width ən çox 370 olmalıdır (səhifənin eni)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height ən çox 234 olmalıdır (düymələrin üstündəki xətt)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  struktur:    {2}\n  həzm:        {3}\n  imza:        {4}\n  zəncir:      {5}{6}{7}\n  ləğv:        yoxlanılmayıb\n  vaxt möhürü: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' bu dialoqun idarəetmə elementi deyil"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' {3} daxilində yoxdur"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': lisenziya mətninə şriftin ingiliscə adı lazımdır, ona görə o dilin öz şriftində göstərilir; bu şrifti orada da istifadə etmək üçün ingiliscə adını yazın (məsələn, \"Malgun Gothic\")"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' qovluq olmalıdır"
+
+msgid "{} component, but the package platform is {}"
+msgstr "{1} komponent, amma paketin platforması {2}-dir"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} kind = \"firewall\" növünə aid deyil"
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} kind = \"{2}\" növünə aid deyil"
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} LANGID-ləri saxlayır (1..65535), məsələn 1041"
+
+msgid "{} holds strings"
+msgstr "{1} sətirləri saxlayır"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} \"Açar=Dəyər\" mətnlərinin siyahısıdır"
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} mətnlər siyahısıdır, məsələn [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} 1-31 simvollu şrift adıdır, məsələn \"Segoe UI\" ({2} alındı)"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} bağlı dırnaqları və balanslı mötərizələri olan MSI şərtidir"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} sətirlər massividir, hər dəyər üçün biri"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} MSI paketləri üçündür: MSIX msiexec ilə silinmir"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} yoxdur. [file.{2}] silinsin?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} 240 simvoldan uzundur"
+
+msgid "{} is new. Add it?"
+msgstr "{1} yenidir. Əlavə edilsin?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} reyestr formatında GUID deyil"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} bu rubrapack-in istifadə etdiyi kod deyil{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} uzunluğu {2}-{3} simvoldur"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} bu paketin [file.*]-ını göstərən \"file:<ID>\" olmalıdır"
+
+msgid "{} must be a GUID"
+msgstr "{1} GUID olmalıdır"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} {{12345678-...} kimi GUID olmalıdır ('{2}' alındı)"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} http:// və ya https:// ünvanı olmalıdır ('{2}' alındı)"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} https://, http:// və ya file:// ünvanı, ya da \\\\server\\share yolu olmalıdır ('{2}' alındı)"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} {2}-{3} hərf, rəqəm, '.' və ya '-' olmalı, '.' ilə başlamamalıdır ('{4}' alındı)"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} upgrade-code-dan fərqli olmalıdır (hər arxitektura üçün bir təkmilləşdirmə ailəsi)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} üçün Windows {2} və ya daha yeni quruluş lazımdır: [msix] min-version = \"10.0.{3}.0\" təyin edin"
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} üçün resources/bin/rubrapack_ca-{2}.dll lazımdır, bu rubrapack onsuz qurulub"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: dəyişən təyin edilməyib"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA yoxlanılmayıb (--tsa-trust verin)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA etibarlıdır"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA etibarsızdır - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} yoxdur və ya boşdur. [files.{3}] və [dir.{4}] silinsin?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ yeni qovluqdur. Əlavə edilsin?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' proqram (.exe) deyil"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' rubrapack-ın yerləşdirdiyi standart əməliyyat deyil"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: '{2}' faylı bu paketin [file.*]-ı deyil"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' faylı proqram deyil (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: xətalar: {2}{-3}, xəbərdarlıqlar: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: xətalar: {2}{-3}, xəbərdarlıqlar: {4}{-5} ({6} ilə müqayisədə)\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} fayl, {3} bayt\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} fayl, {3} xəta, 0 xəbərdarlıq\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: daha {2} diaqnostika göstərilmədi\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "[ProductName] proqramının eyni və ya daha yeni versiyası artıq quraşdırılıb."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] bu kompüterə quraşdırıla bilməz: quraşdırma üçün bu kompüterin siyasətinin işə salınmasına icazə vermədiyi köməkçi proqram lazımdır. İnzibatçıdan icazə verməsini xahiş edin."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Bu paket quraşdırılmış köhnə [ProductName] versiyasını təkmilləşdirə bilməz. Əvvəlcə onu silin, sonra bu quraşdırmanı yenidən başladın:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Faylı kopyala"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Faylı sil"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Fayla yamaq"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Qovluq yarat"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Qovluğu sil"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Reyestr dəyərini yaz"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Reyestr dəyərini sil"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Reyestr açarını sil"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Qısayol yarat"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Qısayolu sil"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Xidməti quraşdır"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Xidmətə nəzarət et"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "INI dəyərini yaz"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Mühit dəyişənini təyin et"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Şrifti qeydiyyata al"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Şriftin qeydiyyatını ləğv et"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Əməliyyatı icra et"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

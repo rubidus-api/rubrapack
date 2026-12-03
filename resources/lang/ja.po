@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Yu Gothic UI\n"
 "X-Rubrapack-Group: 1\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, ダイアログ {6}{7}\n  1 名前、製造元、バージョン、アーキテクチャ       2 インストール先、対象ユーザー\n  3 ダイアログ、使用許諾、言語                    4 選択可能な部分\n  5 ショートカット                                6 ファイル: プログラム フォルダーに合わせる\n  7 任意のキー                                    v 表示   l lint   s 保存   q 終了\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nこのコードを使うメッセージ (* は名前または値):\n"
 
@@ -33,11 +30,8 @@ msgstr "\n結果は stdout に、診断は stderr に出力します。\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\n対処: {1}。\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} はなくなりましたが、ショートカットがそれを開きます: 先にショートカット (5) を変更してください\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  そこにファイル {1} 個とフォルダー {2} 個があります\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, ダイアログ {6}{7}\n  1 名前、製造元、バージョン、アーキテクチャ       2 インストール先、対象ユーザー\n  3 ダイアログ、使用許諾、言語                    4 選択可能な部分\n  5 ショートカット                                6 ファイル: プログラム フォルダーに合わせる\n  7 任意のキー                                    v 表示   l lint   s 保存   q 終了\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7、v、l、s または q\n"
@@ -90,6 +84,12 @@ msgstr "  長すぎます。もう一度どうぞ\n"
 msgid "  y or n\n"
 msgstr "  y または n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  そこにファイル {1} 個とフォルダー {2} 個があります\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} はなくなりましたが、ショートカットがそれを開きます: 先にショートカット (5) を変更してください\n"
+
 msgid " (changed)"
 msgstr " (変更あり)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) は {2} です: パスの先頭か、Windows インストーラ�
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) はパスの起点にできるフォルダーではありません (dir ID、または ProgramFiles、LOCALAPPDATA、ProgramData ... - マニュアルの Paths を参照){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  構造:         {2}\n  ダイジェスト: {3}\n  署名:         {4}\n  証明書チェーン: {5}{6}{7}\n  失効確認:     未確認\n  タイムスタンプ: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: 変数が設定されていません"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' はこのダイアログのコントロールではありません"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' は {3} にありません"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': 使用許諾の文章には書体の英語名が必要なので、その言語の標準の書体で表示します。ここでもこの書体を使うには英語名 (\"Malgun Gothic\" など) を書いてください"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' はフォルダーである必要があります"
-
-msgid "{} component, but the package platform is {}"
-msgstr "{1} のコンポーネントですが、パッケージのプラットフォームは {2} です"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} は kind = \"{2}\" には属しません"
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} は kind = \"firewall\" には属しません"
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} には 1041 のような LANGID (1..65535) を書きます"
-
-msgid "{} holds strings"
-msgstr "{1} には文字列を書きます"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} の長さは {2}～{3} 文字です"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} は \"Key=Value\" テキストのリストです"
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} はテキストのリストです (例: [\"{2}\"])"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} は 1 から 31 文字の書体名です (\"Segoe UI\" など。{2} 文字でした)"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} は引用符が閉じ、かっこの対応が取れた MSI の条件です"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} は値ごとに 1 つの文字列の配列です"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} は MSI パッケージ用です: MSIX は msiexec では削除されません"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} はなくなりました。[file.{2}] を削除しますか?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} が 240 文字を超えています"
-
-msgid "{} is new. Add it?"
-msgstr "{1} は新しいファイルです。追加しますか?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} がレジストリ形式の GUID ではありません"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} はこの rubrapack が使うコードではありません{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} はこのパッケージの [file.*] を指す \"file:<ID>\" でなければなりません"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} は {2}～{3} 文字の英字、数字、'.'、'-' で、'.' で始まらないものでなければなりません ('{4}' でした)"
-
-msgid "{} must be a GUID"
-msgstr "{1} は GUID でなければなりません"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} は {12345678-...} のような GUID でなければなりません ('{2}' でした)"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} は http:// か https:// のアドレスである必要があります ('{2}' を受け取りました)"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} は https://、http://、file:// のアドレスか \\\\server\\share のパスでなければなりません ('{2}' でした)"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} は upgrade-code と違う値でなければなりません (アーキテクチャごとに 1 つのアップグレード ファミリ)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} には Windows ビルド {2} 以降が必要です: [msix] min-version = \"10.0.{3}.0\" を設定してください"
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} には resources/bin/rubrapack_ca-{2}.dll が必要ですが、この rubrapack はそれなしでビルドされています"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}、TSA 未確認 (--tsa-trust を指定してください)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}、TSA 信頼済み"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}、TSA 信頼されていません - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} はなくなったか空です。[files.{3}] と [dir.{4}] を削除しますか?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ は新しいフォルダーです。追加しますか?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: エラー {2} 件{-3}、警告 {4} 件{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: エラー {2} 件{-3}、警告 {4} 件{-5} ({6} と比較)\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: ファイル {2} 個、{3} バイト\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: ファイル {2} 個、エラー {3} 件、警告 0 件\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: ほかに {2} 件の診断を表示していません\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' はプログラム (.exe) ではありません"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' は rubrapack が置く標準アクションではありません"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: ファイル '{2}' はこのパッケージの [file.*] ではありません"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: ファイル '{2}' はプログラム (.exe) ではありません"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' が閉じていません (文字列 '$(' は '$$(' と書きます)"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' はパッケージ自身の言語 ({2}) です。その文字列は接尾辞なしで書いてください"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' があると Windows インストーラーは複数文字列を書きます。type = \"multi\" と配列を使ってください"
+
+msgid "'_' in numbers is not supported"
+msgstr "数値の '_' には対応していません"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' に指定できるコマンド名は 1 つまでです"
+
+msgid "'version' takes no arguments"
+msgstr "'version' は引数を取りません"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' は既にあります。そのままにします"
@@ -414,18 +288,6 @@ msgstr "'{1}' は変換を指定していません (概要プロパティ 8): �
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' はフォルダーで始めます: \"$(ProgramFiles)/Example\"、\"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' には {4} があります。何も展開していません"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': 項目が {2} 個あり、上限 {3} (--limit-entries) を超えています。何も展開していません"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' と '{3}' は Windows では同じパスになります。何も展開していません"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': ファイル '{2}' は MsiFileHash と一致しません"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': ファイル '{2}' にはコンポーネントかディレクトリがありません"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': ファイル '{2}' は {3} バイトですが、File テーブルでは {4} です"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': ファイル '{2}' はキャビネット '{3}' にありません"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': ファイル '{2}' は {3} バイトですが、File テーブルでは {4} です"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': 外部キャビネットは署名の対象外です (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': {2} のタイムスタンプ: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': 変換 '{2}' を '{3}' と比べて読めません: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' はパッケージ自身の言語 ({2}) です。その文字列は接尾辞なしで書いてください"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' があると Windows インストーラーは複数文字列を書きます。type = \"multi\" と配列を使ってください"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' には {4} があります。何も展開していません"
 
-msgid "'_' in numbers is not supported"
-msgstr "数値の '_' には対応していません"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': 項目が {2} 個あり、上限 {3} (--limit-entries) を超えています。何も展開していません"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' に指定できるコマンド名は 1 つまでです"
-
-msgid "'version' takes no arguments"
-msgstr "'version' は引数を取りません"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs は .msi 用です"
@@ -549,14 +408,14 @@ msgstr "--key-store は Windows の証明書ストアです。ほかの環境で
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store は証明書の SHA-1 拇印 (16 進 40 桁) を取ります"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: その言語はありません (組み込み: {2}。ほかの言語には言語パック {3}.po が必要です)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (または RUBRAPACK_LANG) でこれらの表示の言語を選びます: {1}、または言語パックのある言語。\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang には en や ko のような言語が必要です"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: その言語はありません (組み込み: {2}。ほかの言語には言語パック {3}.po が必要です)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages にはダイアログが必要です: --ui も指定してください"
@@ -579,14 +438,14 @@ msgstr "--previous は 2 つの .msi パッケージを比べます"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: オペレーティング システムのルート証明書を読めません"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target は msi か msix を取ります ('{1}' でした)"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} は出力 '{2}' と合いません"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} は実装されていません (msi または msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target は msi か msix を取ります ('{1}' でした)"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust、--tls-trust、--system-roots、--proxy は --timestamp と一緒に使います"
@@ -609,14 +468,14 @@ msgstr "--winget には [winget] テーブルが必要です: identifier, instal
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget にはパッケージが 1 つのファイルである必要があります (winget は 1 つをダウンロードするため cab = \"external\" は不可)"
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D には NAME=VALUE が必要です ('{1}' でした)"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} が 2 回指定されています"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' は Windows の名前です。変数には別の名前を付けてください"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D には NAME=VALUE が必要です ('{1}' でした)"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i はすべての答えを尋ねます。-i かオプションのどちらかを指定してください"
@@ -792,11 +651,11 @@ msgstr "TOML のサブセット"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "UTF-16 ビッグ エンディアンのファイルには対応していません。UTF-8 で保存してください"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} は前のバージョンの {2} と違います: このパッケージはそれを置き換えません"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode がレジストリ形式の GUID ではありません"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} は前のバージョンの {2} と違います: このパッケージはそれを置き換えません"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "値 (文字列、数値、true/false、[\"a\", \"b\"]。- でキーを削除)"
@@ -821,30 +680,6 @@ msgstr "Windows は '{1}' について何がインストールされているか
 
 msgid "Windows name"
 msgstr "Windows の名前"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] には '{4}' が必要です"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] はマージ モジュールに入れられません。マージする側のパッケージが持ちます"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] にはまだ対応していません ({3} で予定)"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] は MSIX に入れられません。msi-only = true を追加すると、それなしで MSIX をビルドします"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] はユーザーの AppData または LocalAppData にあります。dual パッケージをすべてのユーザー用にインストールすると、インストールするユーザーのプロファイルにだけ入ります"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: マージ モジュールの ID は 35 文字までです (モジュールの GUID が付け足されます)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] には ID が必要です: [{2}.ID] と書いてください"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] は ID を取りません: [{2}] と書いてください"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml に </Types> がありません"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] は InstallFinalize より前にこのパッケージのフ
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] は 1 つを実行します: run(exe)、dll(インストール済み DLL)、binary(パッケージ内の DLL)。または do と undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} は単一アクション用で、do/undo のペア用ではありません"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: インストールされたファイルを実行する遅延アクションは InstallFiles の後に置きます(sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data は deferred・commit・rollback のアクション�
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry は DLL の関数です。run は args を取ります"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} は単一アクション用で、do/undo のペア用ではありません"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: MSIX の args は単純な文字列でなければなりません (インストール時に埋まる [...] は不可)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: コピー元はパッケージに入るファイルでなけ
 msgid "[define] values must be strings"
 msgstr "[define] の値は文字列でなければなりません"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] には '{2}' が必要です"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] には image が必要です"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] には 'text' が必要です"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] には 'values' が必要です"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] にはコントロールが {2} 個あります。64 個までです"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] には '{2}' が必要です"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] には [dialog-control.*] がありません"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] にはコントロールが {2} 個あります。64 個までです"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] はほかのダイアログを経て自分自身の後に置かれています"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] はすでに自分のプログラムのフォルダーにあ�
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] はユーザー プロファイルにあり、component-guid が指定されています。キー パスはファイルのままですが、Windows の規則はそこに HKCU 値を求めます (ICE38)。HKCU 値にするには component-guid を外してください"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' は .NET アセンブリではありません (Assembly 行を持つ CLI ヘッダーがありません)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: マニフェスト '{2}' は同じ dir と feature に (同�
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: マニフェストの publicKeyToken は \"{2}\" ですが、--key のトークンは \"{3}\" です"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: ファイル '{2}' は DLL ではありません"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: マニフェスト '{2}' は別のアセンブリのもの、またはそれ自体がアセンブリです"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: エクスプローラーは {2} ハンドラーを DLL から読み込みます。[com.{3}] はプログラムです"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files に '{1}' (ランチャー) がありません"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: ファイル '{2}' は DLL ではありません"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: ファイル '{2}' は DLL ではありません"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] はドライバーを 1 つ指定します: driver([odbc-driver])か driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded は MSI 用です。MSIX には独自のインストーラ
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] には [package] の ui = \"basic\" か別のダイアログセットが必要です(または embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] はユーザーの AppData または LocalAppData にあります。dual パッケージをすべてのユーザー用にインストールすると、インストールするユーザーのプロファイルにだけ入ります"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: マージ モジュールの ID は 35 文字までです (モジュールの GUID が付け足されます)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] は MSIX に入れられません。msi-only = true を追加すると、それなしで MSIX をビルドします"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] には ID が必要です: [{2}.ID] と書いてください"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] は ID を取りません: [{2}] と書いてください"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] はマージ モジュールに入れられません。マージする側のパッケージが持ちます"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] にはまだ対応していません ({3} で予定)"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] には '{4}' が必要です"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} エスケープは Unicode スカラー値ではありません"
 
@@ -1316,18 +1175,6 @@ msgstr "パッケージの `lint`: ダイアログ、コード ページ、文�
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "MSIX パッケージやバンドルの `lint`"
-
-msgid "a {} control has no property"
-msgstr "{1} コントロールに property はありません"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "{1} コントロールに文字列がありません。隣にテキスト コントロールを置いてください"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "{1} コントロールには、値の 1 つを既定値とする [property.{2}] が必要です (サイレント インストールがそれを使います)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "{1} パッケージは HKLM に書き込めません。HKMU を使ってください"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr ".msix の出力には実行ファイルを指す [msix-app.ID] テーブルが必要です"
@@ -1587,6 +1434,18 @@ msgstr "ファイルと 'with' の値はそのファイルの機能に入りま�
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "バージョンは 1.0.0 のようにピリオドで区切った 3 つか 4 つの数です"
 
+msgid "a {} control has no property"
+msgstr "{1} コントロールに property はありません"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "{1} コントロールに文字列がありません。隣にテキスト コントロールを置いてください"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "{1} コントロールには、値の 1 つを既定値とする [property.{2}] が必要です (サイレント インストールがそれを使います)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "{1} パッケージは HKLM に書き込めません。HKMU を使ってください"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account は LocalSystem、LocalService、NetworkService のいずれかでなければなりません"
 
@@ -1677,14 +1536,14 @@ msgstr "as は \"system\" か \"user\" です('{1}' でした)"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly は \"dotnet\" か \"win32\" でなければなりません"
 
-msgid "at most {} languages besides English"
-msgstr "英語のほかの言語は {1} 個までです"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "[msix-app.*] テーブルは 100 個までです"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "[action.*] テーブルは 50 個までです (このファイルには {1} 個あります)"
+
+msgid "at most {} languages besides English"
+msgstr "英語のほかの言語は {1} 個までです"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color は \"transparent\" か \"#1E3A5F\" のような \"#RRGGBB\" です"
@@ -1749,9 +1608,6 @@ msgstr "ソース ファイル '{1}' を読めません"
 msgid "cannot read that folder"
 msgstr "そのフォルダーを読めません"
 
-msgid "cannot read the {} file '{}'"
-msgstr "{1} ファイル '{2}' を読めません"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "PIN ファイル '{1}' を読めません"
 
@@ -1776,8 +1632,8 @@ msgstr "パスワード ファイル '{1}' を読めません"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "'{2}' の隣の非圧縮ファイル '{1}' を読めません"
 
-msgid "cannot write {}"
-msgstr "{1} を書けません"
+msgid "cannot read the {} file '{}'"
+msgstr "{1} ファイル '{2}' を読めません"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' を書けません"
@@ -1793,6 +1649,9 @@ msgstr "'{1}' の隣にメニューのファイルを書けません"
 
 msgid "cannot write the resource package of {}"
 msgstr "{1} のリソース パッケージを書けません"
+
+msgid "cannot write {}"
+msgstr "{1} を書けません"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities は [\"internetClient\", \"allowElevation\"] のような名前の配列です"
@@ -1824,14 +1683,14 @@ msgstr "ソースのパス (ソース ファイルからの相対パス) を確�
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "綴りを確認してください (メッセージがいちばん近い名前を示します)。テーブルのキーも確認してください"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class は {12345678-...} のような GUID でなければなりません ('{1}' でした)"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "クラス {1} は既に [com.{2}] が提供しています"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "クラス {1} は [msix-extension.{2}] にもあります"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class は {12345678-...} のような GUID でなければなりません ('{1}' でした)"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "preflight = false のときは close-programs に効果はありません"
@@ -1848,14 +1707,14 @@ msgstr "列 {1} が有効な UTF-8 ではありません"
 msgid "column {} may not be null"
 msgstr "列 {1} は null にできません"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "列 {1}: {2} は列の範囲外です"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "列 {1}: UTF-16 単位で {2} ありますが、列に入るのは {3} までです"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "列 {1}: {2} 文字ありますが、列に入るのは {3} 文字までです"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "列 {1}: {2} は列の範囲外です"
 
 msgid "command '{}' is not implemented yet"
 msgstr "コマンド '{1}' はまだ実装されていません"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true には Windows ビルド 19041 以降が必要�
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false のときは extra-files に効果はありません"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "preflight = false のときは surrogate-host に効果はありません"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files は \"ask\"、\"keep\"、\"delete\" のいずれかでなければなりません ('{1}' でした)"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "機能 {1} はなくなりました: それを持っていたインストールは中身を失います"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "機能 '{1}' が自分自身の祖先です"
@@ -2015,6 +1868,9 @@ msgstr "機能 '{1}' は定義されていません"
 
 msgid "feature parent '{}' is not defined"
 msgstr "機能の親 '{1}' は定義されていません"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "機能 {1} はなくなりました: それを持っていたインストールは中身を失います"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "ファイル '{1}' は既にサービス '{2}' を実行しています"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent には parent が必要です"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "フォントには scope = \"machine\" が必要です (これは {1} です)"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} にはより新しい rubrapack が必要です (これが読めるのは format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format は整数です: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} にはより新しい rubrapack が必要です (これが読めるのは format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "--pass-env か --pass-file のどちらかを指定してください。両方は指定できません"
@@ -2340,12 +2196,6 @@ msgstr "launcher は files 内の PSF ランチャーのファイル名です。
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license は .txt、.md (平文で表示)、.rtf のファイルでなければなりません"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} 行 {2}: 列 {3} が NFC ではありません ({4} 行{-5})。build --nfc でフォルダー、ファイル、ショートカットの名前を NFC にします"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: コード ページ {1} は 65001 ではありません: 文字列は UTF-8 として確認せず、幅は ASCII だけ確認します"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: 問題なし\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: 上の問題を見てください\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} 行 {2}: 列 {3} が NFC ではありません ({4} 行{-5})。build --nfc でフォルダー、ファイル、ショートカットの名前を NFC にします"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "トークンか Windows の証明書ストアで署名に使えるキーを一覧にします"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "ロゴ '{1}' とその .scale-100 の版が両方あります: どちらか 1 つにしてください"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "ロゴ '{1}' の倍率 {2} は PNG ファイルではありません"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "ロゴ '{1}' の倍率 {2} は {3}x{4} ピクセルです。{5}x{6} でなければなりません"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "ロゴ '{1}' の倍率 {2} は PNG ファイルではありません"
+msgid "logo '{}' is not a PNG file"
+msgstr "ロゴ '{1}' は PNG ファイルではありません"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "ロゴ '{1}' は {2}x{3} ピクセルです。ファイルの種類のロゴは正方形でなければなりません"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "ロゴ '{1}' は {2}x{3} ピクセルです。{4}x{5} でなければなりません"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "ロゴ '{1}' は PNG ファイルではありません"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "ロゴ '{1}' が見つかりません (.scale-100 ... .scale-400 の版としても)"
@@ -2598,11 +2454,11 @@ msgstr "メモリ不足"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "出力 '{1}': rubrapack が書くのは .msi、.msm、.msix、.msixbundle、.msixupload とチェーンのセットアップ .exe です"
 
-msgid "package '{}' {}"
-msgstr "パッケージ '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "パッケージ '{1}' が見つかりません"
+
+msgid "package '{}' {}"
+msgstr "パッケージ '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent はこのパッケージ自身のものではなく、ほかの製品の upgrade-code でなければなりません"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true はアップグレードがこのバージョンを削�
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true はフォルダーを中身ごと削除します。'name' は取りません"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} はこのパッケージのバージョン {2} より上です"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' は 1.2.3 のようなバージョンでなければなりません"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} はこのパッケージのバージョン {2} より上です"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message には refuse-upgrade-below が必要です"
@@ -2889,11 +2745,11 @@ msgstr "概要情報はまだ IDT で表示できません"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name は ASCII でなければなりません (概要情報は ASCII しか持てません)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false のときは surrogate-host に効果はありません"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols は .pdb ファイルの一覧です。例: [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "テーブル {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "テーブル '{1}' が読めません"
@@ -2906,6 +2762,9 @@ msgstr "テーブル名が必要です"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "テーブル名は 2 つの部分までです: [kind] か [kind.ID]"
+
+msgid "table {} {}"
+msgstr "テーブル {1} {2}"
 
 msgid "tables"
 msgstr "テーブル"
@@ -3306,11 +3165,11 @@ msgstr "types: それぞれ \".ext\" か \"*\" (すべてのファイル) です
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: それぞれ '.' と小文字、数字、'_'、'-' です ('{1}' でした)"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" ではユーザーが dir '{2}' のフォルダーを選べますが、その dir がありません ([ui] install-dir を設定してください)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" には選ぶための [feature.*] テーブルが必要です"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" ではユーザーが dir '{2}' のフォルダーを選べますが、その dir がありません ([ui] install-dir を設定してください)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui は none、basic、minimal、installdir、features のいずれかでなければなりません ('{1}' でした)"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false は on = \"uninstall\" か \"both\" 用です (インス
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code は {12345678-1234-1234-1234-123456789ABC} のような GUID でなければなりません"
 
-msgid "usage: rubrapack {}"
-msgstr "使い方: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "使い方: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "使い方: rubrapack inspect <file.cab> (テーブルもオプションもなし)"
 
@@ -3386,6 +3239,12 @@ msgstr "使い方: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "使い方: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "使い方: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "使い方: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "path には '/' を使ってください"
@@ -3444,6 +3303,9 @@ msgstr "警告"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "診断コードの意味、そのコードを使うメッセージ、対処、マニュアルの詳しい説明の場所"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "ポリシーが rubrapack の補助 DLL をブロックする環境では、このパッケージはインストールされません (Windows Installer は DLL なしでは次を行えません):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with は \"file:<ID>\" でなければなりません"
 
@@ -3485,6 +3347,147 @@ msgstr "x + width は 370 (ページの幅) までです"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height は 234 (ボタンの上の線) までです"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  構造:         {2}\n  ダイジェスト: {3}\n  署名:         {4}\n  証明書チェーン: {5}{6}{7}\n  失効確認:     未確認\n  タイムスタンプ: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' はこのダイアログのコントロールではありません"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' は {3} にありません"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': 使用許諾の文章には書体の英語名が必要なので、その言語の標準の書体で表示します。ここでもこの書体を使うには英語名 (\"Malgun Gothic\" など) を書いてください"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' はフォルダーである必要があります"
+
+msgid "{} component, but the package platform is {}"
+msgstr "{1} のコンポーネントですが、パッケージのプラットフォームは {2} です"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} は kind = \"firewall\" には属しません"
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} は kind = \"{2}\" には属しません"
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} には 1041 のような LANGID (1..65535) を書きます"
+
+msgid "{} holds strings"
+msgstr "{1} には文字列を書きます"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} は \"Key=Value\" テキストのリストです"
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} はテキストのリストです (例: [\"{2}\"])"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} は 1 から 31 文字の書体名です (\"Segoe UI\" など。{2} 文字でした)"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} は引用符が閉じ、かっこの対応が取れた MSI の条件です"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} は値ごとに 1 つの文字列の配列です"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} は MSI パッケージ用です: MSIX は msiexec では削除されません"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} はなくなりました。[file.{2}] を削除しますか?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} が 240 文字を超えています"
+
+msgid "{} is new. Add it?"
+msgstr "{1} は新しいファイルです。追加しますか?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} がレジストリ形式の GUID ではありません"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} はこの rubrapack が使うコードではありません{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} の長さは {2}～{3} 文字です"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} はこのパッケージの [file.*] を指す \"file:<ID>\" でなければなりません"
+
+msgid "{} must be a GUID"
+msgstr "{1} は GUID でなければなりません"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} は {12345678-...} のような GUID でなければなりません ('{2}' でした)"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} は http:// か https:// のアドレスである必要があります ('{2}' を受け取りました)"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} は https://、http://、file:// のアドレスか \\\\server\\share のパスでなければなりません ('{2}' でした)"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} は {2}～{3} 文字の英字、数字、'.'、'-' で、'.' で始まらないものでなければなりません ('{4}' でした)"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} は upgrade-code と違う値でなければなりません (アーキテクチャごとに 1 つのアップグレード ファミリ)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} には Windows ビルド {2} 以降が必要です: [msix] min-version = \"10.0.{3}.0\" を設定してください"
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} には resources/bin/rubrapack_ca-{2}.dll が必要ですが、この rubrapack はそれなしでビルドされています"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: 変数が設定されていません"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}、TSA 未確認 (--tsa-trust を指定してください)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}、TSA 信頼済み"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}、TSA 信頼されていません - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} はなくなったか空です。[files.{3}] と [dir.{4}] を削除しますか?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ は新しいフォルダーです。追加しますか?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' はプログラム (.exe) ではありません"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' は rubrapack が置く標準アクションではありません"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: ファイル '{2}' はこのパッケージの [file.*] ではありません"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: ファイル '{2}' はプログラム (.exe) ではありません"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: エラー {2} 件{-3}、警告 {4} 件{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: エラー {2} 件{-3}、警告 {4} 件{-5} ({6} と比較)\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: ファイル {2} 個、{3} バイト\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: ファイル {2} 個、エラー {3} 件、警告 0 件\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: ほかに {2} 件の診断を表示していません\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "同じまたは新しいバージョンの [ProductName] が既にインストールされています。"
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "このコンピューターには [ProductName] をインストールできません。セットアップに必要な補助プログラムの実行が、このコンピューターのポリシーで許可されていません。管理者に許可を依頼してください。"
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "インストール済みの古いバージョンの [ProductName] はこのパッケージでアップグレードできません。先に削除してから、もう一度このインストールを実行してください:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "ファイルのコピー"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "ファイルの削除"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "ファイルのパッチ"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "フォルダーの作成"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "フォルダーの削除"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "レジストリ値の書き込み"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "レジストリ値の削除"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "レジストリ キーの削除"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "ショートカットの作成"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "ショートカットの削除"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "サービスのインストール"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "サービスの制御"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "INI 値の書き込み"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "環境変数の設定"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "フォントの登録"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "フォントの登録解除"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "アクションの実行"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Leelawadee UI\n"
 "X-Rubrapack-Group: 2\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, กล่องโต้ตอบ {6}{7}\n  1 ชื่อ, ผู้ผลิต, เวอร์ชัน, สถาปัตยกรรม              2 โฟลเดอร์ที่ติดตั้ง, ติดตั้งให้ใคร\n  3 กล่องโต้ตอบ, สิทธิ์การใช้งาน, ภาษา             4 ส่วนที่เลือกได้\n  5 ทางลัด                                        6 ไฟล์: ให้ตรงกับโฟลเดอร์โปรแกรม\n  7 คีย์ใดก็ได้                                     v ดู   l lint   s บันทึก   q ออก\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nข้อความที่มีรหัสนี้ (* แทนชื่อหรือค่า):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nผลลัพธ์ไปที่ stdout ส่วนข้อค�
 msgid "\nWhat to do: {}.\n"
 msgstr "\nสิ่งที่ต้องทำ: {1}\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} หายไปแล้ว แต่มีทางลัดที่เปิดมัน: เปลี่ยนทางลัด (5) ก่อน\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  มี {1} ไฟล์และ {2} โฟลเดอร์ที่นั่น\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, กล่องโต้ตอบ {6}{7}\n  1 ชื่อ, ผู้ผลิต, เวอร์ชัน, สถาปัตยกรรม              2 โฟลเดอร์ที่ติดตั้ง, ติดตั้งให้ใคร\n  3 กล่องโต้ตอบ, สิทธิ์การใช้งาน, ภาษา             4 ส่วนที่เลือกได้\n  5 ทางลัด                                        6 ไฟล์: ให้ตรงกับโฟลเดอร์โปรแกรม\n  7 คีย์ใดก็ได้                                     v ดู   l lint   s บันทึก   q ออก\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s หรือ q\n"
@@ -90,6 +84,12 @@ msgstr "  ยาวเกินไป โปรดลองอีกครั้
 msgid "  y or n\n"
 msgstr "  y หรือ n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  มี {1} ไฟล์และ {2} โฟลเดอร์ที่นั่น\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} หายไปแล้ว แต่มีทางลัดที่เปิดมัน: เปลี่ยนทางลัด (5) ก่อน\n"
+
 msgid " (changed)"
 msgstr " (เปลี่ยนแล้ว)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) เป็น {2}: ใช้ขึ้นต้นพาธได�
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) ไม่ใช่โฟลเดอร์ที่พาธเริ่มได้ (ID ของ dir หรือ ProgramFiles, LOCALAPPDATA, ProgramData ... - ดู Paths ในคู่มือ){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  โครงสร้าง:    {2}\n  ไดเจสต์:      {3}\n  ลายเซ็น:      {4}\n  สายใบรับรอง:  {5}{6}{7}\n  การเพิกถอน:   ไม่ได้ตรวจ\n  การประทับเวลา: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: ไม่ได้ตั้งค่าตัวแปร"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' ไม่ใช่ตัวควบคุมของกล่องโต้ตอบนี้"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' ไม่อยู่ใน {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': ข้อความสิทธิ์การใช้งานต้องใช้ชื่อภาษาอังกฤษของแบบอักษร จึงแสดงด้วยแบบอักษรของภาษานั้นเอง เขียนชื่อภาษาอังกฤษ (เช่น \"Malgun Gothic\") เพื่อใช้แบบอักษรนี้ที่นั่นด้วย"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' ต้องเป็นโฟลเดอร์"
-
-msgid "{} component, but the package platform is {}"
-msgstr "คอมโพเนนต์ {1} แต่แพลตฟอร์มของแพ็กเกจคือ {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} ไม่ได้อยู่ใน kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} ไม่ได้อยู่ใน kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} เก็บ LANGID (1..65535) เช่น 1041"
-
-msgid "{} holds strings"
-msgstr "{1} เก็บสตริง"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} ยาว {2} ถึง {3} อักขระ"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} เป็นรายการข้อความ \"คีย์=ค่า\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} เป็นรายการข้อความ เช่น [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} เป็นชื่อแบบอักษรยาว 1 ถึง 31 อักขระ เช่น \"Segoe UI\" (ได้ {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} เป็นเงื่อนไข MSI ที่ปิดเครื่องหมายคำพูดและวงเล็บครบคู่"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} เป็นอาร์เรย์ของสตริง หนึ่งตัวต่อหนึ่งค่า"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} ใช้กับแพ็กเกจ MSI: msiexec ไม่ได้ถอน MSIX"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} หายไปแล้ว ลบ [file.{2}] หรือไม่"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} ยาวเกิน 240 อักขระ"
-
-msgid "{} is new. Add it?"
-msgstr "{1} เป็นของใหม่ เพิ่มหรือไม่"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} ไม่ใช่ GUID ในรูปแบบรีจิสทรี"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} ไม่ใช่รหัสที่ rubrapack นี้ใช้{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} ต้องเป็น \"file:<ID>\" ที่ระบุ [file.*] ของแพ็กเกจนี้"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} ต้องเป็นตัวอักษร ตัวเลข '.' หรือ '-' จำนวน {2} ถึง {3} ตัว และไม่ขึ้นต้นด้วย '.' (ได้ '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} ต้องเป็น GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} ต้องเป็น GUID เช่น {{12345678-...} (ได้ '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} ต้องเป็นที่อยู่ http:// หรือ https:// (ได้รับ '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} ต้องเป็นที่อยู่ https://, http:// หรือ file:// หรือพาธ \\\\server\\share (ได้ '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} ต้องต่างจาก upgrade-code (หนึ่งตระกูลการอัปเกรดต่อสถาปัตยกรรม)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} ต้องใช้ Windows build {2} ขึ้นไป: ตั้ง [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} ต้องใช้ resources/bin/rubrapack_ca-{2}.dll ซึ่ง rubrapack นี้ไม่ได้สร้างมาพร้อม"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, ไม่ได้ตรวจ TSA (ระบุ --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA เชื่อถือได้"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA ไม่น่าเชื่อถือ - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} หายไปหรือว่างเปล่า ลบ [files.{3}] และ [dir.{4}] หรือไม่"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ เป็นโฟลเดอร์ใหม่ เพิ่มหรือไม่"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: ข้อผิดพลาด {2}{-3}, คำเตือน {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: ข้อผิดพลาด {2}{-3}, คำเตือน {4}{-5} (เทียบกับ {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} ไฟล์, {3} ไบต์\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} ไฟล์, ข้อผิดพลาด {3}, คำเตือน 0\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: ยังมีข้อความวินิจฉัยอีก {2} รายการที่ไม่ได้แสดง\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' ไม่ใช่โปรแกรม (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' ไม่ใช่การกระทำมาตรฐานที่ rubrapack วาง"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: ไฟล์ '{2}' ไม่ใช่ [file.*] ของแพ็กเกจนี้"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: ไฟล์ '{2}' ไม่ใช่โปรแกรม (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' ไม่ได้ปิด (เขียน '$$(' สำหรับข้อความ '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' เป็นภาษาของแพ็กเกจเอง ({2}) ให้เขียนข้อความนั้นโดยไม่มีคำต่อท้าย"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' ทำให้ Windows Installer เขียนสตริงหลายค่า ใช้ type = \"multi\" กับอาร์เรย์"
+
+msgid "'_' in numbers is not supported"
+msgstr "ไม่รองรับ '_' ในตัวเลข"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' รับชื่อคำสั่งได้ไม่เกินหนึ่งชื่อ"
+
+msgid "'version' takes no arguments"
+msgstr "'version' ไม่รับอาร์กิวเมนต์"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' มีอยู่แล้ว จะคงไว้ตามเดิม"
@@ -414,18 +288,6 @@ msgstr "'{1}' ไม่ได้ระบุทรานส์ฟอร์มใ
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' ขึ้นต้นด้วยโฟลเดอร์: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' มี {4} ไม่ได้แตกไฟล์ใด"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} รายการ เกินขีดจำกัด {3} (--limit-entries) ไม่ได้แตกไฟล์ใด"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' และ '{3}' จะเป็นพาธเดียวกันบน Windows ไม่ได้แตกไฟล์ใด"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': ไฟล์ '{2}' ไม่ตรงกับ MsiFileHash ขอ
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': ไฟล์ '{2}' ไม่มีคอมโพเนนต์หรือไดเรกทอรี"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': ไฟล์ '{2}' มีขนาด {3} ไบต์ แต่ตาราง File ระบุ {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': ไฟล์ '{2}' ไม่อยู่ใน cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': ไฟล์ '{2}' มีขนาด {3} ไบต์ แต่ตาราง File ระบุ {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': cabinet ภายนอกของมันไม่อยู่ในขอบเขตลายเซ็น (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': การประทับเวลาจาก {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': อ่านทรานส์ฟอร์ม '{2}' เทียบกับ '{3}' ไม่ได้: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' เป็นภาษาของแพ็กเกจเอง ({2}) ให้เขียนข้อความนั้นโดยไม่มีคำต่อท้าย"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' ทำให้ Windows Installer เขียนสตริงหลายค่า ใช้ type = \"multi\" กับอาร์เรย์"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' มี {4} ไม่ได้แตกไฟล์ใด"
 
-msgid "'_' in numbers is not supported"
-msgstr "ไม่รองรับ '_' ในตัวเลข"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} รายการ เกินขีดจำกัด {3} (--limit-entries) ไม่ได้แตกไฟล์ใด"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' รับชื่อคำสั่งได้ไม่เกินหนึ่งชื่อ"
-
-msgid "'version' takes no arguments"
-msgstr "'version' ไม่รับอาร์กิวเมนต์"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs ใช้กับ .msi"
@@ -549,14 +408,14 @@ msgstr "--key-store เป็นที่เก็บใบรับรองข
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store รับ thumbprint SHA-1 ของใบรับรอง (เลขฐานสิบหก 40 หลัก)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: ไม่มีภาษานี้ (ที่มีในตัว: {2} ภาษาอื่นต้องมีชุดภาษาของมัน {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (หรือ RUBRAPACK_LANG) เลือกภาษาของข้อความเหล่านี้: {1} หรือภาษาที่มีชุดภาษา\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang ต้องระบุภาษา เช่น en หรือ ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: ไม่มีภาษานี้ (ที่มีในตัว: {2} ภาษาอื่นต้องมีชุดภาษาของมัน {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages ต้องมีกล่องโต้ตอบ ให้ระบุ --ui ด้วย"
@@ -579,14 +438,14 @@ msgstr "--previous เปรียบเทียบแพ็กเกจ .msi �
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: อ่านใบรับรองรากของระบบปฏิบัติการไม่ได้"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target รับ msi หรือ msix (ได้ '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} ไม่ตรงกับผลลัพธ์ '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} ยังไม่รองรับ (msi หรือ msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target รับ msi หรือ msix (ได้ '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots และ --proxy ใช้คู่กับ --timestamp"
@@ -609,14 +468,14 @@ msgstr "--winget ต้องมีตาราง [winget]: identifier, install
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget ต้องให้แพ็กเกจอยู่ในไฟล์เดียว: winget ดาวน์โหลดไฟล์เดียว จึงใช้ cab = \"external\" ไม่ได้"
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D ต้องเป็น NAME=VALUE (ได้ '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "ระบุ -D {1} สองครั้ง"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' เป็นชื่อของ Windows ตั้งชื่ออื่นให้ตัวแปร"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D ต้องเป็น NAME=VALUE (ได้ '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i จะถามทุกคำตอบ ให้ระบุ -i หรือตัวเลือกอย่างใดอย่างหนึ่ง"
@@ -792,11 +651,11 @@ msgstr "TOML ส่วนย่อย"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "ไม่รองรับไฟล์ UTF-16 แบบ big-endian บันทึกเป็น UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} ต่างจาก {2} ของเวอร์ชันก่อน แพ็กเกจนี้จะไม่แทนที่มัน"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode ไม่ใช่ GUID ในรูปแบบรีจิสทรี"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} ต่างจาก {2} ของเวอร์ชันก่อน แพ็กเกจนี้จะไม่แทนที่มัน"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "ค่า (ข้อความ ตัวเลข true/false หรือ [\"a\", \"b\"]; - ลบคีย์)"
@@ -821,30 +680,6 @@ msgstr "Windows ไม่ได้บอกว่ามีอะไรติด�
 
 msgid "Windows name"
 msgstr "ชื่อของ Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] ต้องมี '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] ใส่ในโมดูลผสานไม่ได้ แพ็กเกจที่ผสานมันเป็นผู้มีสิ่งนี้"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] ยังไม่รองรับ (วางแผนไว้สำหรับ {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] ใส่ใน MSIX ไม่ได้ เพิ่ม msi-only = true เพื่อสร้าง MSIX โดยไม่มีมัน"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] อยู่ใน AppData หรือ LocalAppData ของผู้ใช้: แพ็กเกจ dual ที่ติดตั้งสำหรับผู้ใช้ทุกคนจะวางไว้ในโปรไฟล์ของผู้ที่ติดตั้งเท่านั้น"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: ID ในโมดูลผสานยาวได้ไม่เกิน 35 อักขระ (GUID ของโมดูลจะต่อท้าย)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] ต้องมี ID: เขียน [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] ไม่รับ ID: เขียน [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml ไม่มี </Types>"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] เรียกใช้ไฟล์ของแพ็ก�
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] รันสิ่งเดียว: run (ไฟล์ exe), dll (DLL ที่ติดตั้ง) หรือ binary (DLL ในแพ็กเกจ); หรือ do และ undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} ใช้กับการกระทำเดียว ไม่ใช่คู่ do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: การกระทำที่เลื่อนออกไปซึ่งรันไฟล์ที่ติดตั้งแล้วต้องอยู่หลัง InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data ใช้กับการกระทำที่�
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry เป็นฟังก์ชันของ DLL; run รับ args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} ใช้กับการกระทำเดียว ไม่ใช่คู่ do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: args สำหรับ MSIX ต้องเป็นข้อความธรรมดา (ไม่มี [...] ที่เติมตอนติดตั้ง)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: ต้นทางต้องเป็นไฟล์ที
 msgid "[define] values must be strings"
 msgstr "ค่าของ [define] ต้องเป็นสตริง"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] ต้องมี '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] ต้องมี image"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] ต้องมี 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] ต้องมี 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] มีตัวควบคุม {2} ตัว ไม่เกิน 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] ต้องมี '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] ไม่มี [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] มีตัวควบคุม {2} ตัว ไม่เกิน 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] ถูกวางต่อจากตัวเองผ่านกล่องโต้ตอบอื่น"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] อยู่ในโฟลเดอร์ของโปร�
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] อยู่ในโปรไฟล์ผู้ใช้และมี component-guid: คีย์พาธยังคงเป็นไฟล์ ขณะที่กฎของ Windows ต้องการค่า HKCU ที่นั่น (ICE38) ให้เอา component-guid ออกเพื่อให้ได้ค่านั้น"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' ไม่ใช่แอสเซมบลี .NET (ไม่มีส่วนหัว CLI ที่มีแถว Assembly)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: แมนิเฟสต์ '{2}' ต้องอยู่�
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: แมนิเฟสต์ระบุ publicKeyToken \"{2}\" แต่โทเค็นของ --key คือ \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: ไฟล์ '{2}' ไม่ใช่ DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: แมนิเฟสต์ '{2}' เป็นของแอสเซมบลีอื่น หรือเป็นแอสเซมบลีเสียเอง"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer โหลดตัวจัดการ {2} จาก DLL แต่ [com.{3}] เป็นโปรแกรม"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: ไม่มี '{1}' (ตัวเปิด) ใน files"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: ไฟล์ '{2}' ไม่ใช่ DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: ไฟล์ '{2}' ไม่ใช่ DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] ระบุไดรเวอร์ของตนหนึ่งครั้ง: driver (หนึ่ง [odbc-driver]) หรือ driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded มีไว้สำหรับ MSI; MSIX ไม่ม�
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] ต้องมี ui = \"basic\" หรือชุดกล่องโต้ตอบอื่นใน [package] (หรือ embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] อยู่ใน AppData หรือ LocalAppData ของผู้ใช้: แพ็กเกจ dual ที่ติดตั้งสำหรับผู้ใช้ทุกคนจะวางไว้ในโปรไฟล์ของผู้ที่ติดตั้งเท่านั้น"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: ID ในโมดูลผสานยาวได้ไม่เกิน 35 อักขระ (GUID ของโมดูลจะต่อท้าย)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] ใส่ใน MSIX ไม่ได้ เพิ่ม msi-only = true เพื่อสร้าง MSIX โดยไม่มีมัน"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] ต้องมี ID: เขียน [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] ไม่รับ ID: เขียน [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] ใส่ในโมดูลผสานไม่ได้ แพ็กเกจที่ผสานมันเป็นผู้มีสิ่งนี้"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] ยังไม่รองรับ (วางแผนไว้สำหรับ {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] ต้องมี '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "เอสเคป \\{1} ไม่ใช่ค่าสเกลาร์ Unicode"
 
@@ -1316,18 +1175,6 @@ msgstr "`lint` ของแพ็กเกจ: กล่องโต้ตอบ
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` ของแพ็กเกจหรือบันเดิล MSIX"
-
-msgid "a {} control has no property"
-msgstr "ตัวควบคุม {1} ไม่มี property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "ตัวควบคุม {1} ไม่มีข้อความ ให้วางตัวควบคุมข้อความไว้ข้างๆ"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "ตัวควบคุม {1} ต้องมี [property.{2}] ที่ใช้ค่าหนึ่งของมันเป็นค่าเริ่มต้น (การติดตั้งแบบเงียบใช้ค่านี้)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "แพ็กเกจ {1} เขียน HKLM ไม่ได้ ใช้ HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "ผลลัพธ์ .msix ต้องมีตาราง [msix-app.ID] ที่ระบุไฟล์ปฏิบัติการ"
@@ -1587,6 +1434,18 @@ msgstr "ค่าที่ไป 'with' ไฟล์จะใช้ฟีเจ�
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "เวอร์ชันคือตัวเลข 3 หรือ 4 ชุดคั่นด้วยจุด เช่น 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "ตัวควบคุม {1} ไม่มี property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "ตัวควบคุม {1} ไม่มีข้อความ ให้วางตัวควบคุมข้อความไว้ข้างๆ"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "ตัวควบคุม {1} ต้องมี [property.{2}] ที่ใช้ค่าหนึ่งของมันเป็นค่าเริ่มต้น (การติดตั้งแบบเงียบใช้ค่านี้)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "แพ็กเกจ {1} เขียน HKLM ไม่ได้ ใช้ HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account ต้องเป็น LocalSystem, LocalService หรือ NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "as ต้องเป็น \"system\" หรือ \"user\" (ได้�
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly ต้องเป็น \"dotnet\" หรือ \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "นอกจากภาษาอังกฤษแล้วมีได้ไม่เกิน {1} ภาษา"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "ตาราง [msix-app.*] ไม่เกิน 100"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "ตาราง [action.*] ไม่เกิน 50 (ไฟล์นี้มี {1})"
+
+msgid "at most {} languages besides English"
+msgstr "นอกจากภาษาอังกฤษแล้วมีได้ไม่เกิน {1} ภาษา"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color คือ \"transparent\" หรือ \"#RRGGBB\" เช่น \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "อ่านไฟล์ต้นฉบับ '{1}' ไม่ได้"
 msgid "cannot read that folder"
 msgstr "อ่านโฟลเดอร์นั้นไม่ได้"
 
-msgid "cannot read the {} file '{}'"
-msgstr "อ่านไฟล์ {1} '{2}' ไม่ได้"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "อ่านไฟล์ PIN '{1}' ไม่ได้"
 
@@ -1776,8 +1632,8 @@ msgstr "อ่านไฟล์รหัสผ่าน '{1}' ไม่ได�
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "อ่านไฟล์ที่ไม่บีบอัด '{1}' ข้าง '{2}' ไม่ได้"
 
-msgid "cannot write {}"
-msgstr "เขียน {1} ไม่ได้"
+msgid "cannot read the {} file '{}'"
+msgstr "อ่านไฟล์ {1} '{2}' ไม่ได้"
 
 msgid "cannot write '{}'"
 msgstr "เขียน '{1}' ไม่ได้"
@@ -1793,6 +1649,9 @@ msgstr "เขียนไฟล์เมนูข้าง '{1}' ไม่ไ�
 
 msgid "cannot write the resource package of {}"
 msgstr "เขียนแพ็กเกจทรัพยากรของ {1} ไม่ได้"
+
+msgid "cannot write {}"
+msgstr "เขียน {1} ไม่ได้"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities เป็นอาร์เรย์ของชื่อ เช่น [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "ตรวจพาธต้นทาง (เทียบกับไฟ�
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "ตรวจการสะกด (ข้อความจะแนะนำชื่อที่ใกล้ที่สุด) และคีย์ของตาราง"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class ต้องเป็น GUID เช่น {{12345678-...} (ได้ '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "คลาส {1} มี [com.{2}] ให้บริการอยู่แล้ว"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "คลาส {1} อยู่ใน [msix-extension.{2}] ด้วย"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class ต้องเป็น GUID เช่น {{12345678-...} (ได้ '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "close-programs ไม่มีผลเมื่อ preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "คอลัมน์ {1} ไม่ใช่ UTF-8 ที่ถูกต
 msgid "column {} may not be null"
 msgstr "คอลัมน์ {1} เป็น null ไม่ได้"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "คอลัมน์ {1}: {2} อยู่นอกช่วงของคอลัมน์"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "คอลัมน์ {1}: {2} หน่วย UTF-16 แต่คอลัมน์รับได้ {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "คอลัมน์ {1}: {2} อักขระ แต่คอลัมน์รับได้ {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "คอลัมน์ {1}: {2} อยู่นอกช่วงของคอลัมน์"
 
 msgid "command '{}' is not implemented yet"
 msgstr "คำสั่ง '{1}' ยังไม่รองรับ"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true ต้องใช้ Windows บิลด์ 1
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files ไม่มีผลเมื่อ preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "surrogate-host ไม่มีผลเมื่อ preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files ต้องเป็น \"ask\", \"keep\" หรือ \"delete\" (ได้ '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "ฟีเจอร์ {1} หายไป การติดตั้งที่เคยมีจะเสียสิ่งที่ฟีเจอร์นั้นบรรจุ"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "ฟีเจอร์ '{1}' เป็นบรรพบุรุษของตัวเอง"
@@ -2015,6 +1868,9 @@ msgstr "ฟีเจอร์ '{1}' ไม่ได้ถูกกำหนด"
 
 msgid "feature parent '{}' is not defined"
 msgstr "ฟีเจอร์แม่ '{1}' ไม่ได้ถูกกำหนด"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "ฟีเจอร์ {1} หายไป การติดตั้งที่เคยมีจะเสียสิ่งที่ฟีเจอร์นั้นบรรจุ"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "ไฟล์ '{1}' เรียกใช้บริการ '{2}' อยู่แล้ว"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent ต้องมี parent"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "แบบอักษรต้องใช้ scope = \"machine\" (อันนี้เป็น {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} ต้องใช้ rubrapack ที่ใหม่กว่า (ตัวนี้อ่าน format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format เป็นจำนวนเต็ม: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} ต้องใช้ rubrapack ที่ใหม่กว่า (ตัวนี้อ่าน format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "ระบุ --pass-env หรือ --pass-file อย่างใดอย่างหนึ่ง"
@@ -2340,12 +2196,6 @@ msgstr "launcher คือชื่อไฟล์ของตัวเปิด
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license ต้องเป็นไฟล์ .txt, .md (แสดงเป็นข้อความธรรมดา) หรือ .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} แถว {2}: คอลัมน์ {3} ไม่อยู่ในรูป NFC ({4} แถว{-5}) build --nfc ปรับชื่อโฟลเดอร์ ไฟล์ และทางลัดให้เป็น NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: โค้ดเพจ {1} ไม่ใช่ 65001 ข้อความจะไม่ถูกตรวจเป็น UTF-8 ตรวจความกว้างได้เฉพาะ ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: ไม่มีปัญหา\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: ดูปัญหาด้านบน\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} แถว {2}: คอลัมน์ {3} ไม่อยู่ในรูป NFC ({4} แถว{-5}) build --nfc ปรับชื่อโฟลเดอร์ ไฟล์ และทางลัดให้เป็น NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "แสดงรายการคีย์ที่โทเค็นหรือที่เก็บใบรับรองของ Windows ใช้ลงนามได้"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "มีทั้งโลโก้ '{1}' และแบบ .scale-100 ของมัน ให้เก็บไว้แบบเดียว"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "โลโก้ '{1}' ที่สเกล {2} ไม่ใช่ไฟล์ PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "โลโก้ '{1}' ที่สเกล {2} มีขนาด {3}x{4} พิกเซล ต้องเป็น {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "โลโก้ '{1}' ที่สเกล {2} ไม่ใช่ไฟล์ PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "โลโก้ '{1}' ไม่ใช่ไฟล์ PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "โลโก้ '{1}' มีขนาด {2}x{3} พิกเซล โลโก้ของชนิดไฟล์ต้องเป็นสี่เหลี่ยมจัตุรัส"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "โลโก้ '{1}' มีขนาด {2}x{3} พิกเซล ต้องเป็น {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "โลโก้ '{1}' ไม่ใช่ไฟล์ PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "ไม่พบโลโก้ '{1}' (รวมถึงแบบ .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "หน่วยความจำไม่พอ"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "ผลลัพธ์ '{1}': rubrapack เขียน .msi, .msm, .msix, .msixbundle, .msixupload และ setup .exe ของ chain"
 
-msgid "package '{}' {}"
-msgstr "แพ็กเกจ '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "ไม่พบแพ็กเกจ '{1}'"
+
+msgid "package '{}' {}"
+msgstr "แพ็กเกจ '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent ต้องเป็น upgrade-code ของผลิตภัณฑ์อื่น ไม่ใช่ของแพ็กเกจนี้เอง"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true จะไม่ทำงานเมื่อการ�
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true ลบโฟลเดอร์พร้อมทุกอย่างข้างใน และไม่รับ 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} สูงกว่าเวอร์ชันของแพ็กเกจนี้ {2}"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' ต้องเป็นเวอร์ชันเช่น 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} สูงกว่าเวอร์ชันของแพ็กเกจนี้ {2}"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message ต้องมี refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "ยังแสดงข้อมูลสรุปเป็น IDT ไ�
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name ต้องเป็น ASCII (ข้อมูลสรุปเก็บได้เฉพาะ ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host ไม่มีผลเมื่อ preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols คือรายการไฟล์ .pdb เช่น [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "ตาราง {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "ตาราง '{1}' อ่านไม่ได้"
@@ -2906,6 +2762,9 @@ msgstr "คาดว่าจะพบชื่อตาราง"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "ชื่อตารางมีได้ไม่เกินสองส่วน: [kind] หรือ [kind.ID]"
+
+msgid "table {} {}"
+msgstr "ตาราง {1} {2}"
 
 msgid "tables"
 msgstr "ตาราง"
@@ -3306,11 +3165,11 @@ msgstr "types: แต่ละค่าเป็น \".ext\" หรือ \"*\" 
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: แต่ละค่าเป็น '.' ตามด้วยตัวพิมพ์เล็ก ตัวเลข '_' หรือ '-' (ได้ '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" ให้ผู้ใช้เลือกโฟลเดอร์ของ dir '{2}' ซึ่งไม่มีอยู่ (ตั้ง [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" ต้องมีตาราง [feature.*] ให้เลือก"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" ให้ผู้ใช้เลือกโฟลเดอร์ของ dir '{2}' ซึ่งไม่มีอยู่ (ตั้ง [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui ต้องเป็น none, basic, minimal, installdir หรือ features (ได้ '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false ใช้กับ on = \"uninstall\" หรือ \"bot
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code ต้องเป็น GUID เช่น {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "วิธีใช้: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "วิธีใช้: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "วิธีใช้: rubrapack inspect <file.cab> (ไม่มีตารางหรือตัวเลือก)"
 
@@ -3386,6 +3239,12 @@ msgstr "วิธีใช้: rubrapack lint <file.msi> [--previous <old.msi>] 
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "วิธีใช้: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "วิธีใช้: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "วิธีใช้: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "ใช้ '/' ในพาธ"
@@ -3444,6 +3303,9 @@ msgstr "คำเตือน"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "ความหมายของรหัสวินิจฉัย ข้อความที่มีรหัสนั้น สิ่งที่ต้องทำ และคู่มือส่วนที่อธิบายเพิ่ม"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "ในที่ที่นโยบายบล็อก DLL ช่วยของ rubrapack แพ็กเกจนี้จะไม่ติดตั้ง (Windows Installer ทำสิ่งเหล่านี้ไม่ได้หากไม่มี DLL):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with ต้องเป็น \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "x + width ต้องไม่เกิน 370 (ความกว้�
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height ต้องไม่เกิน 234 (เส้นเหนือปุ่ม)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  โครงสร้าง:    {2}\n  ไดเจสต์:      {3}\n  ลายเซ็น:      {4}\n  สายใบรับรอง:  {5}{6}{7}\n  การเพิกถอน:   ไม่ได้ตรวจ\n  การประทับเวลา: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' ไม่ใช่ตัวควบคุมของกล่องโต้ตอบนี้"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' ไม่อยู่ใน {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': ข้อความสิทธิ์การใช้งานต้องใช้ชื่อภาษาอังกฤษของแบบอักษร จึงแสดงด้วยแบบอักษรของภาษานั้นเอง เขียนชื่อภาษาอังกฤษ (เช่น \"Malgun Gothic\") เพื่อใช้แบบอักษรนี้ที่นั่นด้วย"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' ต้องเป็นโฟลเดอร์"
+
+msgid "{} component, but the package platform is {}"
+msgstr "คอมโพเนนต์ {1} แต่แพลตฟอร์มของแพ็กเกจคือ {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} ไม่ได้อยู่ใน kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} ไม่ได้อยู่ใน kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} เก็บ LANGID (1..65535) เช่น 1041"
+
+msgid "{} holds strings"
+msgstr "{1} เก็บสตริง"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} เป็นรายการข้อความ \"คีย์=ค่า\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} เป็นรายการข้อความ เช่น [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} เป็นชื่อแบบอักษรยาว 1 ถึง 31 อักขระ เช่น \"Segoe UI\" (ได้ {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} เป็นเงื่อนไข MSI ที่ปิดเครื่องหมายคำพูดและวงเล็บครบคู่"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} เป็นอาร์เรย์ของสตริง หนึ่งตัวต่อหนึ่งค่า"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} ใช้กับแพ็กเกจ MSI: msiexec ไม่ได้ถอน MSIX"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} หายไปแล้ว ลบ [file.{2}] หรือไม่"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} ยาวเกิน 240 อักขระ"
+
+msgid "{} is new. Add it?"
+msgstr "{1} เป็นของใหม่ เพิ่มหรือไม่"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} ไม่ใช่ GUID ในรูปแบบรีจิสทรี"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} ไม่ใช่รหัสที่ rubrapack นี้ใช้{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} ยาว {2} ถึง {3} อักขระ"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} ต้องเป็น \"file:<ID>\" ที่ระบุ [file.*] ของแพ็กเกจนี้"
+
+msgid "{} must be a GUID"
+msgstr "{1} ต้องเป็น GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} ต้องเป็น GUID เช่น {{12345678-...} (ได้ '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} ต้องเป็นที่อยู่ http:// หรือ https:// (ได้รับ '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} ต้องเป็นที่อยู่ https://, http:// หรือ file:// หรือพาธ \\\\server\\share (ได้ '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} ต้องเป็นตัวอักษร ตัวเลข '.' หรือ '-' จำนวน {2} ถึง {3} ตัว และไม่ขึ้นต้นด้วย '.' (ได้ '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} ต้องต่างจาก upgrade-code (หนึ่งตระกูลการอัปเกรดต่อสถาปัตยกรรม)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} ต้องใช้ Windows build {2} ขึ้นไป: ตั้ง [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} ต้องใช้ resources/bin/rubrapack_ca-{2}.dll ซึ่ง rubrapack นี้ไม่ได้สร้างมาพร้อม"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: ไม่ได้ตั้งค่าตัวแปร"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, ไม่ได้ตรวจ TSA (ระบุ --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA เชื่อถือได้"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA ไม่น่าเชื่อถือ - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} หายไปหรือว่างเปล่า ลบ [files.{3}] และ [dir.{4}] หรือไม่"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ เป็นโฟลเดอร์ใหม่ เพิ่มหรือไม่"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' ไม่ใช่โปรแกรม (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' ไม่ใช่การกระทำมาตรฐานที่ rubrapack วาง"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: ไฟล์ '{2}' ไม่ใช่ [file.*] ของแพ็กเกจนี้"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: ไฟล์ '{2}' ไม่ใช่โปรแกรม (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: ข้อผิดพลาด {2}{-3}, คำเตือน {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: ข้อผิดพลาด {2}{-3}, คำเตือน {4}{-5} (เทียบกับ {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} ไฟล์, {3} ไบต์\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} ไฟล์, ข้อผิดพลาด {3}, คำเตือน 0\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: ยังมีข้อความวินิจฉัยอีก {2} รายการที่ไม่ได้แสดง\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "มีการติดตั้ง [ProductName] เวอร์ชันเดียวกันหรือใหม่กว่าอยู่แล้ว"
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "ไม่สามารถติดตั้ง [ProductName] บนคอมพิวเตอร์เครื่องนี้ได้: การติดตั้งต้องใช้โปรแกรมช่วยที่นโยบายของคอมพิวเตอร์เครื่องนี้ไม่อนุญาตให้เรียกใช้ โปรดขอให้ผู้ดูแลระบบอนุญาต"
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "แพ็กเกจนี้อัปเกรด [ProductName] เวอร์ชันเก่าที่ติดตั้งอยู่ไม่ได้ ให้ถอนออกก่อน แล้วเรียกการติดตั้งนี้อีกครั้ง:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "คัดลอกไฟล์"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "ลบไฟล์"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "แพตช์ไฟล์"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "สร้างโฟลเดอร์"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "ลบโฟลเดอร์"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "เขียนค่ารีจิสทรี"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "ลบค่ารีจิสทรี"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "ลบคีย์รีจิสทรี"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "สร้างทางลัด"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "ลบทางลัด"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "ติดตั้งบริการ"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "ควบคุมบริการ"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "เขียนค่า INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "ตั้งค่าตัวแปรสภาพแวดล้อม"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "ลงทะเบียนแบบอักษร"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "ยกเลิกการลงทะเบียนแบบอักษร"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "เรียกการกระทำ"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

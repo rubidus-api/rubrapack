@@ -253,6 +253,9 @@ static const rp_msi_wcolumn_t assemblyname_cols[] = { { "Component_", KEY_S(72) 
 static const rp_msi_wcolumn_t digsig_cols[] = { { "Table", KEY_S(32) }, { "SignObject", KEY_S(72) }, { "DigitalCertificate_", S(72) },
                                                 { "Hash", 0x1900u } };
 static const rp_msi_wcolumn_t digcert_cols[] = { { "DigitalCertificate", KEY_S(72) }, { "CertData", 0x0900u } };
+// The helper's own messages per language (plan 2026-12-01-texts-in-tables M1), read by RpPreflight,
+// RpMaintain, RpReportPrepare, RpGuardDirs and RpSaveLog - not properties.
+static const rp_msi_wcolumn_t rpmsg_cols[] = { { "Lang", KEY_S(16) }, { "Id", KEY_S(72) }, { "Text", L_N(0) } };
 static const rp_msi_wcolumn_t embeddedui_cols[] = { { "MsiEmbeddedUI", KEY_S(72) }, { "FileName", S(255) }, { "Attributes", I2 },
     { "MessageFilter", I4_N }, { "Data", 0x0900u } };
 static const rp_msi_wcolumn_t condition_cols[] = { { "Feature_", KEY_S(38) }, { "Level", KEY_I2 }, { "Condition", S_N(255) } };
@@ -654,7 +657,8 @@ typedef struct {
     rows_t property, directory, component, feature, featurecomp, file, filehash, media, upgrade, customaction, iexec, iui,
         aexec, aui, advt, createfolder, registry, removereg, shortcut, removefile, duplicate, environment, inifile, removeini, launch,
         appsearch, reglocator, drlocator, signature, complocator, svcinstall, svccontrol, font, lockperm, binary, icon, condition,
-        movefile, odbcdriver, odbcattr, odbcsource, odbcsattr, publish, isolated, embeddedui, digsig, digcert, assembly, assemblyname;
+        movefile, odbcdriver, odbcattr, odbcsource, odbcsattr, publish, isolated, embeddedui, digsig, digcert, assembly, assemblyname,
+        rpmsg;
     rp_cab_signer_t *signer;            // RFC-0031 B13: external cabinets signed (NULL: not)
     icon_t          *icons;            // the Icon table's .ico files, in order of first use
     size_t           nicons;
@@ -1486,6 +1490,39 @@ static const char *package_lang(const rp_ir_t *ir) {
     return "en";
 }
 
+// The installation stops where the helper DLL cannot run and the package needs it (guard = true,
+// REG_QWORD values): with a message of its own, in the dialogs' language as the refusals are (type 19,
+// no DLL), instead of Windows Installer's 1723. A first installation or an upgrade (NOT Installed);
+// past RP_UI_LANG_ACTIONS the texts would be the helper's, so English then.
+static void dll_refusal(pkg_t *pk) {
+    const rp_ir_t *ir = pk->ir;
+    keep_t *k = pk->k;
+    const char *found = "NOT RpDll AND NOT Installed", *base = rp_ui_text_builtin("DllBlocked", package_lang(ir));
+    bool multi = ir->ui && ir->ui_lang_count > 1 && ir->ui_lang_count <= RP_UI_LANG_ACTIONS;
+    const char *others = "";
+    int seq = 90;
+    for (size_t li = 0; multi && li < ir->ui_lang_count; ++li) {
+        const char *code = ir->ui_langs[li].code, *text = rp_ui_text_for(ir, "DllBlocked", li);
+        if (text == NULL || strcmp(text, base) == 0) continue;
+        const char *act = kprintf(k, "RP_DllBlocked_{}", code, NULL), *is = kprintf(k, "RPLANGUAGE = \"{}\"", code, NULL);
+        const char *c = kprintf(k, "{} AND {}", found, is);
+        s_(&pk->customaction, RP_V(act)); i_(&pk->customaction, 19); null_(&pk->customaction); s_(&pk->customaction, RP_V(text));
+        s_(&pk->iexec, RP_V(act)); s_(&pk->iexec, RP_V(c)); i_(&pk->iexec, seq);
+        s_(&pk->iui, RP_V(act)); s_(&pk->iui, RP_V(c)); i_(&pk->iui, seq);
+        ++seq;
+        others = *others ? kprintf(k, "{} OR {}", others, is) : is;
+    }
+    const char *c = *others ? kprintf(k, "{} AND NOT ({})", found, others) : found;
+    s_(&pk->customaction, PROVEN_LIT("RP_DllBlocked")); i_(&pk->customaction, 19); null_(&pk->customaction); s_(&pk->customaction, RP_V(base));
+    s_(&pk->iexec, PROVEN_LIT("RP_DllBlocked")); s_(&pk->iexec, RP_V(c)); i_(&pk->iexec, 97);
+    s_(&pk->iui, PROVEN_LIT("RP_DllBlocked")); s_(&pk->iui, RP_V(c)); i_(&pk->iui, 97);
+}
+
+// A row of RpMsg: the helper's text `id` in language `lang`.
+static void msg_(pkg_t *pk, const char *lang, const char *id, proven_u8str_view_t text) {
+    s_(&pk->rpmsg, RP_V(lang)); s_(&pk->rpmsg, RP_V(id)); s_(&pk->rpmsg, text);
+}
+
 static void lower_helper_actions(pkg_t *pk) {
     const char *langs[RP_UI_LANG_MAX + 64];
     size_t nlangs = text_langs(pk->ir, langs);
@@ -1562,6 +1599,13 @@ static void lower_helper_actions(pkg_t *pk) {
             pk->reg_bad = true;
         }
         s_(&pk->binary, PROVEN_LIT("RpCa")); b_(&pk->binary, part, part_len);
+        if (!ir->module) {      // can the DLL run here (a policy may block it)? gate_helper's RpDll
+            s_(&pk->customaction, PROVEN_LIT("RP_Probe")); i_(&pk->customaction, 1 | 0x40); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpProbe"));
+            s_(&pk->iexec, PROVEN_LIT("RP_Probe")); null_(&pk->iexec); i_(&pk->iexec, 2);
+            s_(&pk->iui, PROVEN_LIT("RP_Probe")); null_(&pk->iui); i_(&pk->iui, 2);
+            if (ir->ui != RP_UI_NONE) { s_(&pk->aui, PROVEN_LIT("RP_Probe")); null_(&pk->aui); i_(&pk->aui, 2); }   // its exit pages save the log too
+            if (pk->any_qword || guard) dll_refusal(pk);
+        }
     }
     // RFC-0013 A5: the finished page's program, started by the setup's own (non-elevated) client,
     // without waiting: type 34 (an exe in a folder) + 0xC0 (asynchronous, no wait).
@@ -1583,46 +1627,6 @@ static void lower_helper_actions(pkg_t *pk) {
     }
     if (details) {      // "!": each line is written at once, so the box follows the installation
         s_(&pk->property, PROVEN_LIT("MsiLogging")); s_(&pk->property, PROVEN_LIT("voicewarmup!"));
-        // The readable lines' labels, per language (RpDet_<operation>_<code>; a pack's "Details.<operation>").
-        static const struct { const char *op, *en; } det[] = {
-        { "FileCopy", "Copy file" },
-        { "FileRemove", "Remove file" },
-        { "FilePatch", "Patch file" },
-        { "FolderCreate", "Create folder" },
-        { "FolderRemove", "Remove folder" },
-        { "RegAddValue", "Write registry value" },
-        { "RegRemoveValue", "Remove registry value" },
-        { "RegRemoveKey", "Remove registry key" },
-        { "ShortcutCreate", "Create shortcut" },
-        { "ShortcutRemove", "Remove shortcut" },
-        { "ServiceInstall", "Install service" },
-        { "ServiceControl", "Control service" },
-        { "IniWriteRemoveValue", "Write INI value" },
-        { "UpdateEnvironmentStrings", "Set environment variable" },
-        { "RegisterFont", "Register font" },
-        { "UnregisterFont", "Unregister font" },
-        { "CustomActionSchedule", "Run action" },
-        };
-        for (size_t t = 0; t < sizeof det / sizeof det[0]; ++t) {
-            for (size_t b = 0; b < nlangs; ++b) {
-                const char *tr = strcmp(langs[b], "en") == 0 ? NULL : rp_langpack_text(rp_langpack_get(langs[b], NULL), "installer", kprintf(k, "Details.{}", det[t].op, NULL));
-                if (tr == NULL && b) continue;          // English is what a language without it shows
-                s_(&pk->property, RP_V(kprintf(k, "RpDet_{}_{}", det[t].op, langs[b])));
-                s_(&pk->property, RP_V(tr ? tr : det[t].en));
-            }
-        }
-        // The box's face per dialog language (the language's own: Segoe UI draws no CJK, and the CJK
-        // a fallback picks may draw the backslash as a currency sign).
-        for (size_t li = 0; li < (ir->ui_lang_count ? ir->ui_lang_count : 1); ++li) {
-            const char *code = ir->ui_lang_count ? ir->ui_langs[li].code : "en";
-            const char *face = ir->ui_lang_count && ir->ui_langs[li].font.ptr ? rp_cs(ir->ui_langs[li].font) : "Segoe UI";
-            s_(&pk->property, RP_V(kprintf(k, "RpDetFont_{}", code, NULL))); s_(&pk->property, RP_V(face));
-            // ... and its first LANGID, which gives the helper the language's character set.
-            unsigned id = ir->ui_lang_count && ir->ui_langs[li].langid_count ? ir->ui_langs[li].langids[0] : 1033;
-            char num[16];
-            (void)proven_fmt_to(num, sizeof num, "{}", proven_arg_u32(id));
-            s_(&pk->property, RP_V(kprintf(k, "RpDetLcid_{}", code, NULL))); s_(&pk->property, RP_V(kdup(k, num)));
-        }
         s_(&pk->customaction, PROVEN_LIT("RP_Details")); i_(&pk->customaction, 1 | 0x80); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpDetails"));
         s_(&pk->customaction, PROVEN_LIT("RP_DetailsDone")); i_(&pk->customaction, 1); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpDetailsDone"));
     }
@@ -1630,8 +1634,7 @@ static void lower_helper_actions(pkg_t *pk) {
         if (!details) { s_(&pk->property, PROVEN_LIT("MsiLogging")); s_(&pk->property, PROVEN_LIT("voicewarmup")); }
         size_t nl = ir->ui_lang_count ? ir->ui_lang_count : 1;
         for (size_t li = 0; li < nl; ++li) {
-            s_(&pk->property, RP_V(kprintf(k, "RpLogMsg_{}", ir->ui_lang_count ? ir->ui_langs[li].code : "en", NULL)));
-            s_(&pk->property, RP_V(rp_ui_text_for(ir, "SaveLogFail", li)));
+            msg_(pk, ir->ui_lang_count ? ir->ui_langs[li].code : "en", "SaveLogFail", RP_V(rp_ui_text_for(ir, "SaveLogFail", li)));
         }
         s_(&pk->customaction, PROVEN_LIT("RP_SaveLog")); i_(&pk->customaction, 1); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpSaveLog"));
     }
@@ -1641,8 +1644,7 @@ static void lower_helper_actions(pkg_t *pk) {
         s_(&pk->property, PROVEN_LIT("RP_GUARD")); s_(&pk->property, RP_V(guard));
         size_t nl = ir->ui_lang_count ? ir->ui_lang_count : 1;
         for (size_t li = 0; li < nl; ++li) {
-            s_(&pk->property, RP_V(kprintf(k, "RpGuardMsg_{}", ir->ui_lang_count ? ir->ui_langs[li].code : "en", NULL)));
-            s_(&pk->property, RP_V(rp_ui_text_for(ir, "DirGuardText", li)));
+            msg_(pk, ir->ui_lang_count ? ir->ui_langs[li].code : "en", "Guard", RP_V(rp_ui_text_for(ir, "DirGuardText", li)));
         }
         s_(&pk->customaction, PROVEN_LIT("RP_GuardDirs")); i_(&pk->customaction, 1); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpGuardDirs"));
         s_(&pk->iexec, PROVEN_LIT("RP_GuardDirs")); s_(&pk->iexec, PROVEN_LIT("NOT Installed")); i_(&pk->iexec, 1010);
@@ -1785,16 +1787,14 @@ static void lower_helper_actions(pkg_t *pk) {
             if (strcmp(ids[t], "Users") == 0 && !others) continue;
             const char *id = kprintf(k, "Preflight{}", ids[t], NULL);
             for (size_t b = 0; b < nlangs; ++b) {       // English, the built-in packs, the dialogs' languages
-                s_(&pk->property, RP_V(kprintf(k, "RpPre{}_{}", ids[t], langs[b])));
-                s_(&pk->property, RP_V(rp_ui_text_lang(ir, id, langs[b])));
+                msg_(pk, langs[b], ids[t], RP_V(rp_ui_text_lang(ir, id, langs[b])));
             }
         }
         // The buttons of the helper's own window for these messages (rp_ask.h; owner 2026-11-13).
         static const char *const btns[][2] = { { "BtnYes", "Yes" }, { "BtnNo", "No" }, { "BtnCancel", "Cancel" }, { "BtnOK", "OK" } };
         for (size_t t = 0; t < sizeof btns / sizeof btns[0]; ++t) {
             for (size_t b = 0; b < nlangs; ++b) {
-                s_(&pk->property, RP_V(kprintf(k, "RpPre{}_{}", btns[t][0], langs[b])));
-                s_(&pk->property, RP_V(rp_ui_text_lang(ir, btns[t][1], langs[b])));
+                msg_(pk, langs[b], btns[t][0], RP_V(rp_ui_text_lang(ir, btns[t][1], langs[b])));
             }
         }
         // [other-copy.*]: "kind|action|ID|what" for each, kind m (an MSIX family for the installing
@@ -1813,12 +1813,11 @@ static void lower_helper_actions(pkg_t *pk) {
             other = *other ? kprintf(k, "{};{}", other, one) : one;
             if (x->message.ptr == NULL) used[(x->msix.ptr ? 0 : 2) + (x->refuse ? 1 : 0)] = true;     // else the author's (in English too)
             if (x->message.ptr) {
-                s_(&pk->property, RP_V(kprintf(k, "RpPreOther_{}_en", rp_cs(x->id), NULL))); s_(&pk->property, x->message);
+                msg_(pk, "en", kprintf(k, "Other_{}", rp_cs(x->id), NULL), x->message);
             }
             for (size_t w = 0; w < x->message_by_lang_count; ++w) {
                 if (x->message.ptr && RP_EQ(x->message_by_lang[w].lang, "en")) continue;
-                s_(&pk->property, RP_V(kprintf(k, "RpPreOther_{}_{}", rp_cs(x->id), rp_cs(x->message_by_lang[w].lang))));
-                s_(&pk->property, x->message_by_lang[w].text);
+                msg_(pk, rp_cs(x->message_by_lang[w].lang), kprintf(k, "Other_{}", rp_cs(x->id), NULL), x->message_by_lang[w].text);
             }
         }
         if (*other) {
@@ -1828,8 +1827,7 @@ static void lower_helper_actions(pkg_t *pk) {
                 if (!used[t]) continue;
                 const char *id = kprintf(k, "Preflight{}", oids[t], NULL);
                 for (size_t b = 0; b < nlangs; ++b) {
-                    s_(&pk->property, RP_V(kprintf(k, "RpPre{}_{}", oids[t], langs[b])));
-                    s_(&pk->property, RP_V(rp_ui_text_lang(ir, id, langs[b])));
+                    msg_(pk, langs[b], oids[t], RP_V(rp_ui_text_lang(ir, id, langs[b])));
                 }
             }
         }
@@ -1849,8 +1847,7 @@ static void lower_helper_actions(pkg_t *pk) {
         static const char *const rids[] = { "ReportInstall", "ReportUpgrade", "ReportRemove", "ReportRepair" };
         for (size_t t = 0; t < sizeof rids / sizeof rids[0]; ++t) {
             for (size_t b = 0; b < nlangs; ++b) {
-                s_(&pk->property, RP_V(kprintf(k, "RpPre{}_{}", rids[t], langs[b])));
-                s_(&pk->property, RP_V(rp_ui_text_lang(ir, rids[t], langs[b])));
+                msg_(pk, langs[b], rids[t], RP_V(rp_ui_text_lang(ir, rids[t], langs[b])));
             }
         }
         s_(&pk->customaction, PROVEN_LIT("RP_ReportPrepare")); i_(&pk->customaction, 1); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpReportPrepare"));
@@ -1860,13 +1857,11 @@ static void lower_helper_actions(pkg_t *pk) {
         static const char *const ids[] = { "MaintTitle", "MaintText", "Repair", "Remove", "Cancel" };
         for (size_t t = 0; t < sizeof ids / sizeof ids[0]; ++t) {
             for (size_t b = 0; b < nlangs; ++b) {
-                s_(&pk->property, RP_V(kprintf(k, "RpPre{}_{}", ids[t], langs[b])));
-                s_(&pk->property, RP_V(rp_ui_text_lang(ir, ids[t], langs[b])));
+                msg_(pk, langs[b], ids[t], RP_V(rp_ui_text_lang(ir, ids[t], langs[b])));
             }
         }
         for (size_t b = 0; b < nlangs; ++b) {   // the second question before a removal
-            s_(&pk->property, RP_V(kprintf(k, "RpPreRemoveAsk_{}", langs[b], NULL)));
-            s_(&pk->property, RP_V(rp_ui_text_lang(ir, rp_ui_wipes(ir) ? "RemoveAskAll" : "RemoveAsk", langs[b])));
+            msg_(pk, langs[b], "RemoveAsk", RP_V(rp_ui_text_lang(ir, rp_ui_wipes(ir) ? "RemoveAskAll" : "RemoveAsk", langs[b])));
         }
         s_(&pk->customaction, PROVEN_LIT("RP_Maintain")); i_(&pk->customaction, 1); s_(&pk->customaction, PROVEN_LIT("RpCa")); s_(&pk->customaction, PROVEN_LIT("RpMaintain"));
         pk->maintain = true;
@@ -2939,6 +2934,34 @@ static proven_err_t lower_dialogs(pkg_t *pk) {
     return err;
 }
 
+// Where a policy blocks the helper DLL (AppLocker, WDAC) the package still installs and removes: each
+// sequence row of a helper action asks for RpDll, which RP_Probe sets. Three kinds of row differ: the
+// probe; the folder guard, which always runs - an installation it cannot check stops; the 64-bit values,
+// without which an installation would be wrong, so only a whole removal goes on without them.
+static void gate_helper(pkg_t *pk) {
+    keep_t *k = pk->k;
+    if (pk->ir->module) return;
+    rows_t *seqs[] = { &pk->iexec, &pk->iui };
+    for (size_t t = 0; t < 2; ++t) {
+        rows_t *q = seqs[t];
+        for (size_t r = 0; r + 3 <= q->filled; r += 3) {
+            const rp_msi_cell_t *name = &q->cells[r];
+            bool helper = false;
+            for (size_t a = 0; a + 4 <= pk->customaction.filled && !helper; a += 4) {
+                const rp_msi_cell_t *c = &pk->customaction.cells[a];
+                helper = c[0].len == name->len && memcmp(c[0].bytes, name->bytes, name->len) == 0 && (c[1].i & 0x3F) == 1 &&
+                         c[2].len == 4 && memcmp(c[2].bytes, "RpCa", 4) == 0;
+            }
+            const char *n = helper ? kprintf(k, "{}", (const char *)name->bytes, NULL) : NULL;
+            if (n == NULL || strcmp(n, "RP_Probe") == 0 || strcmp(n, "RP_GuardDirs") == 0) continue;
+            const char *need = strncmp(n, "RP_Qword", 8) == 0 ? "(RpDll OR REMOVE <> \"ALL\")" : "RpDll";
+            rp_msi_cell_t *c = &q->cells[r + 1];
+            const char *cond = c->kind == RP_MSI_STR ? kprintf(k, "{} AND ({})", need, (const char *)c->bytes) : need;
+            if (cond) *c = (rp_msi_cell_t){ .kind = RP_MSI_STR, .bytes = (const uint8_t *)cond, .len = strlen(cond) };
+        }
+    }
+}
+
 static proven_err_t write_package(proven_allocator_t alloc, const rp_ir_t *ir, keep_t *k, lfile_t *files, size_t nfiles,
                                   dirs_t *dirs, const char *product_code, const char *package_code,
                                   const rp_limits_t *limits, uint8_t **out, size_t *len, rp_srcdiags_t *diags,
@@ -2997,6 +3020,7 @@ static proven_err_t write_package(proven_allocator_t alloc, const rp_ir_t *ir, k
     rows_init(&pk->assembly, alloc, "MsiAssembly", assembly_cols, 5);
     rows_init(&pk->assemblyname, alloc, "MsiAssemblyName", assemblyname_cols, 3);
     rows_init(&pk->digcert, alloc, "MsiDigitalCertificate", digcert_cols, 2);
+    rows_init(&pk->rpmsg, alloc, "RpMsg", rpmsg_cols, 3);
     // The P3 tables are written only when they have rows, so packages without them stay as they were.
     rows_t *all[] = { &pk->property, &pk->directory, &pk->component, &pk->feature, &pk->featurecomp, &pk->file,
                       &pk->filehash, &pk->media, &pk->upgrade, &pk->customaction, &pk->iexec, &pk->iui, &pk->createfolder,
@@ -3005,7 +3029,7 @@ static proven_err_t write_package(proven_allocator_t alloc, const rp_ir_t *ir, k
                       &pk->reglocator, &pk->drlocator, &pk->signature, &pk->complocator, &pk->svcinstall, &pk->svccontrol,
                       &pk->font, &pk->lockperm, &pk->binary, &pk->icon, &pk->condition, &pk->movefile, &pk->odbcdriver,
                       &pk->odbcattr, &pk->odbcsource, &pk->odbcsattr, &pk->publish, &pk->isolated, &pk->embeddedui,
-                      &pk->digsig, &pk->digcert, &pk->assembly, &pk->assemblyname };
+                      &pk->digsig, &pk->digcert, &pk->assembly, &pk->assemblyname, &pk->rpmsg };
     const size_t always = 16;
 
     lower_properties(pk, product_code);
@@ -3034,6 +3058,7 @@ static proven_err_t write_package(proven_allocator_t alloc, const rp_ir_t *ir, k
     proven_err_t seq_err = lower_sequences(pk);
     if (seq_err != PROVEN_OK) err = seq_err;
     if (err == PROVEN_OK) err = lower_dialogs(pk);
+    gate_helper(pk);
 
     // Summary information: ASCII strings only, no code page (DECISIONS P1a/P1b).
     const char *subject = ir->summary_name.ptr ? rp_cs(ir->summary_name) : rp_is_ascii(rp_cs(ir->name)) ? rp_cs(ir->name) : "rubrapack package";

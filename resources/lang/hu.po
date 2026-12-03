@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 8\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, párbeszédpanelek {6}{7}\n  1 név, gyártó, verzió, architektúra           2 telepítési mappa, kinek települ\n  3 párbeszédpanelek, licenc, nyelvek           4 választható részek\n  5 parancsikonok                               6 fájlok: a programmappához igazítás\n  7 bármely kulcs                               v nézet   l lint   s mentés   q kilépés\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nAz ilyen kódú üzenetek (a * egy nevet vagy értéket jelöl):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nAz eredmények az stdout-ra, a diagnosztika az stderr-re kerül.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nTeendő: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} már nincs meg, de egy parancsikon megnyitja: előbb módosítsa a parancsikonokat (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  ott {1} fájl és {2} mappa van\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, párbeszédpanelek {6}{7}\n  1 név, gyártó, verzió, architektúra           2 telepítési mappa, kinek települ\n  3 párbeszédpanelek, licenc, nyelvek           4 választható részek\n  5 parancsikonok                               6 fájlok: a programmappához igazítás\n  7 bármely kulcs                               v nézet   l lint   s mentés   q kilépés\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s vagy q\n"
@@ -90,6 +84,12 @@ msgstr "  túl hosszú; kérem, még egyszer\n"
 msgid "  y or n\n"
 msgstr "  y vagy n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  ott {1} fájl és {2} mappa van\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} már nincs meg, de egy parancsikon megnyitja: előbb módosítsa a parancsikonokat (5)\n"
+
 msgid " (changed)"
 msgstr " (módosítva)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) egy {2}: kezdhet útvonalat, vagy állhat egy értékért, amelye
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) nem olyan mappa, amelyből útvonal indulhat (dir-azonosító, vagy ProgramFiles, LOCALAPPDATA, ProgramData ... - lásd a kézikönyv Paths részét){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  szerkezet:    {2}\n  kivonat:      {3}\n  aláírás:      {4}\n  lánc:         {5}{6}{7}\n  visszavonás:  nincs ellenőrizve\n  időbélyeg:    {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: a változó nincs beállítva"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' nem vezérlője ennek a párbeszédpanelnek"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' nincs benne ebben: {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': a licencszövegnek a betűtípus angol neve kell, ezért a nyelv saját betűtípusával jelenik meg; írja be az angol nevet (például \"Malgun Gothic\"), hogy ott is ezt a betűtípust használja"
-
-msgid "{} = '{}' must be a folder"
-msgstr "a(z) {1} = '{2}' mappa kell legyen"
-
-msgid "{} component, but the package platform is {}"
-msgstr "{1}-összetevő, de a csomag platformja {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} nem tartozik ide: kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} nem tartozik ide: kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} LANGID-értékeket tartalmaz (1..65535), például 1041"
-
-msgid "{} holds strings"
-msgstr "{1} karakterláncokat tartalmaz"
-
-msgid "{} is {} to {} characters long"
-msgstr "a(z) {1} {2}–{3} karakter hosszú"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} a \"Kulcs=Érték\" szövegek listája"
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "a(z) {1} szövegek listája, például [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} egy 1-31 karakteres betűtípusnév, például \"Segoe UI\" (kapott: {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} egy MSI-feltétel lezárt idézőjelekkel és kiegyensúlyozott zárójelekkel"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} karakterláncok tömbje, értékenként egy"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} MSI-csomagokhoz való: az msiexec nem távolít el MSIX-et"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} már nincs meg. Eltávolítja a(z) [file.{2}] táblát?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} hosszabb 240 karakternél"
-
-msgid "{} is new. Add it?"
-msgstr "{1} új. Hozzáadja?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} nem beállításjegyzék-formátumú GUID"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} nem olyan kód, amelyet ez a rubrapack használ{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} értéke \"file:<ID>\" kell legyen, amely e csomag egy [file.*] tábláját nevezi meg"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "a(z) {1} értéke {2}–{3} betű, számjegy, '.' vagy '-' lehet, és nem kezdődhet '.' karakterrel (kapott: '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} csak GUID lehet"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} egy GUID kell legyen, például {12345678-...} (kapott: '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "a(z) {1} http:// vagy https:// cím kell legyen (kapott '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} https://, http:// vagy file:// cím, vagy \\\\server\\share útvonal kell legyen (kapott: '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} nem egyezhet az upgrade-code értékkel (architektúránként egy frissítési család)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} a Windows {2}. vagy újabb buildjét igényli: állítsa be: [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} igényli a resources/bin/rubrapack_ca-{2}.dll fájlt, amely nélkül ez a rubrapack készült"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA nincs ellenőrizve (adja meg a --tsa-trust kapcsolót)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA megbízható"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA nem megbízható - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} már nincs meg vagy üres. Eltávolítja a(z) [files.{3}] és [dir.{4}] táblát?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ új mappa. Hozzáadja?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: {2} hiba{-3}, {4} figyelmeztetés{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: {2} hiba{-3}, {4} figyelmeztetés{-5} (ehhez képest: {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} fájl, {3} bájt\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} fájl, {3} hiba, 0 figyelmeztetés\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: további {2} diagnosztika nem látható\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: a(z) '{2}' nem program (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: a(z) '{2}' nem a rubrapack által elhelyezett szabványos művelet"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: a(z) '{2}' fájl nem [file.*] ebben a csomagban"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: a(z) '{2}' fájl nem program (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "a '$(' nincs lezárva (a '$(' szöveghez írjon '$$(' alakot)"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' a csomag saját nyelve ({2}); ezt a szöveget utótag nélkül adja meg"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "a '[~]' miatt a Windows Installer többkarakterláncot ír; használja a type = \"multi\" értéket és egy tömböt"
+
+msgid "'_' in numbers is not supported"
+msgstr "a '_' számokban nem támogatott"
+
+msgid "'help' takes at most one command name"
+msgstr "a 'help' legfeljebb egy parancsnevet fogad el"
+
+msgid "'version' takes no arguments"
+msgstr "a 'version' nem fogad el argumentumot"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' már létezik; változatlanul marad"
@@ -414,18 +288,6 @@ msgstr "'{1}' nem nevez meg átalakítást (8. összegzőtulajdonság): nem jav�
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' mappával kezdődik: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': a(z) {2} '{3}' ezt tartalmazza: {4}; semmi sem lett kibontva"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} bejegyzés, több a(z) {3} korlátnál (--limit-entries); semmi sem lett kibontva"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' és '{3}' Windowson ugyanaz az útvonal lenne; semmi sem lett kibontva"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': a(z) '{2}' fájl nem egyezik az MsiFileHash értékével"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': a(z) '{2}' fájlnak nincs összetevője vagy könyvtára"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': a(z) '{2}' fájl {3} bájt, a File tábla szerint {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': a(z) '{2}' fájl nincs a(z) '{3}' cabinetben"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': a(z) '{2}' fájl {3} bájt, a File tábla szerint {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': a külső cabinetjeit nem fedi le az aláírás (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': időbélyeg innen: {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': a(z) '{2}' átalakítás nem olvasható '{3}' alapján: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' a csomag saját nyelve ({2}); ezt a szöveget utótag nélkül adja meg"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "a '[~]' miatt a Windows Installer többkarakterláncot ír; használja a type = \"multi\" értéket és egy tömböt"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': a(z) {2} '{3}' ezt tartalmazza: {4}; semmi sem lett kibontva"
 
-msgid "'_' in numbers is not supported"
-msgstr "a '_' számokban nem támogatott"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} bejegyzés, több a(z) {3} korlátnál (--limit-entries); semmi sem lett kibontva"
 
-msgid "'help' takes at most one command name"
-msgstr "a 'help' legfeljebb egy parancsnevet fogad el"
-
-msgid "'version' takes no arguments"
-msgstr "a 'version' nem fogad el argumentumot"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "a --allow-unsigned-cabs .msi fájlokhoz való"
@@ -549,14 +408,14 @@ msgstr "a --key-store egy Windows-tanúsítványtároló; máshol használjon ku
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "a --key-store a tanúsítvány SHA-1 ujjlenyomatát fogadja (40 hexadecimális számjegy)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: nincs ilyen nyelv (beépítettek: {2}; másikhoz a nyelvi csomagja kell, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "A --lang (vagy RUBRAPACK_LANG) választja ki e szövegek nyelvét: {1}, vagy egy nyelvi csomaggal rendelkező nyelv.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "a --lang nyelvet igényel, például en vagy ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: nincs ilyen nyelv (beépítettek: {2}; másikhoz a nyelvi csomagja kell, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "a --languages párbeszédpaneleket igényel: adja meg a --ui kapcsolót is"
@@ -579,14 +438,14 @@ msgstr "a --previous két .msi csomagot hasonlít össze"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: az operációs rendszer főtanúsítványai nem olvashatók"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "a --target msi vagy msix értéket fogad (kapott: '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "a --target {1} nem egyezik a(z) '{2}' kimenettel"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "a --target {1} nincs megvalósítva (msi vagy msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "a --target msi vagy msix értéket fogad (kapott: '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "a --tsa-trust, --tls-trust, --system-roots és --proxy a --timestamp kapcsolóval együtt használható"
@@ -609,14 +468,14 @@ msgstr "a --winget [winget] táblát igényel: identifier, installer-url, licens
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "a --winget egy fájlban kéri a csomagot: a winget egyet tölt le, így nem lehet cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "a -D NÉV=ÉRTÉK alakot igényel (kapott: '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "a -D {1} kétszer van megadva"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' egy Windows-név; adjon más nevet a változónak"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "a -D NÉV=ÉRTÉK alakot igényel (kapott: '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "a -i minden választ megkérdez; adja meg vagy a -i kapcsolót, vagy a beállításokat"
@@ -792,11 +651,11 @@ msgstr "A TOML részhalmaz"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "az UTF-16 big-endian fájlok nem támogatottak; mentse UTF-8-ként"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "az UpgradeCode {1} eltér az előző verzióétól ({2}): ez a csomag nem váltja fel"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "az UpgradeCode nem beállításjegyzék-formátumú GUID"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "az UpgradeCode {1} eltér az előző verzióétól ({2}): ez a csomag nem váltja fel"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Érték (szöveg, szám, true/false, [\"a\", \"b\"]; a - törli a kulcsot)"
@@ -821,30 +680,6 @@ msgstr "a Windows nem mondta meg, mi van telepítve ehhez: '{1}'"
 
 msgid "Windows name"
 msgstr "Windows-név"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] igényli ezt: '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] nem kerülhet egyesítési modulba; az egyesítő csomag tartalmazza"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] még nem támogatott (tervezve: {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] nem kerülhet MSIX-be; adja hozzá a msi-only = true értéket, hogy az MSIX nélküle készüljön"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "A(z) [{1}.{2}] a felhasználó AppData vagy LocalAppData mappájában van: a minden felhasználónak telepített dual csomag csak a telepítő felhasználó profiljába teszi"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: egyesítési modulban az azonosító legfeljebb 35 karakter (a modul GUID-ja hozzáadódik)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] azonosítót igényel: írja [{2}.ID] alakban"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] nem fogad azonosítót: írja [{2}] alakban"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "a [Content_Types].xml-ben nincs </Types>"
@@ -873,9 +708,6 @@ msgstr "az [action.{1}] a csomag egy fájlját futtatja az InstallFinalize előt
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] egy dolgot futtat: run (exe), dll (telepített DLL) vagy binary (a csomag DLL-je); vagy do és undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: a(z) {2} egyetlen műveletre való, nem do/undo párra"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: a telepített fájlt futtató halasztott műveletnek az InstallFiles után kell lennie (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: a data halasztott, commit vagy rollback művelethez való 
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: az entry egy DLL függvénye; a run args-ot vesz"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: a(z) {2} egyetlen műveletre való, nem do/undo párra"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: MSIX esetén az args csak egyszerű szöveg lehet (telepítéskor kitöltött [...] nélkül)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: a forrása csak a csomagba kerülő fájl lehet"
 msgid "[define] values must be strings"
 msgstr "a [define] értékei csak karakterláncok lehetnek"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] igényli ezt: '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "a(z) [dialog-control.{1}] image értéket igényel"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] igényli ezt: 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] igényli ezt: 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] {2} vezérlőt tartalmaz; legfeljebb 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] igényli ezt: '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] nem tartalmaz [dialog-control.*] táblát"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] {2} vezérlőt tartalmaz; legfeljebb 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] más párbeszédpaneleken át önmaga után kerül"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] már a saját programja mappájában van; az isolate-for más
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "A(z) [file.{1}] a felhasználói profilban van, és van component-guid értéke: a kulcsútvonal a fájl marad, holott a Windows szabályai ott HKCU-értéket kívánnak (ICE38); hagyja el a component-guid értéket, hogy ilyet kapjon"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: a(z) '{2}' nem .NET-szerelvény (nincs Assembly sort tartalmazó CLI-fejléce)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: a(z) '{2}' jegyzéknek ugyanabban a dir-ben és feature-ben 
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: a jegyzék publicKeyToken értéke \"{2}\", de a --key kulcs tokenje \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: a(z) '{2}' fájl nem DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: a(z) '{2}' jegyzék egy másik szerelvényé, vagy maga is szerelvény"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: a Fájlkezelő DLL-ből tölti be a(z) {2}-kezelőt; a [com.{3}] program"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: a files mappában nincs '{1}' (az indító)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: a(z) '{2}' fájl nem DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: a(z) '{2}' fájl nem DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] egyszer nevezi meg az illesztőprogramját: driver (egy [odbc-driver]) vagy driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "a(z) [ui] embedded MSI-hez való; egy MSIX-nek nincs saját telepítőfe
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "a(z) [ui] a [package] ui = \"basic\" vagy más párbeszédkészletét igényli (vagy embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "A(z) [{1}.{2}] a felhasználó AppData vagy LocalAppData mappájában van: a minden felhasználónak telepített dual csomag csak a telepítő felhasználó profiljába teszi"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: egyesítési modulban az azonosító legfeljebb 35 karakter (a modul GUID-ja hozzáadódik)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] nem kerülhet MSIX-be; adja hozzá a msi-only = true értéket, hogy az MSIX nélküle készüljön"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] azonosítót igényel: írja [{2}.ID] alakban"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] nem fogad azonosítót: írja [{2}] alakban"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] nem kerülhet egyesítési modulba; az egyesítő csomag tartalmazza"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] még nem támogatott (tervezve: {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] igényli ezt: '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "a(z) \\{1} escape-szekvencia nem Unicode skalárérték"
 
@@ -1316,18 +1175,6 @@ msgstr "csomag `lint` vizsgálata: párbeszédpanelek, kódlap, szövegnormaliz�
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "MSIX-csomag vagy -köteg `lint` vizsgálata"
-
-msgid "a {} control has no property"
-msgstr "egy {1} vezérlőnek nincs property értéke"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "egy {1} vezérlőnek nincs szövege; tegyen mellé szövegvezérlőt"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "egy {1} vezérlőhöz [property.{2}] kell, alapértékként az egyik értékével (a csendes telepítés ezt használja)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "egy {1} csomag nem írhat a HKLM-be; használja a HKMU-t"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "egy .msix kimenethez a végrehajtható fájlt megnevező [msix-app.ID] tábla kell"
@@ -1587,6 +1434,18 @@ msgstr "a fájllal 'with' együtt járó érték a fájl szolgáltatását kapja
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "a verzió 3 vagy 4 ponttal elválasztott szám, például 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "egy {1} vezérlőnek nincs property értéke"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "egy {1} vezérlőnek nincs szövege; tegyen mellé szövegvezérlőt"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "egy {1} vezérlőhöz [property.{2}] kell, alapértékként az egyik értékével (a csendes telepítés ezt használja)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "egy {1} csomag nem írhat a HKLM-be; használja a HKMU-t"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "az account értéke LocalSystem, LocalService vagy NetworkService lehet"
 
@@ -1677,14 +1536,14 @@ msgstr "az as értéke \"system\" vagy \"user\" lehet (kapott: '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "az assembly csak \"dotnet\" vagy \"win32\" lehet"
 
-msgid "at most {} languages besides English"
-msgstr "az angolon kívül legfeljebb {1} nyelv"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "legfeljebb 100 [msix-app.*] tábla"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "legfeljebb 50 [action.*] tábla (ebben a fájlban {1} van)"
+
+msgid "at most {} languages besides English"
+msgstr "az angolon kívül legfeljebb {1} nyelv"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "a background-color értéke \"transparent\" vagy \"#RRGGBB\", például \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "a(z) '{1}' forrásfájl nem olvasható"
 msgid "cannot read that folder"
 msgstr "az a mappa nem olvasható"
 
-msgid "cannot read the {} file '{}'"
-msgstr "a(z) '{2}' {1}-fájl nem olvasható"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "a(z) '{1}' PIN-fájl nem olvasható"
 
@@ -1776,8 +1632,8 @@ msgstr "a(z) '{1}' jelszófájl nem olvasható"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "a(z) '{2}' melletti tömörítetlen '{1}' fájl nem olvasható"
 
-msgid "cannot write {}"
-msgstr "{1} nem írható"
+msgid "cannot read the {} file '{}'"
+msgstr "a(z) '{2}' {1}-fájl nem olvasható"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' nem írható"
@@ -1793,6 +1649,9 @@ msgstr "a menüfájlok nem írhatók a(z) '{1}' mellé"
 
 msgid "cannot write the resource package of {}"
 msgstr "a(z) {1} erőforráscsomagja nem írható"
+
+msgid "cannot write {}"
+msgstr "{1} nem írható"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "a capabilities nevek tömbje, például [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "ellenőrizze a forrásútvonalakat (a forrásfájlhoz képest); szándé
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "ellenőrizze a helyesírást (az üzenet a legközelebbi nevet javasolja) és a tábla kulcsait"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "a class egy GUID kell legyen, például {12345678-...} (kapott: '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "a(z) {1} osztályt már a [com.{2}] szolgálja ki"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "a(z) {1} osztály a [msix-extension.{2}] táblában is szerepel"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "a class egy GUID kell legyen, például {12345678-...} (kapott: '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "a close-programs hatástalan, ha preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "a(z) {1} oszlop nem érvényes UTF-8"
 msgid "column {} may not be null"
 msgstr "a(z) {1} oszlop nem lehet null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "{1} oszlop: a(z) {2} az oszlop tartományán kívül esik"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "{1} oszlop: {2} UTF-16 egység, az oszlopba {3} fér"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "{1} oszlop: {2} karakter, az oszlopba {3} fér"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "{1} oszlop: a(z) {2} az oszlop tartományán kívül esik"
 
 msgid "command '{}' is not implemented yet"
 msgstr "a(z) '{1}' parancs még nincs megvalósítva"
@@ -1998,14 +1857,8 @@ msgstr "az external-location = true Windows 19041-es vagy újabb buildet igénye
 msgid "extra-files has no effect with preflight = false"
 msgstr "az extra-files hatástalan, ha preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "az surrogate-host hatástalan, ha preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "az extra-files értéke \"ask\", \"keep\" vagy \"delete\" lehet (kapott: '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "a(z) {1} szolgáltatás eltűnt: a telepítések, amelyekben megvolt, elveszítik a tartalmát"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "a(z) '{1}' szolgáltatás saját őse"
@@ -2015,6 +1868,9 @@ msgstr "a(z) '{1}' szolgáltatás nincs definiálva"
 
 msgid "feature parent '{}' is not defined"
 msgstr "a(z) '{1}' szülő szolgáltatás nincs definiálva"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "a(z) {1} szolgáltatás eltűnt: a telepítések, amelyekben megvolt, elveszítik a tartalmát"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "a(z) '{1}' fájl már futtatja a(z) '{2}' szolgáltatást"
@@ -2067,11 +1923,11 @@ msgstr "a follow-parent parent értéket igényel"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "a betűtípusokhoz scope = \"machine\" kell (ez {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "a(z) {1} format újabb rubrapacket igényel (ez a(z) {2} formatot olvassa)"
-
 msgid "format is a whole number: format = {}"
 msgstr "a format egész szám: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "a(z) {1} format újabb rubrapacket igényel (ez a(z) {2} formatot olvassa)"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "a --pass-env vagy a --pass-file kapcsolót adja meg, ne mindkettőt"
@@ -2340,12 +2196,6 @@ msgstr "a launcher a PSF indítójának fájlneve a files mappában, például \
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "a license csak .txt, .md (egyszerű szövegként jelenik meg) vagy .rtf fájl lehet"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} {2}. sor: a(z) {3} oszlop nem NFC alakú ({4} sor{-5}); a build --nfc NFC alakra hozza a mappa-, fájl- és parancsikonneveket"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: {1}. kódlap, nem 65001: a szöveget nem ellenőrzi UTF-8-ként, a szélességeket csak ASCII-re"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: nincs probléma\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: lásd a fenti problémákat\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} {2}. sor: a(z) {3} oszlop nem NFC alakú ({4} sor{-5}); a build --nfc NFC alakra hozza a mappa-, fájl- és parancsikonneveket"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "azon kulcsok listázása, amelyekkel egy token vagy a Windows tanúsítványtárolója aláírhat"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "a(z) '{1}' embléma és a .scale-100 változata is megvan: tartson meg egyet"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "a(z) '{1}' embléma {2} méretezésen nem PNG-fájl"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "a(z) '{1}' embléma {2} méretezésen {3}x{4} képpont; {5}x{6} kell legyen"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "a(z) '{1}' embléma {2} méretezésen nem PNG-fájl"
+msgid "logo '{}' is not a PNG file"
+msgstr "a(z) '{1}' embléma nem PNG-fájl"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "a(z) '{1}' logó {2}x{3} képpontos; egy fájltípus logójának négyzetesnek kell lennie"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "a(z) '{1}' embléma {2}x{3} képpont; {4}x{5} kell legyen"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "a(z) '{1}' embléma nem PNG-fájl"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "a(z) '{1}' embléma nem található (.scale-100 ... .scale-400 változatként sem)"
@@ -2598,11 +2454,11 @@ msgstr "elfogyott a memória"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "'{1}' kimenet: a rubrapack .msi, .msm, .msix, .msixbundle, .msixupload fájlt és lánc telepítő .exe-jét írja"
 
-msgid "package '{}' {}"
-msgstr "a(z) '{1}' csomag {2}"
-
 msgid "package '{}' not found"
 msgstr "a(z) '{1}' csomag nem található"
+
+msgid "package '{}' {}"
+msgstr "a(z) '{1}' csomag {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "a parent egy másik termék upgrade-code értéke legyen, ne e csomagé"
@@ -2721,11 +2577,11 @@ msgstr "a recursive = true sosem fut, ha egy frissítés távolítja el ezt a ve
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "a recursive = true a mappát mindenestül törli; nem fogad 'name' értéket"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "a refuse-upgrade-below {1} nagyobb e csomag {2} verziójánál"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "a refuse-upgrade-below '{1}' csak verzió lehet, például 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "a refuse-upgrade-below {1} nagyobb e csomag {2} verziójánál"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "a refuse-upgrade-message a refuse-upgrade-below értéket igényli"
@@ -2889,11 +2745,11 @@ msgstr "az összegzőadatok még nem jeleníthetők meg IDT-ként"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "a summary-name csak ASCII lehet (az összegzőadatok csak ASCII-t tartalmaznak)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "az surrogate-host hatástalan, ha preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "a symbols .pdb-fájlok listája, például [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "a(z) {1} tábla {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "a(z) '{1}' tábla olvashatatlan"
@@ -2906,6 +2762,9 @@ msgstr "táblanév várható"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "a táblanevek legfeljebb két részből állnak: [kind] vagy [kind.ID]"
+
+msgid "table {} {}"
+msgstr "a(z) {1} tábla {2}"
 
 msgid "tables"
 msgstr "táblák"
@@ -3306,11 +3165,11 @@ msgstr "types: mindegyik \".ext\" vagy \"*\" (minden fájl)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: mindegyik '.' és kisbetűk, számjegyek, '_' vagy '-' (kapott: '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "az ui = \"{1}\" lehetővé teszi a(z) '{2}' dir mappájának kiválasztását, de az nem létezik (állítsa be a [ui] install-dir értéket)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "az ui = \"features\" kiválasztható [feature.*] táblákat igényel"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "az ui = \"{1}\" lehetővé teszi a(z) '{2}' dir mappájának kiválasztását, de az nem létezik (állítsa be a [ui] install-dir értéket)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "az ui értéke none, basic, minimal, installdir vagy features lehet (kapott: '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "az upgrade = false az on = \"uninstall\" vagy \"both\" értékhez való 
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "az upgrade-code egy GUID kell legyen, például {12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "használat: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "használat: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "használat: rubrapack inspect <file.cab> (tábla vagy kapcsoló nélkül)"
 
@@ -3386,6 +3239,12 @@ msgstr "használat: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "használat: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "használat: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "használat: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "használjon '/' jelet az útvonalban"
@@ -3444,6 +3303,9 @@ msgstr "figyelmeztetés"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "mit jelent egy diagnosztikai kód, mely üzenetek hordozzák, mit kell tenni, és hol mond többet a kézikönyv"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "ahol egy házirend letiltja a rubrapack segéd-DLL-jét, ez a csomag nem települ (a Windows Installer nélküle nem tudja ezt megtenni):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "a with értéke csak \"file:<ID>\" lehet"
 
@@ -3485,6 +3347,147 @@ msgstr "az x + width legfeljebb 370 lehet (a lap szélessége)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "az y + height legfeljebb 234 lehet (a gombok feletti vonal)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  szerkezet:    {2}\n  kivonat:      {3}\n  aláírás:      {4}\n  lánc:         {5}{6}{7}\n  visszavonás:  nincs ellenőrizve\n  időbélyeg:    {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' nem vezérlője ennek a párbeszédpanelnek"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' nincs benne ebben: {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': a licencszövegnek a betűtípus angol neve kell, ezért a nyelv saját betűtípusával jelenik meg; írja be az angol nevet (például \"Malgun Gothic\"), hogy ott is ezt a betűtípust használja"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "a(z) {1} = '{2}' mappa kell legyen"
+
+msgid "{} component, but the package platform is {}"
+msgstr "{1}-összetevő, de a csomag platformja {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} nem tartozik ide: kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} nem tartozik ide: kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} LANGID-értékeket tartalmaz (1..65535), például 1041"
+
+msgid "{} holds strings"
+msgstr "{1} karakterláncokat tartalmaz"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} a \"Kulcs=Érték\" szövegek listája"
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "a(z) {1} szövegek listája, például [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} egy 1-31 karakteres betűtípusnév, például \"Segoe UI\" (kapott: {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} egy MSI-feltétel lezárt idézőjelekkel és kiegyensúlyozott zárójelekkel"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} karakterláncok tömbje, értékenként egy"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} MSI-csomagokhoz való: az msiexec nem távolít el MSIX-et"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} már nincs meg. Eltávolítja a(z) [file.{2}] táblát?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} hosszabb 240 karakternél"
+
+msgid "{} is new. Add it?"
+msgstr "{1} új. Hozzáadja?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} nem beállításjegyzék-formátumú GUID"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} nem olyan kód, amelyet ez a rubrapack használ{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "a(z) {1} {2}–{3} karakter hosszú"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} értéke \"file:<ID>\" kell legyen, amely e csomag egy [file.*] tábláját nevezi meg"
+
+msgid "{} must be a GUID"
+msgstr "{1} csak GUID lehet"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} egy GUID kell legyen, például {12345678-...} (kapott: '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "a(z) {1} http:// vagy https:// cím kell legyen (kapott '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} https://, http:// vagy file:// cím, vagy \\\\server\\share útvonal kell legyen (kapott: '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "a(z) {1} értéke {2}–{3} betű, számjegy, '.' vagy '-' lehet, és nem kezdődhet '.' karakterrel (kapott: '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} nem egyezhet az upgrade-code értékkel (architektúránként egy frissítési család)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} a Windows {2}. vagy újabb buildjét igényli: állítsa be: [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} igényli a resources/bin/rubrapack_ca-{2}.dll fájlt, amely nélkül ez a rubrapack készült"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: a változó nincs beállítva"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA nincs ellenőrizve (adja meg a --tsa-trust kapcsolót)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA megbízható"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA nem megbízható - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} már nincs meg vagy üres. Eltávolítja a(z) [files.{3}] és [dir.{4}] táblát?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ új mappa. Hozzáadja?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: a(z) '{2}' nem program (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: a(z) '{2}' nem a rubrapack által elhelyezett szabványos művelet"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: a(z) '{2}' fájl nem [file.*] ebben a csomagban"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: a(z) '{2}' fájl nem program (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: {2} hiba{-3}, {4} figyelmeztetés{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: {2} hiba{-3}, {4} figyelmeztetés{-5} (ehhez képest: {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} fájl, {3} bájt\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} fájl, {3} hiba, 0 figyelmeztetés\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: további {2} diagnosztika nem látható\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "A(z) [ProductName] ugyanezen vagy újabb verziója már telepítve van."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "A(z) [ProductName] nem telepíthető erre a számítógépre: a telepítéshez egy segédprogram kell, amelynek futtatását a számítógép házirendje nem engedi. Kérje a rendszergazdát, hogy engedélyezze."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Ez a csomag nem tudja frissíteni a(z) [ProductName] telepített régebbi verzióját. Először távolítsa el, majd futtassa újra ezt a telepítést:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Fájl másolása"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Fájl eltávolítása"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Fájl javítása"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Mappa létrehozása"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Mappa eltávolítása"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Beállításjegyzék-érték írása"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Beállításjegyzék-érték eltávolítása"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Beállításjegyzék-kulcs eltávolítása"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Parancsikon létrehozása"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Parancsikon eltávolítása"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Szolgáltatás telepítése"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Szolgáltatás vezérlése"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "INI-érték írása"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Környezeti változó beállítása"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Betűkészlet regisztrálása"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Betűkészlet regisztrációjának törlése"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Művelet futtatása"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

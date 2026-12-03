@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Nirmala UI\n"
 "X-Rubrapack-Group: 3\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, உரையாடல்கள் {6}{7}\n  1 பெயர், உற்பத்தியாளர், பதிப்பு, கட்டமைப்பு  2 நிறுவல் கோப்புறை, யாருக்காக\n  3 உரையாடல்கள், உரிமம், மொழிகள்                4 விருப்பப் பகுதிகள்\n  5 குறுக்குவழிகள்                               6 கோப்புகள்: நிரல் கோப்புறையுடன் பொருத்து\n  7 ஏதேனும் விசை                                v காண்   l lint   s சேமி   q வெளியேறு\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nஇந்தக் குறியீடு உள்ள செய்திகள் (* ஒரு பெயர் அல்லது மதிப்புக்குப் பதிலாக):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nமுடிவுகள் stdout க்கும், கண்டற
 msgid "\nWhat to do: {}.\n"
 msgstr "\nசெய்ய வேண்டியது: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} இப்போது இல்லை, ஆனால் ஒரு குறுக்குவழி அதைத் திறக்கிறது: முதலில் குறுக்குவழிகளை மாற்றவும் (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  அங்கே {1} கோப்புகளும் {2} கோப்புறைகளும் உள்ளன\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, உரையாடல்கள் {6}{7}\n  1 பெயர், உற்பத்தியாளர், பதிப்பு, கட்டமைப்பு  2 நிறுவல் கோப்புறை, யாருக்காக\n  3 உரையாடல்கள், உரிமம், மொழிகள்                4 விருப்பப் பகுதிகள்\n  5 குறுக்குவழிகள்                               6 கோப்புகள்: நிரல் கோப்புறையுடன் பொருத்து\n  7 ஏதேனும் விசை                                v காண்   l lint   s சேமி   q வெளியேறு\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s அல்லது q\n"
@@ -90,6 +84,12 @@ msgstr "  மிக நீளம்; மீண்டும் கொடுக்
 msgid "  y or n\n"
 msgstr "  y அல்லது n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  அங்கே {1} கோப்புகளும் {2} கோப்புறைகளும் உள்ளன\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} இப்போது இல்லை, ஆனால் ஒரு குறுக்குவழி அதைத் திறக்கிறது: முதலில் குறுக்குவழிகளை மாற்றவும் (5)\n"
+
 msgid " (changed)"
 msgstr " (மாற்றப்பட்டது)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) ஒரு {2}: அது ஒரு பாதையைத் த�
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) ஒரு பாதை தொடங்கக்கூடிய கோப்புறை அல்ல (ஒரு dir ID, அல்லது ProgramFiles, LOCALAPPDATA, ProgramData ... - கையேட்டின் பாதைகள் பகுதியைப் பார்க்கவும்){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  கட்டமைப்பு:  {2}\n  செரிமானம்:  {3}\n  கையொப்பம்:  {4}\n  சங்கிலி:     {5}{6}{7}\n  திரும்பப்பெறல்: சரிபார்க்கப்படவில்லை\n  நேர முத்திரை: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: மாறி அமைக்கப்படவில்லை"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' இந்த உரையாடலின் கட்டுப்பாடு அல்ல"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' {3} இல் இல்லை"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': உரிம உரைக்கு எழுத்துருவின் ஆங்கிலப் பெயர் தேவை, எனவே அது மொழியின் சொந்த எழுத்துருவில் காட்டப்படுகிறது; அங்கும் இந்த எழுத்துருவைப் பயன்படுத்த ஆங்கிலப் பெயரை எழுதவும் (எ.கா. \"Malgun Gothic\")"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' ஒரு கோப்புறையாக இருக்க வேண்டும்"
-
-msgid "{} component, but the package platform is {}"
-msgstr "{1} கூறு, ஆனால் தொகுப்பின் இயங்குதளம் {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} kind = \"{2}\" க்கு உரியது அல்ல"
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} kind = \"firewall\" க்கு உரியது அல்ல"
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} LANGID களைக் கொண்டுள்ளது (1..65535), எ.கா. 1041"
-
-msgid "{} holds strings"
-msgstr "{1} சரங்களைக் கொண்டுள்ளது"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} {2} முதல் {3} எழுத்துகள் நீளம்"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} என்பது \"விசை=மதிப்பு\" உரைகளின் பட்டியல்"
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} என்பது உரைகளின் பட்டியல், எ.கா. [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} என்பது 1 முதல் 31 எழுத்துகள் கொண்ட எழுத்துருப் பெயர், எ.கா. \"Segoe UI\" ({2} கிடைத்தது)"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} மூடிய மேற்கோள்களும் சமநிலை அடைப்புக்குறிகளும் கொண்ட MSI நிபந்தனை"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} என்பது சரங்களின் அணி, ஒவ்வொரு மதிப்புக்கும் ஒன்று"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} MSI தொகுப்புகளுக்கானது: msiexec ஒரு MSIX ஐ அகற்றாது"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} இப்போது இல்லை. [file.{2}] ஐ அகற்றவா?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} 240 எழுத்துகளை விட நீளமானது"
-
-msgid "{} is new. Add it?"
-msgstr "{1} புதியது. சேர்க்கவா?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} பதிவேட்டு வடிவில் GUID அல்ல"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} இந்த rubrapack பயன்படுத்தும் குறியீடு அல்ல{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} இந்தத் தொகுப்பின் [file.*] ஐக் குறிக்கும் \"file:<ID>\" ஆக இருக்க வேண்டும்"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} {2} முதல் {3} எழுத்துகள், இலக்கங்கள், '.' அல்லது '-' ஆக இருக்க வேண்டும், '.' இல் தொடங்கக்கூடாது ('{4}' கிடைத்தது)"
-
-msgid "{} must be a GUID"
-msgstr "{1} ஒரு GUID ஆக இருக்க வேண்டும்"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} {{12345678-...} போன்ற GUID ஆக இருக்க வேண்டும் ('{2}' கிடைத்தது)"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} ஒரு http:// அல்லது https:// முகவரியாக இருக்க வேண்டும் ('{2}' பெறப்பட்டது)"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} https://, http:// அல்லது file:// முகவரி, அல்லது \\\\server\\share பாதையாக இருக்க வேண்டும் ('{2}' கிடைத்தது)"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} upgrade-code இலிருந்து வேறுபட வேண்டும் (ஒவ்வொரு கட்டமைப்புக்கும் ஒரு மேம்படுத்தல் குடும்பம்)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} க்கு Windows கட்டமைப்பு {2} அல்லது அதற்குப் பிந்தையது தேவை: [msix] min-version = \"10.0.{3}.0\" என அமைக்கவும்"
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} க்கு resources/bin/rubrapack_ca-{2}.dll தேவை, இந்த rubrapack அது இல்லாமல் உருவாக்கப்பட்டது"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA சரிபார்க்கப்படவில்லை (--tsa-trust கொடுக்கவும்)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA நம்பகமானது"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA நம்பகமற்றது - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} இல்லை அல்லது காலியாக உள்ளது. [files.{3}] மற்றும் [dir.{4}] ஐ அகற்றவா?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ ஒரு புதிய கோப்புறை. சேர்க்கவா?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: பிழைகள்: {2}{-3}, எச்சரிக்கைகள்: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: பிழைகள்: {2}{-3}, எச்சரிக்கைகள்: {4}{-5} ({6} உடன் ஒப்பிடுகையில்)\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} கோப்புகள், {3} பைட்டுகள்\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} கோப்புகள், {3} பிழைகள், 0 எச்சரிக்கைகள்\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: மேலும் {2} கண்டறிதல்கள் காட்டப்படவில்லை\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' நிரல் (.exe) அல்ல"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' என்பது rubrapack வைக்கும் நிலையான செயல் அல்ல"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: '{2}' கோப்பு இந்தத் தொகுப்பின் [file.*] அல்ல"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' கோப்பு ஒரு நிரல் அல்ல (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' மூடப்படவில்லை ('$(' உரைக்கு '$$(' என எழுதவும்)"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' தொகுப்பின் சொந்த மொழி ({2}); அந்த உரையைப் பின்னொட்டு இல்லாமல் கொடுக்கவும்"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' Windows Installer ஐ ஒரு பல்-சரம் எழுத வைக்கிறது; type = \"multi\" மற்றும் ஓர் அணியைப் பயன்படுத்தவும்"
+
+msgid "'_' in numbers is not supported"
+msgstr "எண்களில் '_' ஆதரிக்கப்படவில்லை"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' அதிகபட்சம் ஒரு கட்டளைப் பெயரை ஏற்கும்"
+
+msgid "'version' takes no arguments"
+msgstr "'version' அளவுருக்களை ஏற்காது"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' ஏற்கெனவே உள்ளது; அது அப்படியே விடப்படும்"
@@ -414,18 +288,6 @@ msgstr "'{1}' எந்த உருமாற்றத்தையும் க�
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' ஒரு கோப்புறையுடன் தொடங்குகிறது: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' இல் {4} உள்ளது; எதுவும் பிரித்தெடுக்கப்படவில்லை"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} உள்ளீடுகள், வரம்பு {3} ஐ விட அதிகம் (--limit-entries); எதுவும் பிரித்தெடுக்கப்படவில்லை"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' மற்றும் '{3}' Windows இல் ஒரே பாதையாக இருக்கும்; எதுவும் பிரித்தெடுக்கப்படவில்லை"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': கோப்பு '{2}' அதன் MsiFileHash உடன் �
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': கோப்பு '{2}' க்குக் கூறு அல்லது கோப்பகம் இல்லை"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': கோப்பு '{2}' {3} பைட்டுகள், File அட்டவணை {4} என்கிறது"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': கோப்பு '{2}' cabinet '{3}' இல் இல்லை"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': கோப்பு '{2}' {3} பைட்டுகள், File அட்டவணை {4} என்கிறது"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': அதன் வெளிப்புற cabinet களைக் கையொப்பம் உள்ளடக்கவில்லை (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': {2} இலிருந்து நேர முத்திர�
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': உருமாற்றம் '{2}' ஐ '{3}' உடன் ஒப்பிட்டுப் படிக்க முடியாது: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' தொகுப்பின் சொந்த மொழி ({2}); அந்த உரையைப் பின்னொட்டு இல்லாமல் கொடுக்கவும்"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' Windows Installer ஐ ஒரு பல்-சரம் எழுத வைக்கிறது; type = \"multi\" மற்றும் ஓர் அணியைப் பயன்படுத்தவும்"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' இல் {4} உள்ளது; எதுவும் பிரித்தெடுக்கப்படவில்லை"
 
-msgid "'_' in numbers is not supported"
-msgstr "எண்களில் '_' ஆதரிக்கப்படவில்லை"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} உள்ளீடுகள், வரம்பு {3} ஐ விட அதிகம் (--limit-entries); எதுவும் பிரித்தெடுக்கப்படவில்லை"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' அதிகபட்சம் ஒரு கட்டளைப் பெயரை ஏற்கும்"
-
-msgid "'version' takes no arguments"
-msgstr "'version' அளவுருக்களை ஏற்காது"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs .msi க்கானது"
@@ -549,14 +408,14 @@ msgstr "--key-store ஒரு Windows சான்றிதழ் சேமி�
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store சான்றிதழின் SHA-1 கைரேகையை ஏற்கும் (40 பதினறும இலக்கங்கள்)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: அத்தகைய மொழி இல்லை (உள்ளமைந்தவை: {2}; வேறொன்றுக்கு அதன் மொழித் தொகுப்பு தேவை, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (அல்லது RUBRAPACK_LANG) இந்த உரைகளின் மொழியைத் தேர்வுசெய்கிறது: {1}, அல்லது மொழித் தொகுப்பு உள்ள ஒரு மொழி.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang க்கு ஒரு மொழி தேவை, எ.கா. en அல்லது ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: அத்தகைய மொழி இல்லை (உள்ளமைந்தவை: {2}; வேறொன்றுக்கு அதன் மொழித் தொகுப்பு தேவை, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages க்கு உரையாடல்கள் தேவை: --ui ஐயும் கொடுக்கவும்"
@@ -579,14 +438,14 @@ msgstr "--previous இரண்டு .msi தொகுப்புகளை ஒ
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: இயக்க முறைமையின் ரூட் சான்றிதழ்களைப் படிக்க முடியாது"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target msi அல்லது msix ஐ ஏற்கும் ('{1}' கிடைத்தது)"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} வெளியீடு '{2}' உடன் பொருந்தவில்லை"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} செயல்படுத்தப்படவில்லை (msi அல்லது msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target msi அல்லது msix ஐ ஏற்கும் ('{1}' கிடைத்தது)"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots மற்றும் --proxy ஆகியவை --timestamp உடன் வரும்"
@@ -609,14 +468,14 @@ msgstr "--winget க்கு [winget] அட்டவணை தேவை: ident
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget க்கு தொகுப்பு ஒரே கோப்பாக இருக்க வேண்டும்: winget ஒன்றைப் பதிவிறக்குகிறது, எனவே cab = \"external\" கூடாது"
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D க்கு NAME=VALUE தேவை ('{1}' கிடைத்தது)"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} இருமுறை கொடுக்கப்பட்டுள்ளது"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' ஒரு Windows பெயர்; மாறிக்கு வேறு பெயர் கொடுக்கவும்"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D க்கு NAME=VALUE தேவை ('{1}' கிடைத்தது)"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i ஒவ்வொரு பதிலையும் கேட்கும்; -i அல்லது விருப்பங்களில் ஒன்றைக் கொடுக்கவும்"
@@ -792,11 +651,11 @@ msgstr "TOML துணைத்தொகுப்பு"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "UTF-16 big-endian கோப்புகள் ஆதரிக்கப்படவில்லை; UTF-8 ஆகச் சேமிக்கவும்"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} முந்தைய பதிப்பின் {2} இலிருந்து வேறுபடுகிறது: இந்தத் தொகுப்பு அதை மாற்றாது"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode பதிவேட்டு வடிவில் GUID அல்ல"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} முந்தைய பதிப்பின் {2} இலிருந்து வேறுபடுகிறது: இந்தத் தொகுப்பு அதை மாற்றாது"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "மதிப்பு (உரை, எண், true/false, [\"a\", \"b\"]; - விசையை அகற்றும்)"
@@ -821,30 +680,6 @@ msgstr "'{1}'க்கு என்ன நிறுவப்பட்டுள�
 
 msgid "Windows name"
 msgstr "Windows பெயர்"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] க்கு '{4}' தேவை"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] இணைப்பு தொகுதியில் செல்ல முடியாது; அதை இணைக்கும் தொகுப்பில் இருக்கும்"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] இன்னும் ஆதரிக்கப்படவில்லை ({3} க்குத் திட்டமிடப்பட்டுள்ளது)"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] MSIX இல் செல்ல முடியாது; அது இல்லாமல் MSIX ஐ உருவாக்க msi-only = true சேர்க்கவும்"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] பயனரின் AppData அல்லது LocalAppData இல் உள்ளது: எல்லாப் பயனர்களுக்கும் நிறுவப்படும் dual தொகுப்பு அதை நிறுவும் பயனரின் சுயவிவரத்தில் மட்டுமே வைக்கும்"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: இணைப்பு தொகுதியில் ID அதிகபட்சம் 35 எழுத்துகள் (அதனுடன் தொகுதியின் GUID சேர்க்கப்படும்)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] க்கு ஓர் ID தேவை: [{2}.ID] என எழுதவும்"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] ID ஐ ஏற்காது: [{2}] என எழுதவும்"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml இல் </Types> இல்லை"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] InstallFinalize க்கு முன் இந்தத�
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] ஒன்றை இயக்குகிறது: run (ஒரு exe), dll (நிறுவப்பட்ட DLL) அல்லது binary (தொகுப்பில் உள்ள DLL); அல்லது do மற்றும் undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} ஒரு செயலுக்கானது, do/undo இணைக்கு அல்ல"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: நிறுவப்பட்ட கோப்பை இயக்கும் தாமதப்படுத்தப்பட்ட செயல் InstallFiles-க்குப் பிறகு இருக்க வேண்டும் (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data என்பது தாமதப்படுத்�
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry என்பது DLL-இன் செயற்கூறு; run args எடுக்கிறது"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} ஒரு செயலுக்கானது, do/undo இணைக்கு அல்ல"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: MSIX க்கான args எளிய உரையாக இருக்க வேண்டும் (நிறுவும்போது நிரப்பப்படும் [...] இல்லை)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: அதன் மூலம் தொகுப்பில் 
 msgid "[define] values must be strings"
 msgstr "[define] மதிப்புகள் சரங்களாக இருக்க வேண்டும்"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] க்கு '{2}' தேவை"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] க்கு image தேவை"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] க்கு 'text' தேவை"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] க்கு 'values' தேவை"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] இல் {2} கட்டுப்பாடுகள் உள்ளன; அதிகபட்சம் 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] க்கு '{2}' தேவை"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] இல் [dialog-control.*] இல்லை"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] இல் {2} கட்டுப்பாடுகள் உள்ளன; அதிகபட்சம் 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] பிற உரையாடல்கள் வழியாகத் தனக்குப் பின் வைக்கப்பட்டுள்ளது"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] ஏற்கெனவே தன் நிரலின் க�
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] பயனர் சுயவிவரத்தில் உள்ளது, அதற்கு component-guid உள்ளது: அதன் விசைப் பாதை கோப்பாகவே இருக்கும், ஆனால் Windows விதிகள் அங்கே HKCU மதிப்பை வேண்டுகின்றன (ICE38); அதைப் பெற component-guid ஐ நீக்கவும்"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' .NET அசெம்பிளி அல்ல (Assembly வரிசையுள்ள CLI தலைப்பு இல்லை)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: அதன் மேனிஃபெஸ்ட் '{2}' அத�
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: மேனிஃபெஸ்ட் publicKeyToken \"{2}\" எனக் கூறுகிறது, ஆனால் --key இன் டோக்கன் \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: கோப்பு '{2}' DLL அல்ல"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: மேனிஃபெஸ்ட் '{2}' வேறு அசெம்பிளியினுடையது அல்லது அதுவே அசெம்பிளி"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer ஒரு {2} கையாளியை DLL இலிருந்து ஏற்றும்; [com.{3}] ஒரு நிரல்"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files இல் '{1}' (துவக்கி) இல்ல�
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: கோப்பு '{2}' DLL அல்ல"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: கோப்பு '{2}' DLL அல்ல"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] தன் இயக்கியை ஒருமுறை குறிக்கிறது: driver (ஒரு [odbc-driver]) அல்லது driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded MSI க்கானது; MSIX க்கு சொந்�
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] க்கு [package] இல் ui = \"basic\" அல்லது வேறு உரையாடல் தொகுப்பு தேவை (அல்லது embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] பயனரின் AppData அல்லது LocalAppData இல் உள்ளது: எல்லாப் பயனர்களுக்கும் நிறுவப்படும் dual தொகுப்பு அதை நிறுவும் பயனரின் சுயவிவரத்தில் மட்டுமே வைக்கும்"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: இணைப்பு தொகுதியில் ID அதிகபட்சம் 35 எழுத்துகள் (அதனுடன் தொகுதியின் GUID சேர்க்கப்படும்)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] MSIX இல் செல்ல முடியாது; அது இல்லாமல் MSIX ஐ உருவாக்க msi-only = true சேர்க்கவும்"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] க்கு ஓர் ID தேவை: [{2}.ID] என எழுதவும்"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] ID ஐ ஏற்காது: [{2}] என எழுதவும்"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] இணைப்பு தொகுதியில் செல்ல முடியாது; அதை இணைக்கும் தொகுப்பில் இருக்கும்"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] இன்னும் ஆதரிக்கப்படவில்லை ({3} க்குத் திட்டமிடப்பட்டுள்ளது)"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] க்கு '{4}' தேவை"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} விடுபடு வரிசை ஒரு யூனிகோட் அளவிடல் மதிப்பு அல்ல"
 
@@ -1316,18 +1175,6 @@ msgstr "ஒரு தொகுப்பின் `lint`: உரையாடல�
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "ஒரு MSIX தொகுப்பு அல்லது தொகுதியின் `lint`"
-
-msgid "a {} control has no property"
-msgstr "{1} கட்டுப்பாட்டுக்கு property இல்லை"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "ஒரு {1} கட்டுப்பாட்டுக்கு உரை இல்லை; அதன் அருகில் ஓர் உரைக் கட்டுப்பாட்டை வைக்கவும்"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "ஒரு {1} கட்டுப்பாட்டுக்கு அதன் மதிப்புகளில் ஒன்றை இயல்பிருப்பாகக் கொண்ட [property.{2}] தேவை (அமைதியான நிறுவல் அதைப் பயன்படுத்தும்)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "ஒரு {1} தொகுப்பு HKLM இல் எழுத முடியாது; HKMU பயன்படுத்தவும்"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "ஒரு .msix வெளியீட்டுக்கு இயக்கக்கூடியதைக் குறிப்பிடும் [msix-app.ID] அட்டவணை தேவை"
@@ -1587,6 +1434,18 @@ msgstr "ஒரு கோப்புடன் 'with' செல்லும் �
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "ஒரு பதிப்பு புள்ளிகளுடன் 3 அல்லது 4 எண்கள், எ.கா. 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "{1} கட்டுப்பாட்டுக்கு property இல்லை"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "ஒரு {1} கட்டுப்பாட்டுக்கு உரை இல்லை; அதன் அருகில் ஓர் உரைக் கட்டுப்பாட்டை வைக்கவும்"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "ஒரு {1} கட்டுப்பாட்டுக்கு அதன் மதிப்புகளில் ஒன்றை இயல்பிருப்பாகக் கொண்ட [property.{2}] தேவை (அமைதியான நிறுவல் அதைப் பயன்படுத்தும்)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "ஒரு {1} தொகுப்பு HKLM இல் எழுத முடியாது; HKMU பயன்படுத்தவும்"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account LocalSystem, LocalService அல்லது NetworkService ஆக இருக்க வேண்டும்"
 
@@ -1677,14 +1536,14 @@ msgstr "as \"system\" அல்லது \"user\" ஆக இருக்க வ�
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly \"dotnet\" அல்லது \"win32\" ஆக இருக்க வேண்டும்"
 
-msgid "at most {} languages besides English"
-msgstr "ஆங்கிலம் தவிர அதிகபட்சம் {1} மொழிகள்"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "அதிகபட்சம் 100 [msix-app.*] அட்டவணைகள்"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "அதிகபட்சம் 50 [action.*] அட்டவணைகள் (இந்தக் கோப்பில் {1})"
+
+msgid "at most {} languages besides English"
+msgstr "ஆங்கிலம் தவிர அதிகபட்சம் {1} மொழிகள்"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color \"transparent\" அல்லது \"#RRGGBB\", எ.கா. \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "மூலக் கோப்பு '{1}' ஐப் படிக்க �
 msgid "cannot read that folder"
 msgstr "அந்தக் கோப்புறையைப் படிக்க முடியாது"
 
-msgid "cannot read the {} file '{}'"
-msgstr "{1} கோப்பு '{2}' ஐப் படிக்க முடியாது"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "PIN கோப்பு '{1}' ஐப் படிக்க முடியாது"
 
@@ -1776,8 +1632,8 @@ msgstr "கடவுச்சொல் கோப்பு '{1}' ஐப் பட
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "'{2}' அருகிலுள்ள சுருக்கப்படாத கோப்பு '{1}' ஐப் படிக்க முடியாது"
 
-msgid "cannot write {}"
-msgstr "{1} ஐ எழுத முடியாது"
+msgid "cannot read the {} file '{}'"
+msgstr "{1} கோப்பு '{2}' ஐப் படிக்க முடியாது"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' ஐ எழுத முடியாது"
@@ -1793,6 +1649,9 @@ msgstr "'{1}' அருகில் மெனு கோப்புகளை எ
 
 msgid "cannot write the resource package of {}"
 msgstr "{1} இன் வளத் தொகுப்பை எழுத முடியாது"
+
+msgid "cannot write {}"
+msgstr "{1} ஐ எழுத முடியாது"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities என்பது பெயர்களின் அணி, எ.கா. [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "மூலப் பாதைகளைச் சரிபார்க்�
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "எழுத்துக்கூட்டலைச் சரிபார்க்கவும் (செய்தி அருகிலுள்ள பெயரைப் பரிந்துரைக்கும்) மற்றும் அட்டவணையின் விசைகளை"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class {{12345678-...} போன்ற GUID ஆக இருக்க வேண்டும் ('{1}' கிடைத்தது)"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "வகுப்பு {1} ஏற்கெனவே [com.{2}] ஆல் வழங்கப்படுகிறது"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "வகுப்பு {1} [msix-extension.{2}] இலும் உள்ளது"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class {{12345678-...} போன்ற GUID ஆக இருக்க வேண்டும் ('{1}' கிடைத்தது)"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "preflight = false உடன் close-programs க்கு விளைவு இல்லை"
@@ -1848,14 +1707,14 @@ msgstr "நெடுவரிசை {1} சரியான UTF-8 அல்ல"
 msgid "column {} may not be null"
 msgstr "நெடுவரிசை {1} null ஆக இருக்க முடியாது"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "நெடுவரிசை {1}: {2} நெடுவரிசையின் வரம்புக்கு வெளியே உள்ளது"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "நெடுவரிசை {1}: {2} UTF-16 அலகுகள், நெடுவரிசை {3} ஐக் கொள்ளும்"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "நெடுவரிசை {1}: {2} எழுத்துகள், நெடுவரிசை {3} ஐக் கொள்ளும்"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "நெடுவரிசை {1}: {2} நெடுவரிசையின் வரம்புக்கு வெளியே உள்ளது"
 
 msgid "command '{}' is not implemented yet"
 msgstr "கட்டளை '{1}' இன்னும் செயல்படுத்தப்படவில்லை"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true க்கு Windows கட்டமைப்�
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false உடன் extra-files க்கு விளைவு இல்லை"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "preflight = false உடன் surrogate-host க்கு விளைவு இல்லை"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" அல்லது \"delete\" ஆக இருக்க வேண்டும் ('{1}' கிடைத்தது)"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "அம்சம் {1} இப்போது இல்லை: அதைக் கொண்டிருந்த நிறுவல்கள் அது வைத்திருந்ததை இழக்கும்"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "அம்சம் '{1}' தனக்குத் தானே மூதாதை"
@@ -2015,6 +1868,9 @@ msgstr "அம்சம் '{1}' வரையறுக்கப்படவி�
 
 msgid "feature parent '{}' is not defined"
 msgstr "அம்சப் பெற்றோர் '{1}' வரையறுக்கப்படவில்லை"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "அம்சம் {1} இப்போது இல்லை: அதைக் கொண்டிருந்த நிறுவல்கள் அது வைத்திருந்ததை இழக்கும்"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "கோப்பு '{1}' ஏற்கெனவே சேவை '{2}' ஐ இயக்குகிறது"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent க்கு ஒரு பெற்றோர் தேவ�
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "எழுத்துருக்களுக்கு scope = \"machine\" தேவை (இது {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "வடிவம் {1} க்குப் புதிய rubrapack தேவை (இது வடிவம் {2} ஐப் படிக்கும்)"
-
 msgid "format is a whole number: format = {}"
 msgstr "format ஒரு முழு எண்: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "வடிவம் {1} க்குப் புதிய rubrapack தேவை (இது வடிவம் {2} ஐப் படிக்கும்)"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "--pass-env அல்லது --pass-file கொடுக்கவும், இரண்டையும் அல்ல"
@@ -2340,12 +2196,6 @@ msgstr "launcher என்பது files இல் உள்ள PSF துவ�
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license ஒரு .txt, .md (எளிய உரையாகக் காட்டப்படும்) அல்லது .rtf கோப்பாக இருக்க வேண்டும்"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} வரிசை {2}: நெடுவரிசை {3} NFC இல் இல்லை ({4} வரிசை{-5}); build --nfc கோப்புறை, கோப்பு மற்றும் குறுக்குவழிப் பெயர்களை NFC இல் வைக்கும்"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: குறியீட்டுப் பக்கம் {1}, 65001 அல்ல: உரை UTF-8 ஆகச் சரிபார்க்கப்படாது, அகலங்கள் ASCII க்கு மட்டும்"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: சிக்கல்கள் இல்லை\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: மேலே உள்ள சிக்கல்களைப் பார்க்கவும்\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} வரிசை {2}: நெடுவரிசை {3} NFC இல் இல்லை ({4} வரிசை{-5}); build --nfc கோப்புறை, கோப்பு மற்றும் குறுக்குவழிப் பெயர்களை NFC இல் வைக்கும்"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "ஒரு டோக்கன் அல்லது Windows சான்றிதழ் சேமிப்பகம் கையொப்பமிடக்கூடிய விசைகளைப் பட்டியலிடு"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "சின்னம் '{1}' மற்றும் அதன் .scale-100 மாறுபாடு இரண்டும் உள்ளன: ஒன்றை வைத்திருக்கவும்"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "அளவு {2} இல் சின்னம் '{1}' PNG கோப்பு அல்ல"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "அளவு {2} இல் சின்னம் '{1}' {3}x{4} படப்புள்ளிகள்; அது {5}x{6} ஆக இருக்க வேண்டும்"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "அளவு {2} இல் சின்னம் '{1}' PNG கோப்பு அல்ல"
+msgid "logo '{}' is not a PNG file"
+msgstr "சின்னம் '{1}' PNG கோப்பு அல்ல"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "சின்னம் '{1}' {2}x{3} படப்புள்ளிகள்; கோப்பு வகையின் சின்னம் சதுரமாக இருக்க வேண்டும்"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "சின்னம் '{1}' {2}x{3} படப்புள்ளிகள்; அது {4}x{5} ஆக இருக்க வேண்டும்"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "சின்னம் '{1}' PNG கோப்பு அல்ல"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "சின்னம் '{1}' கிடைக்கவில்லை (.scale-100 ... .scale-400 மாறுபாடுகளாகவும் இல்லை)"
@@ -2598,11 +2454,11 @@ msgstr "நினைவகம் போதவில்லை"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "வெளியீடு '{1}': rubrapack .msi, .msm, .msix, .msixbundle, .msixupload மற்றும் ஒரு சங்கிலியின் அமைவு .exe ஐ எழுதும்"
 
-msgid "package '{}' {}"
-msgstr "தொகுப்பு '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "தொகுப்பு '{1}' கிடைக்கவில்லை"
+
+msgid "package '{}' {}"
+msgstr "தொகுப்பு '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent வேறொரு தயாரிப்பின் upgrade-code ஆக இருக்க வேண்டும், இந்தத் தொகுப்பினுடையது அல்ல"
@@ -2721,11 +2577,11 @@ msgstr "மேம்படுத்தல் இந்தப் பதிப்�
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true கோப்புறையை அதிலுள்ள எல்லாவற்றுடனும் அகற்றும்; அது 'name' ஐ ஏற்காது"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} இந்தத் தொகுப்பின் பதிப்பு {2} ஐ விட உயர்ந்தது"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' 1.2.3 போன்ற பதிப்பாக இருக்க வேண்டும்"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} இந்தத் தொகுப்பின் பதிப்பு {2} ஐ விட உயர்ந்தது"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message க்கு refuse-upgrade-below தேவை"
@@ -2889,11 +2745,11 @@ msgstr "சுருக்கத் தகவலை இன்னும் IDT �
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name ASCII ஆக இருக்க வேண்டும் (சுருக்கத் தகவல் ASCII ஐ மட்டுமே கொண்டிருக்கும்)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false உடன் surrogate-host க்கு விளைவு இல்லை"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols என்பது .pdb கோப்புகளின் பட்டியல், எ.கா. [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "அட்டவணை {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "அட்டவணை '{1}' படிக்க முடியாதது"
@@ -2906,6 +2762,9 @@ msgstr "அட்டவணைப் பெயர் எதிர்பார்�
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "அட்டவணைப் பெயர்களுக்கு அதிகபட்சம் இரண்டு பகுதிகள்: [kind] அல்லது [kind.ID]"
+
+msgid "table {} {}"
+msgstr "அட்டவணை {1} {2}"
 
 msgid "tables"
 msgstr "அட்டவணைகள்"
@@ -3306,11 +3165,11 @@ msgstr "types: ஒவ்வொன்றும் \".ext\" அல்லது \"*
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: ஒவ்வொன்றும் '.' உடன் சிற்றெழுத்துகள், இலக்கங்கள், '_' அல்லது '-' (கிடைத்தது '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" பயனர் dir '{2}' இன் கோப்புறையைத் தேர்வுசெய்ய விடுகிறது, அது இல்லை ([ui] install-dir அமைக்கவும்)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" க்குத் தேர்வுசெய்ய [feature.*] அட்டவணைகள் தேவை"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" பயனர் dir '{2}' இன் கோப்புறையைத் தேர்வுசெய்ய விடுகிறது, அது இல்லை ([ui] install-dir அமைக்கவும்)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui none, basic, minimal, installdir அல்லது features ஆக இருக்க வேண்டும் (கிடைத்தது '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false என்பது on = \"uninstall\" அல்லது
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code {{12345678-1234-1234-1234-123456789ABC} போன்ற GUID ஆக இருக்க வேண்டும்"
 
-msgid "usage: rubrapack {}"
-msgstr "பயன்பாடு: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "பயன்பாடு: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "பயன்பாடு: rubrapack inspect <file.cab> (அட்டவணை அல்லது விருப்பம் இல்லாமல்)"
 
@@ -3386,6 +3239,12 @@ msgstr "பயன்பாடு: rubrapack lint <file.msi> [--previous <old.msi
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "பயன்பாடு: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "பயன்பாடு: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "பயன்பாடு: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "பாதையில் '/' பயன்படுத்தவும்"
@@ -3444,6 +3303,9 @@ msgstr "எச்சரிக்கை"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "ஒரு கண்டறிதல் குறியீட்டின் பொருள், அதைக் கொண்ட செய்திகள், என்ன செய்வது, கையேடு எங்கே மேலும் சொல்கிறது"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "ஒரு கொள்கை rubrapack இன் உதவி DLL ஐத் தடுக்கும் இடத்தில் இந்தத் தொகுப்பு நிறுவப்படாது (Windows Installer அது இல்லாமல் இவற்றைச் செய்ய முடியாது):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with \"file:<ID>\" ஆக இருக்க வேண்டும்"
 
@@ -3485,6 +3347,147 @@ msgstr "x + width அதிகபட்சம் 370 ஆக இருக்க �
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height அதிகபட்சம் 234 ஆக இருக்க வேண்டும் (பொத்தான்களுக்கு மேலே உள்ள கோடு)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  கட்டமைப்பு:  {2}\n  செரிமானம்:  {3}\n  கையொப்பம்:  {4}\n  சங்கிலி:     {5}{6}{7}\n  திரும்பப்பெறல்: சரிபார்க்கப்படவில்லை\n  நேர முத்திரை: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' இந்த உரையாடலின் கட்டுப்பாடு அல்ல"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' {3} இல் இல்லை"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': உரிம உரைக்கு எழுத்துருவின் ஆங்கிலப் பெயர் தேவை, எனவே அது மொழியின் சொந்த எழுத்துருவில் காட்டப்படுகிறது; அங்கும் இந்த எழுத்துருவைப் பயன்படுத்த ஆங்கிலப் பெயரை எழுதவும் (எ.கா. \"Malgun Gothic\")"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' ஒரு கோப்புறையாக இருக்க வேண்டும்"
+
+msgid "{} component, but the package platform is {}"
+msgstr "{1} கூறு, ஆனால் தொகுப்பின் இயங்குதளம் {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} kind = \"firewall\" க்கு உரியது அல்ல"
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} kind = \"{2}\" க்கு உரியது அல்ல"
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} LANGID களைக் கொண்டுள்ளது (1..65535), எ.கா. 1041"
+
+msgid "{} holds strings"
+msgstr "{1} சரங்களைக் கொண்டுள்ளது"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} என்பது \"விசை=மதிப்பு\" உரைகளின் பட்டியல்"
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} என்பது உரைகளின் பட்டியல், எ.கா. [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} என்பது 1 முதல் 31 எழுத்துகள் கொண்ட எழுத்துருப் பெயர், எ.கா. \"Segoe UI\" ({2} கிடைத்தது)"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} மூடிய மேற்கோள்களும் சமநிலை அடைப்புக்குறிகளும் கொண்ட MSI நிபந்தனை"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} என்பது சரங்களின் அணி, ஒவ்வொரு மதிப்புக்கும் ஒன்று"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} MSI தொகுப்புகளுக்கானது: msiexec ஒரு MSIX ஐ அகற்றாது"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} இப்போது இல்லை. [file.{2}] ஐ அகற்றவா?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} 240 எழுத்துகளை விட நீளமானது"
+
+msgid "{} is new. Add it?"
+msgstr "{1} புதியது. சேர்க்கவா?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} பதிவேட்டு வடிவில் GUID அல்ல"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} இந்த rubrapack பயன்படுத்தும் குறியீடு அல்ல{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} {2} முதல் {3} எழுத்துகள் நீளம்"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} இந்தத் தொகுப்பின் [file.*] ஐக் குறிக்கும் \"file:<ID>\" ஆக இருக்க வேண்டும்"
+
+msgid "{} must be a GUID"
+msgstr "{1} ஒரு GUID ஆக இருக்க வேண்டும்"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} {{12345678-...} போன்ற GUID ஆக இருக்க வேண்டும் ('{2}' கிடைத்தது)"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} ஒரு http:// அல்லது https:// முகவரியாக இருக்க வேண்டும் ('{2}' பெறப்பட்டது)"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} https://, http:// அல்லது file:// முகவரி, அல்லது \\\\server\\share பாதையாக இருக்க வேண்டும் ('{2}' கிடைத்தது)"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} {2} முதல் {3} எழுத்துகள், இலக்கங்கள், '.' அல்லது '-' ஆக இருக்க வேண்டும், '.' இல் தொடங்கக்கூடாது ('{4}' கிடைத்தது)"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} upgrade-code இலிருந்து வேறுபட வேண்டும் (ஒவ்வொரு கட்டமைப்புக்கும் ஒரு மேம்படுத்தல் குடும்பம்)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} க்கு Windows கட்டமைப்பு {2} அல்லது அதற்குப் பிந்தையது தேவை: [msix] min-version = \"10.0.{3}.0\" என அமைக்கவும்"
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} க்கு resources/bin/rubrapack_ca-{2}.dll தேவை, இந்த rubrapack அது இல்லாமல் உருவாக்கப்பட்டது"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: மாறி அமைக்கப்படவில்லை"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA சரிபார்க்கப்படவில்லை (--tsa-trust கொடுக்கவும்)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA நம்பகமானது"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA நம்பகமற்றது - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} இல்லை அல்லது காலியாக உள்ளது. [files.{3}] மற்றும் [dir.{4}] ஐ அகற்றவா?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ ஒரு புதிய கோப்புறை. சேர்க்கவா?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' நிரல் (.exe) அல்ல"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' என்பது rubrapack வைக்கும் நிலையான செயல் அல்ல"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: '{2}' கோப்பு இந்தத் தொகுப்பின் [file.*] அல்ல"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' கோப்பு ஒரு நிரல் அல்ல (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: பிழைகள்: {2}{-3}, எச்சரிக்கைகள்: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: பிழைகள்: {2}{-3}, எச்சரிக்கைகள்: {4}{-5} ({6} உடன் ஒப்பிடுகையில்)\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} கோப்புகள், {3} பைட்டுகள்\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} கோப்புகள், {3} பிழைகள், 0 எச்சரிக்கைகள்\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: மேலும் {2} கண்டறிதல்கள் காட்டப்படவில்லை\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "[ProductName] இன் இதே அல்லது புதிய பதிப்பு ஏற்கெனவே நிறுவப்பட்டுள்ளது."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] ஐ இந்தக் கணினியில் நிறுவ முடியாது: நிறுவலுக்கு ஒரு உதவி நிரல் தேவை, அதை இயக்க இந்தக் கணினியின் கொள்கை அனுமதிக்கவில்லை. அதை அனுமதிக்க உங்கள் நிர்வாகியிடம் கேளுங்கள்."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "இந்தத் தொகுப்பால் நிறுவப்பட்ட பழைய [ProductName] பதிப்பை மேம்படுத்த முடியாது. முதலில் அதை அகற்றவும், பிறகு இந்த அமைவை மீண்டும் இயக்கவும்:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "கோப்பை நகலெடு"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "கோப்பை அகற்று"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "கோப்புக்கு இணைப்பு"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "கோப்புறையை உருவாக்கு"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "கோப்புறையை அகற்று"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "பதிவேட்டு மதிப்பை எழுது"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "பதிவேட்டு மதிப்பை அகற்று"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "பதிவேட்டு விசையை அகற்று"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "குறுக்குவழியை உருவாக்கு"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "குறுக்குவழியை அகற்று"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "சேவையை நிறுவு"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "சேவையைக் கட்டுப்படுத்து"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "INI மதிப்பை எழுது"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "சூழல் மாறியை அமை"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "எழுத்துருவைப் பதிவுசெய்"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "எழுத்துருவின் பதிவை நீக்கு"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "செயலை இயக்கு"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

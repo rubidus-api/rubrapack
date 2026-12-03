@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Nirmala UI\n"
 "X-Rubrapack-Group: 3\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, संवाद {6}{7}\n  1 नाम, निर्माता, संस्करण, आर्किटेक्चर            2 इंस्टॉल फ़ोल्डर, किसके लिए इंस्टॉल होता है\n  3 संवाद, लाइसेंस, भाषाएँ                       4 वैकल्पिक भाग\n  5 शॉर्टकट                                      6 फ़ाइलें: प्रोग्राम फ़ोल्डर से मिलाएँ\n  7 कोई भी कुंजी                                  v देखें   l lint   s सहेजें   q बाहर निकलें\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nइस कोड वाले संदेश (* किसी नाम या मान के स्थान पर है):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nपरिणाम stdout पर जाते हैं, निदा�
 msgid "\nWhat to do: {}.\n"
 msgstr "\nक्या करें: {1}।\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} अब नहीं है, पर एक शॉर्टकट इसे खोलता है: पहले शॉर्टकट (5) बदलें\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  वहाँ {1} फ़ाइलें और {2} फ़ोल्डर\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, संवाद {6}{7}\n  1 नाम, निर्माता, संस्करण, आर्किटेक्चर            2 इंस्टॉल फ़ोल्डर, किसके लिए इंस्टॉल होता है\n  3 संवाद, लाइसेंस, भाषाएँ                       4 वैकल्पिक भाग\n  5 शॉर्टकट                                      6 फ़ाइलें: प्रोग्राम फ़ोल्डर से मिलाएँ\n  7 कोई भी कुंजी                                  v देखें   l lint   s सहेजें   q बाहर निकलें\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s या q\n"
@@ -90,6 +84,12 @@ msgstr "  बहुत लंबा; कृपया फिर से\n"
 msgid "  y or n\n"
 msgstr "  y या n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  वहाँ {1} फ़ाइलें और {2} फ़ोल्डर\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} अब नहीं है, पर एक शॉर्टकट इसे खोलता है: पहले शॉर्टकट (5) बदलें\n"
+
 msgid " (changed)"
 msgstr " (बदला गया)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) एक {2} है: यह किसी पथ को शुरू
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) ऐसा फ़ोल्डर नहीं जिससे पथ शुरू हो सके (कोई dir ID, या ProgramFiles, LOCALAPPDATA, ProgramData ... - मैनुअल का Paths देखें){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  संरचना:       {2}\n  डाइजेस्ट:      {3}\n  हस्ताक्षर:      {4}\n  शृंखला:        {5}{6}{7}\n  निरस्तीकरण:    जाँचा नहीं गया\n  टाइमस्टैम्प:    {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: चर सेट नहीं है"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' इस संवाद का नियंत्रण नहीं है"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' {3} में नहीं है"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': लाइसेंस पाठ को फ़ॉन्ट का अंग्रेज़ी नाम चाहिए, इसलिए यह भाषा के अपने फ़ॉन्ट में दिखता है; वहाँ भी यही फ़ॉन्ट उपयोग करने के लिए अंग्रेज़ी नाम लिखें (जैसे \"Malgun Gothic\")"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' एक फ़ोल्डर होना चाहिए"
-
-msgid "{} component, but the package platform is {}"
-msgstr "{1} घटक, पर पैकेज प्लैटफ़ॉर्म {2} है"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} kind = \"{2}\" से संबंधित नहीं है"
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} kind = \"firewall\" से संबंधित नहीं है"
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} में LANGID (1..65535) होते हैं, जैसे 1041"
-
-msgid "{} holds strings"
-msgstr "{1} में स्ट्रिंग होती हैं"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} {2} से {3} वर्ण लंबा है"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} \"कुंजी=मान\" पाठों की सूची है"
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} पाठों की सूची है, जैसे [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} 1 से 31 वर्णों का फ़ॉन्ट नाम है, जैसे \"Segoe UI\" (मिला {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} बंद उद्धरण चिह्नों और संतुलित कोष्ठकों वाली MSI शर्त है"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} स्ट्रिंग की सरणी है, हर मान के लिए एक"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} MSI पैकेजों के लिए है: MSIX को msiexec नहीं हटाता"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} अब नहीं है। [file.{2}] हटाएँ?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} 240 वर्णों से लंबा है"
-
-msgid "{} is new. Add it?"
-msgstr "{1} नया है। जोड़ें?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} रजिस्ट्री प्रारूप में GUID नहीं है"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} ऐसा कोड नहीं जिसे यह rubrapack उपयोग करता है{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} \"file:<ID>\" होना चाहिए जो इस पैकेज की किसी [file.*] को नामित करे"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} {2} से {3} अक्षर, अंक, '.' या '-' होना चाहिए, '.' से शुरू नहीं (मिला '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} GUID होना चाहिए"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} {{12345678-...} जैसा GUID होना चाहिए (मिला '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} एक http:// या https:// पता होना चाहिए ('{2}' मिला)"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} https://, http:// या file:// पता, या \\\\server\\share पथ होना चाहिए (मिला '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} upgrade-code से भिन्न होना चाहिए (हर आर्किटेक्चर के लिए एक अपग्रेड परिवार)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} को Windows बिल्ड {2} या बाद वाला चाहिए: [msix] min-version = \"10.0.{3}.0\" सेट करें"
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} को resources/bin/rubrapack_ca-{2}.dll चाहिए, जिसके बिना यह rubrapack बनाया गया था"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA जाँचा नहीं गया (--tsa-trust दें)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA विश्वसनीय"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA अविश्वसनीय - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} नहीं है या खाली है। [files.{3}] और [dir.{4}] हटाएँ?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ नया फ़ोल्डर है। जोड़ें?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: त्रुटियाँ: {2}{-3}, चेतावनियाँ: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: त्रुटियाँ: {2}{-3}, चेतावनियाँ: {4}{-5} ({6} की तुलना में)\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} फ़ाइलें, {3} बाइट\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} फ़ाइलें, {3} त्रुटियाँ, 0 चेतावनियाँ\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: {2} और निदान नहीं दिखाए गए\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' प्रोग्राम (.exe) नहीं है"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' rubrapack द्वारा रखी जाने वाली मानक क्रिया नहीं है"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: फ़ाइल '{2}' इस पैकेज की [file.*] नहीं है"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: फ़ाइल '{2}' प्रोग्राम (.exe) नहीं है"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' बंद नहीं है (पाठ '$(' के लिए '$$(' लिखें)"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' पैकेज की अपनी भाषा है ({2}); वह पाठ प्रत्यय के बिना दें"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' से Windows Installer बहु-स्ट्रिंग लिखता है; type = \"multi\" और एक सरणी का उपयोग करें"
+
+msgid "'_' in numbers is not supported"
+msgstr "संख्याओं में '_' समर्थित नहीं है"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' अधिकतम एक आदेश नाम लेता है"
+
+msgid "'version' takes no arguments"
+msgstr "'version' कोई तर्क नहीं लेता"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' पहले से है; इसे जैसा है वैसा छोड़ा गया"
@@ -414,18 +288,6 @@ msgstr "'{1}' कोई ट्रांसफ़ॉर्म नामित न
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' किसी फ़ोल्डर से शुरू होता है: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' में {4} है; कुछ नहीं निकाला गया"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} प्रविष्टियाँ, सीमा {3} (--limit-entries) से अधिक; कुछ नहीं निकाला गया"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' और '{3}' Windows पर एक ही पथ होंगे; कुछ नहीं निकाला गया"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': फ़ाइल '{2}' अपने MsiFileHash से मेल �
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': फ़ाइल '{2}' का कोई घटक या निर्देशिका नहीं है"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': फ़ाइल '{2}' {3} बाइट की है, File तालिका {4} कहती है"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': फ़ाइल '{2}' cabinet '{3}' में नहीं है"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': फ़ाइल '{2}' {3} बाइट की है, File तालिका {4} कहती है"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': इसकी बाहरी cabinet हस्ताक्षर में शामिल नहीं हैं (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': {2} से टाइमस्टैम्प: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': ट्रांसफ़ॉर्म '{2}' को '{3}' के सामने नहीं पढ़ा जा सकता: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' पैकेज की अपनी भाषा है ({2}); वह पाठ प्रत्यय के बिना दें"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' से Windows Installer बहु-स्ट्रिंग लिखता है; type = \"multi\" और एक सरणी का उपयोग करें"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' में {4} है; कुछ नहीं निकाला गया"
 
-msgid "'_' in numbers is not supported"
-msgstr "संख्याओं में '_' समर्थित नहीं है"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} प्रविष्टियाँ, सीमा {3} (--limit-entries) से अधिक; कुछ नहीं निकाला गया"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' अधिकतम एक आदेश नाम लेता है"
-
-msgid "'version' takes no arguments"
-msgstr "'version' कोई तर्क नहीं लेता"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs .msi के लिए है"
@@ -549,14 +408,14 @@ msgstr "--key-store Windows प्रमाणपत्र भंडार ह�
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store प्रमाणपत्र का SHA-1 थंबप्रिंट लेता है (40 हेक्स अंक)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: ऐसी कोई भाषा नहीं (अंतर्निहित: {2}; किसी अन्य को अपना भाषा पैक चाहिए, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (या RUBRAPACK_LANG) इन पाठों की भाषा चुनता है: {1}, या कोई भाषा जिसका भाषा पैक हो।\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang को भाषा चाहिए, जैसे en या ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: ऐसी कोई भाषा नहीं (अंतर्निहित: {2}; किसी अन्य को अपना भाषा पैक चाहिए, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages को संवाद चाहिए: --ui भी दें"
@@ -579,14 +438,14 @@ msgstr "--previous दो .msi पैकेजों की तुलना क�
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: ऑपरेटिंग सिस्टम के मूल प्रमाणपत्र पढ़े नहीं जा सकते"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target msi या msix लेता है (मिला '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} आउटपुट '{2}' से मेल नहीं खाता"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} लागू नहीं है (msi या msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target msi या msix लेता है (मिला '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots और --proxy --timestamp के साथ आते हैं"
@@ -609,14 +468,14 @@ msgstr "--winget को [winget] तालिका चाहिए: identifier,
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget को पैकेज एक फ़ाइल में चाहिए: winget एक डाउनलोड करता है, इसलिए cab = \"external\" नहीं"
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D को NAME=VALUE चाहिए (मिला '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} दो बार दिया गया है"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' एक Windows नाम है; चर को कोई दूसरा नाम दें"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D को NAME=VALUE चाहिए (मिला '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i हर उत्तर पूछता है; या तो -i दें या विकल्प"
@@ -792,11 +651,11 @@ msgstr "TOML उपसमुच्चय"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "UTF-16 big-endian फ़ाइलें समर्थित नहीं हैं; UTF-8 में सहेजें"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} पिछले संस्करण के {2} से भिन्न है: यह पैकेज उसे नहीं बदलता"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode रजिस्ट्री प्रारूप में GUID नहीं है"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} पिछले संस्करण के {2} से भिन्न है: यह पैकेज उसे नहीं बदलता"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "मान (पाठ, संख्या, true/false, [\"a\", \"b\"]; - कुंजी हटाता है)"
@@ -821,30 +680,6 @@ msgstr "Windows ने नहीं बताया कि '{1}' के लि�
 
 msgid "Windows name"
 msgstr "Windows नाम"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] को '{4}' चाहिए"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] मर्ज मॉड्यूल में नहीं जा सकता; उसे मिलाने वाले पैकेज में यह होता है"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] अभी समर्थित नहीं है ({3} के लिए नियोजित)"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] MSIX में नहीं जा सकता; इसके बिना MSIX बनाने के लिए msi-only = true जोड़ें"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] उपयोगकर्ता के AppData या LocalAppData में है: सभी उपयोगकर्ताओं के लिए इंस्टॉल किया गया dual पैकेज इसे केवल इंस्टॉल करने वाले उपयोगकर्ता की प्रोफ़ाइल में रखता है"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: मर्ज मॉड्यूल में ID अधिकतम 35 वर्णों का होता है (मॉड्यूल का GUID उसमें जोड़ा जाता है)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] को ID चाहिए: [{2}.ID] लिखें"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] ID नहीं लेता: [{2}] लिखें"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml में </Types> नहीं है"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] InstallFinalize से पहले इस पैकेज 
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] एक चीज़ चलाता है: run (एक exe), dll (इंस्टॉल की गई DLL) या binary (पैकेज में मौजूद DLL); या do और undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} एक क्रिया के लिए है, do/undo जोड़े के लिए नहीं"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: इंस्टॉल की गई फ़ाइल चलाने वाली स्थगित क्रिया InstallFiles के बाद होनी चाहिए (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data स्थगित, commit या rollback क्र�
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry एक DLL का फ़ंक्शन है; run args लेता है"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} एक क्रिया के लिए है, do/undo जोड़े के लिए नहीं"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: MSIX के लिए args सादा पाठ होने चाहिए (इंस्टॉल के समय भरा जाने वाला [...] नहीं)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: इसका स्रोत ऐसी फ़ाइल ह�
 msgid "[define] values must be strings"
 msgstr "[define] मान स्ट्रिंग होने चाहिए"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] को '{2}' चाहिए"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] को image चाहिए"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] को 'text' चाहिए"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] को 'values' चाहिए"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] में {2} नियंत्रण हैं; अधिकतम 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] को '{2}' चाहिए"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] में कोई [dialog-control.*] नहीं है"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] में {2} नियंत्रण हैं; अधिकतम 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] अन्य संवादों के रास्ते स्वयं के बाद रखा गया है"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] पहले से ही अपने प्रोग्र
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] उपयोगकर्ता प्रोफ़ाइल में है और इसमें component-guid है: इसका कुंजी पथ फ़ाइल ही रहता है, जबकि Windows के नियम वहाँ HKCU मान चाहते हैं (ICE38); वह पाने के लिए component-guid हटाएँ"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' .NET असेंबली नहीं है (Assembly पंक्ति वाला CLI हेडर नहीं)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: इसका मैनिफ़ेस्ट '{2}' उसी 
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: मैनिफ़ेस्ट publicKeyToken \"{2}\" बताता है, पर --key का टोकन \"{3}\" है"
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: फ़ाइल '{2}' DLL नहीं है"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: मैनिफ़ेस्ट '{2}' किसी दूसरी असेंबली का है या ख़ुद असेंबली है"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: एक्सप्लोरर {2} हैंडलर DLL से लोड करता है; [com.{3}] एक प्रोग्राम है"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files में '{1}' (लॉन्चर) नहीं ह�
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: फ़ाइल '{2}' DLL नहीं है"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: फ़ाइल '{2}' DLL नहीं है"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] अपना ड्राइवर एक बार बताता है: driver (एक [odbc-driver]) या driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded MSI के लिए है; MSIX का अपना इ�
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] को [package] में ui = \"basic\" या किसी अन्य संवाद सेट की आवश्यकता है (या embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] उपयोगकर्ता के AppData या LocalAppData में है: सभी उपयोगकर्ताओं के लिए इंस्टॉल किया गया dual पैकेज इसे केवल इंस्टॉल करने वाले उपयोगकर्ता की प्रोफ़ाइल में रखता है"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: मर्ज मॉड्यूल में ID अधिकतम 35 वर्णों का होता है (मॉड्यूल का GUID उसमें जोड़ा जाता है)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] MSIX में नहीं जा सकता; इसके बिना MSIX बनाने के लिए msi-only = true जोड़ें"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] को ID चाहिए: [{2}.ID] लिखें"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] ID नहीं लेता: [{2}] लिखें"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] मर्ज मॉड्यूल में नहीं जा सकता; उसे मिलाने वाले पैकेज में यह होता है"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] अभी समर्थित नहीं है ({3} के लिए नियोजित)"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] को '{4}' चाहिए"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} एस्केप कोई Unicode स्केलर मान नहीं है"
 
@@ -1316,18 +1175,6 @@ msgstr "किसी पैकेज का `lint`: संवाद, कोड �
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "MSIX पैकेज या बंडल का `lint`"
-
-msgid "a {} control has no property"
-msgstr "{1} नियंत्रण में property नहीं है"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "{1} नियंत्रण में कोई पाठ नहीं; उसके बगल में पाठ नियंत्रण रखें"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "{1} नियंत्रण को [property.{2}] चाहिए जिसमें उसका कोई मान डिफ़ॉल्ट हो (मौन इंस्टॉलेशन इसका उपयोग करता है)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "{1} पैकेज HKLM में नहीं लिख सकता; HKMU का उपयोग करें"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr ".msix आउटपुट को executable नामित करने वाली [msix-app.ID] तालिका चाहिए"
@@ -1587,6 +1434,18 @@ msgstr "किसी फ़ाइल के 'with' जाने वाला म
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "संस्करण बिंदुओं वाली 3 या 4 संख्याएँ हैं, जैसे 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "{1} नियंत्रण में property नहीं है"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "{1} नियंत्रण में कोई पाठ नहीं; उसके बगल में पाठ नियंत्रण रखें"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "{1} नियंत्रण को [property.{2}] चाहिए जिसमें उसका कोई मान डिफ़ॉल्ट हो (मौन इंस्टॉलेशन इसका उपयोग करता है)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "{1} पैकेज HKLM में नहीं लिख सकता; HKMU का उपयोग करें"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account LocalSystem, LocalService या NetworkService होना चाहिए"
 
@@ -1677,14 +1536,14 @@ msgstr "as \"system\" या \"user\" होना चाहिए ('{1}' मि
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly \"dotnet\" या \"win32\" होना चाहिए"
 
-msgid "at most {} languages besides English"
-msgstr "अंग्रेज़ी के अलावा अधिकतम {1} भाषाएँ"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "अधिकतम 100 [msix-app.*] तालिकाएँ"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "अधिकतम 50 [action.*] तालिकाएँ (इस फ़ाइल में {1} हैं)"
+
+msgid "at most {} languages besides English"
+msgstr "अंग्रेज़ी के अलावा अधिकतम {1} भाषाएँ"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color \"transparent\" या \"#RRGGBB\" है, जैसे \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "स्रोत फ़ाइल '{1}' नहीं पढ़ी जा �
 msgid "cannot read that folder"
 msgstr "वह फ़ोल्डर नहीं पढ़ा जा सकता"
 
-msgid "cannot read the {} file '{}'"
-msgstr "{1} फ़ाइल '{2}' नहीं पढ़ी जा सकती"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "PIN फ़ाइल '{1}' नहीं पढ़ी जा सकती"
 
@@ -1776,8 +1632,8 @@ msgstr "पासवर्ड फ़ाइल '{1}' नहीं पढ़ी �
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "'{2}' के बगल वाली असंपीड़ित फ़ाइल '{1}' नहीं पढ़ी जा सकती"
 
-msgid "cannot write {}"
-msgstr "{1} नहीं लिखा जा सकता"
+msgid "cannot read the {} file '{}'"
+msgstr "{1} फ़ाइल '{2}' नहीं पढ़ी जा सकती"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' नहीं लिखा जा सकता"
@@ -1793,6 +1649,9 @@ msgstr "'{1}' के बगल में मेनू फ़ाइलें न�
 
 msgid "cannot write the resource package of {}"
 msgstr "{1} का संसाधन पैकेज नहीं लिखा जा सकता"
+
+msgid "cannot write {}"
+msgstr "{1} नहीं लिखा जा सकता"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities नामों की सरणी है, जैसे [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "स्रोत पथ जाँचें (स्रोत फ़ाइ�
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "वर्तनी जाँचें (संदेश निकटतम नाम सुझाता है) और तालिका की कुंजियाँ"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class {{12345678-...} जैसा GUID होना चाहिए (मिला '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "क्लास {1} को पहले से [com.{2}] सेवा देता है"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "क्लास {1} [msix-extension.{2}] में भी है"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class {{12345678-...} जैसा GUID होना चाहिए (मिला '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "preflight = false के साथ close-programs का कोई प्रभाव नहीं"
@@ -1848,14 +1707,14 @@ msgstr "स्तंभ {1} मान्य UTF-8 नहीं है"
 msgid "column {} may not be null"
 msgstr "स्तंभ {1} null नहीं हो सकता"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "स्तंभ {1}: {2} स्तंभ की सीमा से बाहर है"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "स्तंभ {1}: {2} UTF-16 इकाइयाँ, स्तंभ में {3} आती हैं"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "स्तंभ {1}: {2} वर्ण, स्तंभ में {3} आते हैं"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "स्तंभ {1}: {2} स्तंभ की सीमा से बाहर है"
 
 msgid "command '{}' is not implemented yet"
 msgstr "आदेश '{1}' अभी लागू नहीं है"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true के लिए Windows बिल्ड 19041 
 msgid "extra-files has no effect with preflight = false"
 msgstr "preflight = false के साथ extra-files का कोई प्रभाव नहीं"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "preflight = false के साथ surrogate-host का कोई प्रभाव नहीं"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files \"ask\", \"keep\" या \"delete\" होना चाहिए (मिला '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "फ़ीचर {1} अब नहीं है: जिन इंस्टॉलेशन में यह थी वे इसकी सामग्री खो देते हैं"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "फ़ीचर '{1}' स्वयं अपना पूर्वज है"
@@ -2015,6 +1868,9 @@ msgstr "फ़ीचर '{1}' परिभाषित नहीं है"
 
 msgid "feature parent '{}' is not defined"
 msgstr "फ़ीचर पैरेंट '{1}' परिभाषित नहीं है"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "फ़ीचर {1} अब नहीं है: जिन इंस्टॉलेशन में यह थी वे इसकी सामग्री खो देते हैं"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "फ़ाइल '{1}' पहले से सेवा '{2}' चलाती है"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent को पैरेंट चाहिए"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "फ़ॉन्ट को scope = \"machine\" चाहिए (यह {1} है)"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} को नया rubrapack चाहिए (यह format {2} पढ़ता है)"
-
 msgid "format is a whole number: format = {}"
 msgstr "format एक पूर्ण संख्या है: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} को नया rubrapack चाहिए (यह format {2} पढ़ता है)"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "--pass-env या --pass-file दें, दोनों नहीं"
@@ -2340,12 +2196,6 @@ msgstr "launcher files में PSF लॉन्चर की फ़ाइल �
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license .txt, .md (सादे पाठ के रूप में दिखता है) या .rtf फ़ाइल होनी चाहिए"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} पंक्ति {2}: स्तंभ {3} NFC में नहीं है ({4} पंक्ति{-5}); build --nfc फ़ोल्डर, फ़ाइल और शॉर्टकट नामों को NFC में रखता है"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: कोड पेज {1}, 65001 नहीं: पाठ UTF-8 के रूप में नहीं जाँचा जाता, चौड़ाई केवल ASCII के लिए"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: कोई समस्या नहीं\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: ऊपर की समस्याएँ देखें\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} पंक्ति {2}: स्तंभ {3} NFC में नहीं है ({4} पंक्ति{-5}); build --nfc फ़ोल्डर, फ़ाइल और शॉर्टकट नामों को NFC में रखता है"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "उन कुंजियों की सूची जिनसे कोई टोकन या Windows प्रमाणपत्र भंडार हस्ताक्षर कर सकता है"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "लोगो '{1}' और उसका .scale-100 रूप दोनों मौजूद हैं: एक रखें"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "स्केल {2} पर लोगो '{1}' PNG फ़ाइल नहीं है"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "स्केल {2} पर लोगो '{1}' {3}x{4} पिक्सेल है; इसे {5}x{6} होना चाहिए"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "स्केल {2} पर लोगो '{1}' PNG फ़ाइल नहीं है"
+msgid "logo '{}' is not a PNG file"
+msgstr "लोगो '{1}' PNG फ़ाइल नहीं है"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "लोगो '{1}' {2}x{3} पिक्सेल का है; फ़ाइल प्रकार का लोगो वर्गाकार होना चाहिए"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "लोगो '{1}' {2}x{3} पिक्सेल है; इसे {4}x{5} होना चाहिए"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "लोगो '{1}' PNG फ़ाइल नहीं है"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "लोगो '{1}' नहीं मिला (न ही .scale-100 ... .scale-400 रूप)"
@@ -2598,11 +2454,11 @@ msgstr "मेमोरी समाप्त"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "आउटपुट '{1}': rubrapack .msi, .msm, .msix, .msixbundle, .msixupload और chain का setup .exe लिखता है"
 
-msgid "package '{}' {}"
-msgstr "पैकेज '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "पैकेज '{1}' नहीं मिला"
+
+msgid "package '{}' {}"
+msgstr "पैकेज '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent किसी दूसरे उत्पाद का upgrade-code होना चाहिए, इस पैकेज का अपना नहीं"
@@ -2721,11 +2577,11 @@ msgstr "जब कोई अपग्रेड इस संस्करण क�
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true फ़ोल्डर को उसकी हर चीज़ सहित हटाता है; यह 'name' नहीं लेता"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} इस पैकेज के संस्करण {2} से ऊपर है"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' 1.2.3 जैसा संस्करण होना चाहिए"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} इस पैकेज के संस्करण {2} से ऊपर है"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message को refuse-upgrade-below चाहिए"
@@ -2889,11 +2745,11 @@ msgstr "सारांश जानकारी अभी IDT के रूप 
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name ASCII होना चाहिए (सारांश जानकारी में केवल ASCII होता है)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "preflight = false के साथ surrogate-host का कोई प्रभाव नहीं"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols .pdb फ़ाइलों की सूची है, जैसे [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "तालिका {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "तालिका '{1}' अपठनीय है"
@@ -2906,6 +2762,9 @@ msgstr "तालिका नाम अपेक्षित था"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "तालिका नामों के अधिकतम दो भाग होते हैं: [kind] या [kind.ID]"
+
+msgid "table {} {}"
+msgstr "तालिका {1} {2}"
 
 msgid "tables"
 msgstr "तालिकाएँ"
@@ -3306,11 +3165,11 @@ msgstr "types: हर एक \".ext\" या \"*\" (हर फ़ाइल) ह�
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: हर एक '.' और छोटे अक्षर, अंक, '_' या '-' है (मिला '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" उपयोगकर्ता को dir '{2}' का फ़ोल्डर चुनने देता है, जो मौजूद नहीं ([ui] install-dir सेट करें)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" को चुनने के लिए [feature.*] तालिकाएँ चाहिए"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" उपयोगकर्ता को dir '{2}' का फ़ोल्डर चुनने देता है, जो मौजूद नहीं ([ui] install-dir सेट करें)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui none, basic, minimal, installdir या features होना चाहिए (मिला '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false on = \"uninstall\" या \"both\" के लिए ह�
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code {{12345678-1234-1234-1234-123456789ABC} जैसा GUID होना चाहिए"
 
-msgid "usage: rubrapack {}"
-msgstr "उपयोग: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "उपयोग: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "उपयोग: rubrapack inspect <file.cab> (कोई तालिका या विकल्प नहीं)"
 
@@ -3386,6 +3239,12 @@ msgstr "उपयोग: rubrapack lint <file.msi> [--previous <old.msi>] [--str
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "उपयोग: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "उपयोग: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "उपयोग: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "पथ में '/' का उपयोग करें"
@@ -3444,6 +3303,9 @@ msgstr "चेतावनी"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "निदान कोड का अर्थ, उसे ले जाने वाले संदेश, क्या करें और मैनुअल कहाँ अधिक बताता है"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "जहाँ कोई नीति rubrapack की सहायक DLL को रोकती है, वहाँ यह पैकेज इंस्टॉल नहीं होता (Windows Installer इसके बिना ये नहीं कर सकता):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with \"file:<ID>\" होना चाहिए"
 
@@ -3485,6 +3347,147 @@ msgstr "x + width अधिकतम 370 होना चाहिए (पृष
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height अधिकतम 234 होना चाहिए (बटनों के ऊपर की रेखा)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  संरचना:       {2}\n  डाइजेस्ट:      {3}\n  हस्ताक्षर:      {4}\n  शृंखला:        {5}{6}{7}\n  निरस्तीकरण:    जाँचा नहीं गया\n  टाइमस्टैम्प:    {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' इस संवाद का नियंत्रण नहीं है"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' {3} में नहीं है"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': लाइसेंस पाठ को फ़ॉन्ट का अंग्रेज़ी नाम चाहिए, इसलिए यह भाषा के अपने फ़ॉन्ट में दिखता है; वहाँ भी यही फ़ॉन्ट उपयोग करने के लिए अंग्रेज़ी नाम लिखें (जैसे \"Malgun Gothic\")"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' एक फ़ोल्डर होना चाहिए"
+
+msgid "{} component, but the package platform is {}"
+msgstr "{1} घटक, पर पैकेज प्लैटफ़ॉर्म {2} है"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} kind = \"firewall\" से संबंधित नहीं है"
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} kind = \"{2}\" से संबंधित नहीं है"
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} में LANGID (1..65535) होते हैं, जैसे 1041"
+
+msgid "{} holds strings"
+msgstr "{1} में स्ट्रिंग होती हैं"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} \"कुंजी=मान\" पाठों की सूची है"
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} पाठों की सूची है, जैसे [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} 1 से 31 वर्णों का फ़ॉन्ट नाम है, जैसे \"Segoe UI\" (मिला {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} बंद उद्धरण चिह्नों और संतुलित कोष्ठकों वाली MSI शर्त है"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} स्ट्रिंग की सरणी है, हर मान के लिए एक"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} MSI पैकेजों के लिए है: MSIX को msiexec नहीं हटाता"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} अब नहीं है। [file.{2}] हटाएँ?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} 240 वर्णों से लंबा है"
+
+msgid "{} is new. Add it?"
+msgstr "{1} नया है। जोड़ें?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} रजिस्ट्री प्रारूप में GUID नहीं है"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} ऐसा कोड नहीं जिसे यह rubrapack उपयोग करता है{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} {2} से {3} वर्ण लंबा है"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} \"file:<ID>\" होना चाहिए जो इस पैकेज की किसी [file.*] को नामित करे"
+
+msgid "{} must be a GUID"
+msgstr "{1} GUID होना चाहिए"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} {{12345678-...} जैसा GUID होना चाहिए (मिला '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} एक http:// या https:// पता होना चाहिए ('{2}' मिला)"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} https://, http:// या file:// पता, या \\\\server\\share पथ होना चाहिए (मिला '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} {2} से {3} अक्षर, अंक, '.' या '-' होना चाहिए, '.' से शुरू नहीं (मिला '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} upgrade-code से भिन्न होना चाहिए (हर आर्किटेक्चर के लिए एक अपग्रेड परिवार)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} को Windows बिल्ड {2} या बाद वाला चाहिए: [msix] min-version = \"10.0.{3}.0\" सेट करें"
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} को resources/bin/rubrapack_ca-{2}.dll चाहिए, जिसके बिना यह rubrapack बनाया गया था"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: चर सेट नहीं है"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA जाँचा नहीं गया (--tsa-trust दें)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA विश्वसनीय"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA अविश्वसनीय - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} नहीं है या खाली है। [files.{3}] और [dir.{4}] हटाएँ?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ नया फ़ोल्डर है। जोड़ें?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' प्रोग्राम (.exe) नहीं है"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' rubrapack द्वारा रखी जाने वाली मानक क्रिया नहीं है"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: फ़ाइल '{2}' इस पैकेज की [file.*] नहीं है"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: फ़ाइल '{2}' प्रोग्राम (.exe) नहीं है"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: त्रुटियाँ: {2}{-3}, चेतावनियाँ: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: त्रुटियाँ: {2}{-3}, चेतावनियाँ: {4}{-5} ({6} की तुलना में)\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} फ़ाइलें, {3} बाइट\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} फ़ाइलें, {3} त्रुटियाँ, 0 चेतावनियाँ\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: {2} और निदान नहीं दिखाए गए\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "[ProductName] का यही या नया संस्करण पहले से इंस्टॉल है।"
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] को इस कंप्यूटर पर इंस्टॉल नहीं किया जा सकता: सेटअप को एक सहायक प्रोग्राम चाहिए जिसे इस कंप्यूटर की नीति चलने नहीं देती। अपने व्यवस्थापक से इसकी अनुमति देने को कहें।"
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "यह पैकेज [ProductName] के इंस्टॉल पुराने संस्करण को अपग्रेड नहीं कर सकता। पहले उसे हटाएँ, फिर यह इंस्टॉलेशन दोबारा चलाएँ:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "फ़ाइल कॉपी करें"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "फ़ाइल हटाएँ"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "फ़ाइल पैच करें"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "फ़ोल्डर बनाएँ"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "फ़ोल्डर हटाएँ"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "रजिस्ट्री मान लिखें"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "रजिस्ट्री मान हटाएँ"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "रजिस्ट्री कुंजी हटाएँ"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "शॉर्टकट बनाएँ"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "शॉर्टकट हटाएँ"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "सेवा इंस्टॉल करें"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "सेवा नियंत्रित करें"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "INI मान लिखें"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "पर्यावरण चर सेट करें"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "फ़ॉन्ट पंजीकृत करें"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "फ़ॉन्ट पंजीकरण हटाएँ"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "क्रिया चलाएँ"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

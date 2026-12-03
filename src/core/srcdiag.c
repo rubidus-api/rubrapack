@@ -40,7 +40,7 @@ void rp_srcdiag_print(const rp_srcdiags_t *d, const char *path) {
         rp_diag_json_not_shown(d->dropped);
         return;
     }
-    char line[1024];
+    char line[1400];
     for (size_t i = 0; i < d->count; ++i) {
         const rp_srcdiag_t *e = &d->items[i];
         if (e->pos.line == 0) {         // about the output as a whole, not a source line

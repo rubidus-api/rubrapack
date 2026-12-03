@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 6\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, παράθυρα διαλόγου {6}{7}\n  1 όνομα, κατασκευαστής, έκδοση, αρχιτεκτονική  2 φάκελος εγκατάστασης, για ποιον\n  3 παράθυρα διαλόγου, άδεια, γλώσσες           4 προαιρετικά μέρη\n  5 συντομεύσεις                                6 αρχεία: ταίριασμα με τον φάκελο του προγράμματος\n  7 οποιοδήποτε κλειδί                          v προβολή   l lint   s αποθήκευση   q έξοδος\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nΜηνύματα με αυτόν τον κωδικό (το * αντιστοιχεί σε όνομα ή τιμή):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nΤα αποτελέσματα πηγαίνουν στο stdout, τα �
 msgid "\nWhat to do: {}.\n"
 msgstr "\nΤι να κάνετε: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  Το {1} δεν υπάρχει πια, αλλά μια συντόμευση το ανοίγει: αλλάξτε πρώτα τις συντομεύσεις (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  {1} αρχεία και {2} φάκελοι εκεί\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, παράθυρα διαλόγου {6}{7}\n  1 όνομα, κατασκευαστής, έκδοση, αρχιτεκτονική  2 φάκελος εγκατάστασης, για ποιον\n  3 παράθυρα διαλόγου, άδεια, γλώσσες           4 προαιρετικά μέρη\n  5 συντομεύσεις                                6 αρχεία: ταίριασμα με τον φάκελο του προγράμματος\n  7 οποιοδήποτε κλειδί                          v προβολή   l lint   s αποθήκευση   q έξοδος\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s ή q\n"
@@ -90,6 +84,12 @@ msgstr "  πολύ μεγάλο· ξανά, παρακαλώ\n"
 msgid "  y or n\n"
 msgstr "  y ή n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  {1} αρχεία και {2} φάκελοι εκεί\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  Το {1} δεν υπάρχει πια, αλλά μια συντόμευση το ανοίγει: αλλάξτε πρώτα τις συντομεύσεις (5)\n"
+
 msgid " (changed)"
 msgstr " (άλλαξε)"
 
@@ -108,149 +108,23 @@ msgstr "Το $({1}) είναι {2}: μπορεί να ξεκινά μια δια
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "Το $({1}) δεν είναι φάκελος από τον οποίο μπορεί να ξεκινά μια διαδρομή (ένα dir ID, ή ProgramFiles, LOCALAPPDATA, ProgramData ... - δείτε Paths στο εγχειρίδιο){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  δομή:         {2}\n  σύνοψη:       {3}\n  υπογραφή:     {4}\n  αλυσίδα:      {5}{6}{7}\n  ανάκληση:     δεν ελέγχθηκε\n  χρονοσφραγίδα: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: η μεταβλητή δεν έχει οριστεί"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "Το {1} '{2}' δεν είναι στοιχείο ελέγχου αυτού του παραθύρου διαλόγου"
-
-msgid "{} '{}' is not in {}"
-msgstr "Το {1} '{2}' δεν είναι στο {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': το κείμενο άδειας χρειάζεται το αγγλικό όνομα της γραμματοσειράς, γι' αυτό εμφανίζεται με τη γραμματοσειρά της γλώσσας· γράψτε το αγγλικό όνομα (π.χ. \"Malgun Gothic\") για να χρησιμοποιηθεί και εκεί αυτή η γραμματοσειρά"
-
-msgid "{} = '{}' must be a folder"
-msgstr "το {1} = '{2}' πρέπει να είναι φάκελος"
-
-msgid "{} component, but the package platform is {}"
-msgstr "στοιχείο {1}, αλλά η πλατφόρμα του πακέτου είναι {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "Το {1} δεν ανήκει στο kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "Το {1} δεν ανήκει στο kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "Το {1} περιέχει LANGID (1..65535), π.χ. 1041"
-
-msgid "{} holds strings"
-msgstr "Το {1} περιέχει συμβολοσειρές"
-
-msgid "{} is {} to {} characters long"
-msgstr "το {1} έχει μήκος {2} έως {3} χαρακτήρες"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "το {1} είναι μια λίστα κειμένων \"Κλειδί=Τιμή\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "το {1} είναι λίστα κειμένων, όπως [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "Το {1} είναι όνομα γραμματοσειράς 1 έως 31 χαρακτήρων, π.χ. \"Segoe UI\" (δόθηκε {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "Το {1} είναι συνθήκη MSI με κλειστά εισαγωγικά και ισορροπημένες παρενθέσεις"
-
-msgid "{} is an array of strings, one per value"
-msgstr "Το {1} είναι πίνακας συμβολοσειρών, μία ανά τιμή"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "Το {1} αφορά πακέτα MSI: ένα MSIX δεν αφαιρείται από το msiexec"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "Το {1} δεν υπάρχει πια. Να αφαιρεθεί το [file.{2}];"
-
-msgid "{} is longer than 240 characters"
-msgstr "Το {1} είναι μεγαλύτερο από 240 χαρακτήρες"
-
-msgid "{} is new. Add it?"
-msgstr "Το {1} είναι νέο. Να προστεθεί;"
-
-msgid "{} is not a GUID in registry format"
-msgstr "Το {1} δεν είναι GUID σε μορφή μητρώου"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "Το {1} δεν είναι κωδικός που χρησιμοποιεί αυτό το rubrapack{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "Το {1} πρέπει να είναι \"file:<ID>\" που ονομάζει ένα [file.*] αυτού του πακέτου"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "το {1} πρέπει να έχει {2} έως {3} γράμματα, ψηφία, '.' ή '-' και να μην αρχίζει με '.' (δόθηκε '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "Το {1} πρέπει να είναι GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "Το {1} πρέπει να είναι GUID όπως {{12345678-...} (δόθηκε '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "το {1} πρέπει να είναι διεύθυνση http:// ή https:// (δόθηκε '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "Το {1} πρέπει να είναι διεύθυνση https://, http:// ή file://, ή διαδρομή \\\\server\\share (δόθηκε '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "Το {1} πρέπει να διαφέρει από το upgrade-code (μία οικογένεια αναβάθμισης ανά αρχιτεκτονική)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "Το {1} χρειάζεται Windows build {2} ή νεότερο: ορίστε [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "Το {1} χρειάζεται το resources/bin/rubrapack_ca-{2}.dll, χωρίς το οποίο δημιουργήθηκε αυτό το rubrapack"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA δεν ελέγχθηκε (δώστε --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA αξιόπιστο"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA μη αξιόπιστο - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "Το {1}/{2} δεν υπάρχει πια ή είναι κενό. Να αφαιρεθούν τα [files.{3}] και [dir.{4}];"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "Το {1}/{2}/ είναι νέος φάκελος. Να προστεθεί;"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: σφάλματα: {2}{-3}, προειδοποιήσεις: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: σφάλματα: {2}{-3}, προειδοποιήσεις: {4}{-5} (έναντι {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} αρχεία, {3} byte\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} αρχεία, {3} σφάλματα, 0 προειδοποιήσεις\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: {2} ακόμη διαγνωστικά δεν εμφανίζονται\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: το '{2}' δεν είναι πρόγραμμα (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: το '{2}' δεν είναι τυπική ενέργεια που τοποθετεί το rubrapack"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: το αρχείο '{2}' δεν είναι [file.*] αυτού του πακέτου"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: το αρχείο '{2}' δεν είναι πρόγραμμα (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "Το '$(' δεν κλείνει (γράψτε '$$(' για το κείμενο '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "Το '-{1}' είναι η γλώσσα του ίδιου του πακέτου ({2})· δώστε αυτό το κείμενο χωρίς την κατάληξη"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "Το '[~]' κάνει το Windows Installer να γράψει multi-string· χρησιμοποιήστε type = \"multi\" και πίνακα"
+
+msgid "'_' in numbers is not supported"
+msgstr "Το '_' σε αριθμούς δεν υποστηρίζεται"
+
+msgid "'help' takes at most one command name"
+msgstr "Το 'help' δέχεται το πολύ ένα όνομα εντολής"
+
+msgid "'version' takes no arguments"
+msgstr "Το 'version' δεν δέχεται ορίσματα"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "Το '{1}' υπάρχει ήδη· μένει ως έχει"
@@ -414,18 +288,6 @@ msgstr "Το '{1}' δεν ονομάζει μετασχηματισμούς (ι�
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "Το '{1}' ξεκινά με φάκελο: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': το {2} '{3}' έχει {4}· δεν έγινε εξαγωγή"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} καταχωρίσεις, περισσότερες από το όριο {3} (--limit-entries)· δεν έγινε εξαγωγή"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': τα '{2}' και '{3}' θα ήταν η ίδια διαδρομή στα Windows· δεν έγινε εξαγωγή"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': το αρχείο '{2}' δεν ταιριάζει με το MsiFi
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': το αρχείο '{2}' δεν έχει στοιχείο ή κατάλογο"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': το αρχείο '{2}' είναι {3} byte, ο πίνακας File λέει {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': το αρχείο '{2}' δεν είναι στο cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': το αρχείο '{2}' είναι {3} byte, ο πίνακας File λέει {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': τα εξωτερικά cabinet του δεν καλύπτονται από την υπογραφή (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': χρονοσφραγίδα από {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': ο μετασχηματισμός '{2}' δεν μπορεί να διαβαστεί έναντι του '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "Το '-{1}' είναι η γλώσσα του ίδιου του πακέτου ({2})· δώστε αυτό το κείμενο χωρίς την κατάληξη"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "Το '[~]' κάνει το Windows Installer να γράψει multi-string· χρησιμοποιήστε type = \"multi\" και πίνακα"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': το {2} '{3}' έχει {4}· δεν έγινε εξαγωγή"
 
-msgid "'_' in numbers is not supported"
-msgstr "Το '_' σε αριθμούς δεν υποστηρίζεται"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} καταχωρίσεις, περισσότερες από το όριο {3} (--limit-entries)· δεν έγινε εξαγωγή"
 
-msgid "'help' takes at most one command name"
-msgstr "Το 'help' δέχεται το πολύ ένα όνομα εντολής"
-
-msgid "'version' takes no arguments"
-msgstr "Το 'version' δεν δέχεται ορίσματα"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "Το --allow-unsigned-cabs είναι για .msi"
@@ -549,14 +408,14 @@ msgstr "Το --key-store είναι χώρος πιστοποιητικών τω
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "Το --key-store δέχεται το αποτύπωμα SHA-1 του πιστοποιητικού (40 δεκαεξαδικά ψηφία)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: δεν υπάρχει τέτοια γλώσσα (ενσωματωμένες: {2}· άλλη χρειάζεται το πακέτο γλώσσας της, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "Το --lang (ή το RUBRAPACK_LANG) επιλέγει τη γλώσσα αυτών των κειμένων: {1}, ή μια γλώσσα με πακέτο γλώσσας.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "Το --lang χρειάζεται γλώσσα, π.χ. en ή ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: δεν υπάρχει τέτοια γλώσσα (ενσωματωμένες: {2}· άλλη χρειάζεται το πακέτο γλώσσας της, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "Το --languages χρειάζεται παράθυρα διαλόγου: δώστε και --ui"
@@ -579,14 +438,14 @@ msgstr "Το --previous συγκρίνει δύο πακέτα .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: τα ριζικά πιστοποιητικά του λειτουργικού συστήματος δεν μπορούν να διαβαστούν"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "Το --target δέχεται msi ή msix (δόθηκε '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "Το --target {1} δεν ταιριάζει με την έξοδο '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "Το --target {1} δεν έχει υλοποιηθεί (msi ή msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "Το --target δέχεται msi ή msix (δόθηκε '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "Τα --tsa-trust, --tls-trust, --system-roots και --proxy πάνε με το --timestamp"
@@ -609,14 +468,14 @@ msgstr "το --winget χρειάζεται πίνακα [winget]: identifier, in
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "το --winget χρειάζεται το πακέτο σε ένα αρχείο: το winget κατεβάζει ένα, άρα όχι cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "Το -D χρειάζεται NAME=VALUE (δόθηκε '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "Το -D {1} δίνεται δύο φορές"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: το '{2}' είναι όνομα των Windows· δώστε άλλο όνομα στη μεταβλητή"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "Το -D χρειάζεται NAME=VALUE (δόθηκε '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "Το -i ρωτά για κάθε απάντηση· δώστε είτε -i είτε τις επιλογές"
@@ -792,11 +651,11 @@ msgstr "Το υποσύνολο TOML"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "Τα αρχεία UTF-16 big-endian δεν υποστηρίζονται· αποθηκεύστε ως UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "Το UpgradeCode {1} διαφέρει από το {2} της προηγούμενης έκδοσης: αυτό το πακέτο δεν την αντικαθιστά"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "Το UpgradeCode δεν είναι GUID σε μορφή μητρώου"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "Το UpgradeCode {1} διαφέρει από το {2} της προηγούμενης έκδοσης: αυτό το πακέτο δεν την αντικαθιστά"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Τιμή (κείμενο, αριθμός, true/false, [\"a\", \"b\"]· το - αφαιρεί το κλειδί)"
@@ -821,30 +680,6 @@ msgstr "τα Windows δεν είπαν τι είναι εγκατεστημέν�
 
 msgid "Windows name"
 msgstr "όνομα των Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "Το [{1}{2}{3}] χρειάζεται '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "Το [{1}{2}] δεν μπορεί να μπει σε λειτουργική μονάδα συγχώνευσης· το έχει το πακέτο που τη συγχωνεύει"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "Το [{1}{2}] δεν υποστηρίζεται ακόμη (προγραμματίζεται για {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "Το [{1}] δεν μπορεί να μπει σε MSIX· προσθέστε msi-only = true για να δημιουργηθεί το MSIX χωρίς αυτό"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "Το [{1}.{2}] βρίσκεται στο AppData ή στο LocalAppData του χρήστη: ένα πακέτο dual που εγκαθίσταται για όλους τους χρήστες το βάζει μόνο στο προφίλ του χρήστη που το εγκαθιστά"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: ένα ID σε λειτουργική μονάδα συγχώνευσης έχει το πολύ 35 χαρακτήρες (προστίθεται το GUID της μονάδας)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "Το [{1}] χρειάζεται ID: γράψτε [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "Το [{1}] δεν δέχεται ID: γράψτε [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "Το [Content_Types].xml δεν έχει </Types>"
@@ -873,9 +708,6 @@ msgstr "το [action.{1}] εκτελεί ένα αρχείο αυτού του �
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "το [action.{1}] εκτελεί ένα πράγμα: run (ένα exe), dll (μια εγκατεστημένη DLL) ή binary (μια DLL στο πακέτο)· ή do και undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: το {2} είναι για μία ενέργεια, όχι για ζεύγος do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: μια αναβαλλόμενη ενέργεια που εκτελεί εγκατεστημένο αρχείο πρέπει να είναι μετά το InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: το data είναι για αναβαλλόμενη, comm
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: το entry είναι συνάρτηση μιας DLL· το run παίρνει args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: το {2} είναι για μία ενέργεια, όχι για ζεύγος do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: τα args για MSIX πρέπει να είναι απλό κείμενο (χωρίς [...] που συμπληρώνεται στην εγκατάσταση)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: η πηγή του πρέπει να είναι αρχείο
 msgid "[define] values must be strings"
 msgstr "Οι τιμές του [define] πρέπει να είναι συμβολοσειρές"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "Το [dialog-control.{1}] χρειάζεται '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "το [dialog-control.{1}] χρειάζεται image"
 
@@ -945,11 +777,14 @@ msgstr "Το [dialog-control.{1}] χρειάζεται 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "Το [dialog-control.{1}] χρειάζεται 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "Το [dialog.{1}] έχει {2} στοιχεία ελέγχου· το πολύ 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "Το [dialog-control.{1}] χρειάζεται '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "Το [dialog.{1}] δεν έχει [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "Το [dialog.{1}] έχει {2} στοιχεία ελέγχου· το πολύ 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "Το [dialog.{1}] τοποθετείται μετά από τον εαυτό του μέσω άλλων παραθύρων διαλόγου"
@@ -981,9 +816,6 @@ msgstr "το [file.{1}] είναι ήδη στον φάκελο του προγ�
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "Το [file.{1}] βρίσκεται στο προφίλ του χρήστη και έχει component-guid: η διαδρομή κλειδιού του μένει το αρχείο, ενώ οι κανόνες των Windows θέλουν εκεί μια τιμή HKCU (ICE38)· αφαιρέστε το component-guid για να την αποκτήσει"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: το '{2}' δεν είναι συγκρότηση .NET (καμία κεφαλίδα CLI με γραμμή Assembly)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: η δήλωσή του '{2}' πρέπει να είναι σ
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: το manifest ορίζει publicKeyToken \"{2}\", αλλά το token του --key είναι \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: το αρχείο '{2}' δεν είναι DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: η δήλωση '{2}' ανήκει σε άλλη συγκρότηση ή είναι η ίδια συγκρότηση"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: η Εξερεύνηση φορτώνει χειριστή {2} από DLL· το [com.{3}] είναι πρόγραμμα"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: το files δεν έχει '{1}' (τον εκκινητή)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: το αρχείο '{2}' δεν είναι DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: το αρχείο '{2}' δεν είναι DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "το [odbc-source.{1}] ονομάζει το πρόγραμμα οδήγησής του μία φορά: driver (ένα [odbc-driver]) ή driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "το [ui] embedded είναι για MSI· ένα MSIX δεν έχει �
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "το [ui] χρειάζεται ui = \"basic\" ή άλλο σύνολο παραθύρων στο [package] (ή embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "Το [{1}.{2}] βρίσκεται στο AppData ή στο LocalAppData του χρήστη: ένα πακέτο dual που εγκαθίσταται για όλους τους χρήστες το βάζει μόνο στο προφίλ του χρήστη που το εγκαθιστά"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: ένα ID σε λειτουργική μονάδα συγχώνευσης έχει το πολύ 35 χαρακτήρες (προστίθεται το GUID της μονάδας)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "Το [{1}] δεν μπορεί να μπει σε MSIX· προσθέστε msi-only = true για να δημιουργηθεί το MSIX χωρίς αυτό"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "Το [{1}] χρειάζεται ID: γράψτε [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "Το [{1}] δεν δέχεται ID: γράψτε [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "Το [{1}{2}] δεν μπορεί να μπει σε λειτουργική μονάδα συγχώνευσης· το έχει το πακέτο που τη συγχωνεύει"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "Το [{1}{2}] δεν υποστηρίζεται ακόμη (προγραμματίζεται για {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "Το [{1}{2}{3}] χρειάζεται '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "Η διαφυγή \\{1} δεν είναι βαθμωτή τιμή Unicode"
 
@@ -1316,18 +1175,6 @@ msgstr "`lint` πακέτου: παράθυρα διαλόγου, κωδικοσ
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` πακέτου ή δέσμης MSIX"
-
-msgid "a {} control has no property"
-msgstr "ένα στοιχείο ελέγχου {1} δεν έχει property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "ένα στοιχείο ελέγχου {1} δεν έχει κείμενο· βάλτε δίπλα του στοιχείο κειμένου"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "ένα στοιχείο ελέγχου {1} χρειάζεται [property.{2}] με μία από τις τιμές του ως προεπιλογή (τη χρησιμοποιεί η σιωπηλή εγκατάσταση)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "ένα πακέτο {1} δεν μπορεί να γράψει στο HKLM· χρησιμοποιήστε HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "μια έξοδος .msix χρειάζεται πίνακα [msix-app.ID] που να ονομάζει το εκτελέσιμο"
@@ -1587,6 +1434,18 @@ msgstr "μια τιμή που πηγαίνει 'with' ένα αρχείο πα�
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "μια έκδοση είναι 3 ή 4 αριθμοί με τελείες, π.χ. 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "ένα στοιχείο ελέγχου {1} δεν έχει property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "ένα στοιχείο ελέγχου {1} δεν έχει κείμενο· βάλτε δίπλα του στοιχείο κειμένου"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "ένα στοιχείο ελέγχου {1} χρειάζεται [property.{2}] με μία από τις τιμές του ως προεπιλογή (τη χρησιμοποιεί η σιωπηλή εγκατάσταση)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "ένα πακέτο {1} δεν μπορεί να γράψει στο HKLM· χρησιμοποιήστε HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "το account πρέπει να είναι LocalSystem, LocalService ή NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "το as πρέπει να είναι \"system\" ή \"user\" (δόθηκ�
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "το assembly πρέπει να είναι \"dotnet\" ή \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "το πολύ {1} γλώσσες εκτός από τα αγγλικά"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "το πολύ 100 πίνακες [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "το πολύ 50 πίνακες [action.*] (αυτό το αρχείο έχει {1})"
+
+msgid "at most {} languages besides English"
+msgstr "το πολύ {1} γλώσσες εκτός από τα αγγλικά"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "το background-color είναι \"transparent\" ή \"#RRGGBB\", π.χ. \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "δεν μπορεί να διαβαστεί το αρχείο πηγής
 msgid "cannot read that folder"
 msgstr "δεν μπορεί να διαβαστεί αυτός ο φάκελος"
 
-msgid "cannot read the {} file '{}'"
-msgstr "δεν μπορεί να διαβαστεί το αρχείο {1} '{2}'"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "δεν μπορεί να διαβαστεί το αρχείο PIN '{1}'"
 
@@ -1776,8 +1632,8 @@ msgstr "δεν μπορεί να διαβαστεί το αρχείο κωδικ
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "δεν μπορεί να διαβαστεί το ασυμπίεστο αρχείο '{1}' δίπλα στο '{2}'"
 
-msgid "cannot write {}"
-msgstr "δεν μπορεί να γραφτεί το {1}"
+msgid "cannot read the {} file '{}'"
+msgstr "δεν μπορεί να διαβαστεί το αρχείο {1} '{2}'"
 
 msgid "cannot write '{}'"
 msgstr "δεν μπορεί να γραφτεί το '{1}'"
@@ -1793,6 +1649,9 @@ msgstr "δεν μπορούν να γραφτούν τα αρχεία μενού
 
 msgid "cannot write the resource package of {}"
 msgstr "δεν μπορεί να γραφτεί το πακέτο πόρων του {1}"
+
+msgid "cannot write {}"
+msgstr "δεν μπορεί να γραφτεί το {1}"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "το capabilities είναι πίνακας ονομάτων, π.χ. [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "ελέγξτε τις διαδρομές πηγής (σχετικά με
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "ελέγξτε την ορθογραφία (το μήνυμα προτείνει το πλησιέστερο όνομα) και τα κλειδιά του πίνακα"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "το class πρέπει να είναι GUID όπως {{12345678-...} (δόθηκε '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "η κλάση {1} εξυπηρετείται ήδη από το [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "η κλάση {1} είναι επίσης στο [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "το class πρέπει να είναι GUID όπως {{12345678-...} (δόθηκε '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "το close-programs δεν έχει αποτέλεσμα με preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "η στήλη {1} δεν είναι έγκυρο UTF-8"
 msgid "column {} may not be null"
 msgstr "η στήλη {1} δεν μπορεί να είναι null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "στήλη {1}: το {2} είναι εκτός του εύρους της στήλης"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "στήλη {1}: {2} μονάδες UTF-16, η στήλη χωράει {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "στήλη {1}: {2} χαρακτήρες, η στήλη χωράει {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "στήλη {1}: το {2} είναι εκτός του εύρους της στήλης"
 
 msgid "command '{}' is not implemented yet"
 msgstr "η εντολή '{1}' δεν έχει υλοποιηθεί ακόμη"
@@ -1998,14 +1857,8 @@ msgstr "το external-location = true χρειάζεται έκδοση Windows 
 msgid "extra-files has no effect with preflight = false"
 msgstr "το extra-files δεν έχει αποτέλεσμα με preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "το surrogate-host δεν έχει αποτέλεσμα με preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "το extra-files πρέπει να είναι \"ask\", \"keep\" ή \"delete\" (δόθηκε '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "η δυνατότητα {1} δεν υπάρχει πια: οι εγκαταστάσεις που την είχαν χάνουν ό,τι περιείχε"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "η δυνατότητα '{1}' είναι πρόγονος του εαυτού της"
@@ -2015,6 +1868,9 @@ msgstr "η δυνατότητα '{1}' δεν έχει οριστεί"
 
 msgid "feature parent '{}' is not defined"
 msgstr "η γονική δυνατότητα '{1}' δεν έχει οριστεί"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "η δυνατότητα {1} δεν υπάρχει πια: οι εγκαταστάσεις που την είχαν χάνουν ό,τι περιείχε"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "το αρχείο '{1}' εκτελεί ήδη την υπηρεσία '{2}'"
@@ -2067,11 +1923,11 @@ msgstr "το follow-parent χρειάζεται parent"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "οι γραμματοσειρές χρειάζονται scope = \"machine\" (αυτό είναι {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "το format {1} χρειάζεται νεότερο rubrapack (αυτό διαβάζει format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "το format είναι ακέραιος: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "το format {1} χρειάζεται νεότερο rubrapack (αυτό διαβάζει format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "δώστε --pass-env ή --pass-file, όχι και τα δύο"
@@ -2340,12 +2196,6 @@ msgstr "το launcher είναι το όνομα αρχείου του εκκι�
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "το license πρέπει να είναι αρχείο .txt, .md (εμφανίζεται ως απλό κείμενο) ή .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} γραμμή {2}: η στήλη {3} δεν είναι σε NFC ({4} γραμμές{-5})· το build --nfc βάζει σε NFC τα ονόματα φακέλων, αρχείων και συντομεύσεων"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: κωδικοσελίδα {1}, όχι 65001: το κείμενο δεν ελέγχεται ως UTF-8, πλάτη μόνο για ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: κανένα πρόβλημα\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: δείτε τα προβλήματα παραπάνω\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} γραμμή {2}: η στήλη {3} δεν είναι σε NFC ({4} γραμμές{-5})· το build --nfc βάζει σε NFC τα ονόματα φακέλων, αρχείων και συντομεύσεων"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "λίστα των κλειδιών με τα οποία μπορεί να υπογράψει ένα διακριτικό ή ο χώρος πιστοποιητικών των Windows"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "το λογότυπο '{1}' και η παραλλαγή του .scale-100 υπάρχουν και τα δύο: κρατήστε ένα"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "το λογότυπο '{1}' στην κλίμακα {2} δεν είναι αρχείο PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "το λογότυπο '{1}' στην κλίμακα {2} είναι {3}x{4} pixel· πρέπει να είναι {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "το λογότυπο '{1}' στην κλίμακα {2} δεν είναι αρχείο PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "το λογότυπο '{1}' δεν είναι αρχείο PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "το λογότυπο '{1}' είναι {2}x{3} εικονοστοιχεία· το λογότυπο ενός τύπου αρχείου πρέπει να είναι τετράγωνο"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "το λογότυπο '{1}' είναι {2}x{3} pixel· πρέπει να είναι {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "το λογότυπο '{1}' δεν είναι αρχείο PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "το λογότυπο '{1}' δεν βρέθηκε (ούτε ως παραλλαγές .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "η μνήμη εξαντλήθηκε"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "έξοδος '{1}': το rubrapack γράφει .msi, .msm, .msix, .msixbundle, .msixupload και το setup .exe μιας αλυσίδας"
 
-msgid "package '{}' {}"
-msgstr "πακέτο '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "το πακέτο '{1}' δεν βρέθηκε"
+
+msgid "package '{}' {}"
+msgstr "πακέτο '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "το parent πρέπει να είναι upgrade-code άλλου προϊόντος, όχι αυτού του πακέτου"
@@ -2721,11 +2577,11 @@ msgstr "το recursive = true δεν εκτελείται ποτέ όταν μι
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "το recursive = true αφαιρεί τον φάκελο με ό,τι περιέχει· δεν δέχεται 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "το refuse-upgrade-below {1} είναι πάνω από την έκδοση αυτού του πακέτου {2}"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "το refuse-upgrade-below '{1}' πρέπει να είναι έκδοση όπως 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "το refuse-upgrade-below {1} είναι πάνω από την έκδοση αυτού του πακέτου {2}"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "το refuse-upgrade-message χρειάζεται refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "οι πληροφορίες σύνοψης δεν μπορούν να ε
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "το summary-name πρέπει να είναι ASCII (οι πληροφορίες σύνοψης περιέχουν μόνο ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "το surrogate-host δεν έχει αποτέλεσμα με preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "το symbols είναι λίστα αρχείων .pdb, όπως [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "πίνακας {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "ο πίνακας '{1}' δεν είναι αναγνώσιμος"
@@ -2906,6 +2762,9 @@ msgstr "αναμενόταν όνομα πίνακα"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "τα ονόματα πινάκων έχουν το πολύ δύο μέρη: [kind] ή [kind.ID]"
+
+msgid "table {} {}"
+msgstr "πίνακας {1} {2}"
 
 msgid "tables"
 msgstr "πίνακες"
@@ -3306,11 +3165,11 @@ msgstr "types: το καθένα είναι \".ext\" ή \"*\" (κάθε αρχε
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: το καθένα είναι '.' και πεζά γράμματα, ψηφία, '_' ή '-' (δόθηκε '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "το ui = \"{1}\" αφήνει τον χρήστη να διαλέξει τον φάκελο του dir '{2}', που δεν υπάρχει (ορίστε [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "το ui = \"features\" χρειάζεται πίνακες [feature.*] για επιλογή"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "το ui = \"{1}\" αφήνει τον χρήστη να διαλέξει τον φάκελο του dir '{2}', που δεν υπάρχει (ορίστε [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "το ui πρέπει να είναι none, basic, minimal, installdir ή features (δόθηκε '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "το upgrade = false είναι για on = \"uninstall\" ή \"both\" (�
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "το upgrade-code πρέπει να είναι GUID όπως {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "χρήση: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "χρήση: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "χρήση: rubrapack inspect <file.cab> (χωρίς πίνακα ή επιλογή)"
 
@@ -3386,6 +3239,12 @@ msgstr "χρήση: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "χρήση: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "χρήση: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "χρήση: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "χρησιμοποιήστε '/' στη διαδρομή"
@@ -3444,6 +3303,9 @@ msgstr "προειδοποίηση"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "τι σημαίνει ένας διαγνωστικός κωδικός, τα μηνύματα που τον φέρουν, τι να κάνετε και πού λέει περισσότερα το εγχειρίδιο"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "όπου μια πολιτική αποκλείει το βοηθητικό DLL του rubrapack, αυτό το πακέτο δεν εγκαθίσταται (το Windows Installer δεν μπορεί να κάνει τα εξής χωρίς αυτό):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "το with πρέπει να είναι \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "το x + width πρέπει να είναι το πολύ 370 (το πλ
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "το y + height πρέπει να είναι το πολύ 234 (η γραμμή πάνω από τα κουμπιά)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  δομή:         {2}\n  σύνοψη:       {3}\n  υπογραφή:     {4}\n  αλυσίδα:      {5}{6}{7}\n  ανάκληση:     δεν ελέγχθηκε\n  χρονοσφραγίδα: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "Το {1} '{2}' δεν είναι στοιχείο ελέγχου αυτού του παραθύρου διαλόγου"
+
+msgid "{} '{}' is not in {}"
+msgstr "Το {1} '{2}' δεν είναι στο {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': το κείμενο άδειας χρειάζεται το αγγλικό όνομα της γραμματοσειράς, γι' αυτό εμφανίζεται με τη γραμματοσειρά της γλώσσας· γράψτε το αγγλικό όνομα (π.χ. \"Malgun Gothic\") για να χρησιμοποιηθεί και εκεί αυτή η γραμματοσειρά"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "το {1} = '{2}' πρέπει να είναι φάκελος"
+
+msgid "{} component, but the package platform is {}"
+msgstr "στοιχείο {1}, αλλά η πλατφόρμα του πακέτου είναι {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "Το {1} δεν ανήκει στο kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "Το {1} δεν ανήκει στο kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "Το {1} περιέχει LANGID (1..65535), π.χ. 1041"
+
+msgid "{} holds strings"
+msgstr "Το {1} περιέχει συμβολοσειρές"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "το {1} είναι μια λίστα κειμένων \"Κλειδί=Τιμή\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "το {1} είναι λίστα κειμένων, όπως [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "Το {1} είναι όνομα γραμματοσειράς 1 έως 31 χαρακτήρων, π.χ. \"Segoe UI\" (δόθηκε {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "Το {1} είναι συνθήκη MSI με κλειστά εισαγωγικά και ισορροπημένες παρενθέσεις"
+
+msgid "{} is an array of strings, one per value"
+msgstr "Το {1} είναι πίνακας συμβολοσειρών, μία ανά τιμή"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "Το {1} αφορά πακέτα MSI: ένα MSIX δεν αφαιρείται από το msiexec"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "Το {1} δεν υπάρχει πια. Να αφαιρεθεί το [file.{2}];"
+
+msgid "{} is longer than 240 characters"
+msgstr "Το {1} είναι μεγαλύτερο από 240 χαρακτήρες"
+
+msgid "{} is new. Add it?"
+msgstr "Το {1} είναι νέο. Να προστεθεί;"
+
+msgid "{} is not a GUID in registry format"
+msgstr "Το {1} δεν είναι GUID σε μορφή μητρώου"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "Το {1} δεν είναι κωδικός που χρησιμοποιεί αυτό το rubrapack{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "το {1} έχει μήκος {2} έως {3} χαρακτήρες"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "Το {1} πρέπει να είναι \"file:<ID>\" που ονομάζει ένα [file.*] αυτού του πακέτου"
+
+msgid "{} must be a GUID"
+msgstr "Το {1} πρέπει να είναι GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "Το {1} πρέπει να είναι GUID όπως {{12345678-...} (δόθηκε '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "το {1} πρέπει να είναι διεύθυνση http:// ή https:// (δόθηκε '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "Το {1} πρέπει να είναι διεύθυνση https://, http:// ή file://, ή διαδρομή \\\\server\\share (δόθηκε '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "το {1} πρέπει να έχει {2} έως {3} γράμματα, ψηφία, '.' ή '-' και να μην αρχίζει με '.' (δόθηκε '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "Το {1} πρέπει να διαφέρει από το upgrade-code (μία οικογένεια αναβάθμισης ανά αρχιτεκτονική)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "Το {1} χρειάζεται Windows build {2} ή νεότερο: ορίστε [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "Το {1} χρειάζεται το resources/bin/rubrapack_ca-{2}.dll, χωρίς το οποίο δημιουργήθηκε αυτό το rubrapack"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: η μεταβλητή δεν έχει οριστεί"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA δεν ελέγχθηκε (δώστε --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA αξιόπιστο"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA μη αξιόπιστο - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "Το {1}/{2} δεν υπάρχει πια ή είναι κενό. Να αφαιρεθούν τα [files.{3}] και [dir.{4}];"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "Το {1}/{2}/ είναι νέος φάκελος. Να προστεθεί;"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: το '{2}' δεν είναι πρόγραμμα (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: το '{2}' δεν είναι τυπική ενέργεια που τοποθετεί το rubrapack"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: το αρχείο '{2}' δεν είναι [file.*] αυτού του πακέτου"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: το αρχείο '{2}' δεν είναι πρόγραμμα (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: σφάλματα: {2}{-3}, προειδοποιήσεις: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: σφάλματα: {2}{-3}, προειδοποιήσεις: {4}{-5} (έναντι {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} αρχεία, {3} byte\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} αρχεία, {3} σφάλματα, 0 προειδοποιήσεις\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: {2} ακόμη διαγνωστικά δεν εμφανίζονται\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "Η ίδια ή νεότερη έκδοση του [ProductName] είναι ήδη εγκατεστημένη."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "Δεν είναι δυνατή η εγκατάσταση του [ProductName] σε αυτόν τον υπολογιστή: η εγκατάσταση χρειάζεται ένα βοηθητικό πρόγραμμα που μια πολιτική αυτού του υπολογιστή δεν επιτρέπει να εκτελεστεί. Ζητήστε από τον διαχειριστή να το επιτρέψει."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Η εγκατεστημένη παλαιότερη έκδοση του [ProductName] δεν μπορεί να αναβαθμιστεί από αυτό το πακέτο. Καταργήστε την πρώτα και εκτελέστε ξανά αυτή την εγκατάσταση:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Αντιγραφή αρχείου"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Κατάργηση αρχείου"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Ενημέρωση κώδικα αρχείου"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Δημιουργία φακέλου"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Κατάργηση φακέλου"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Εγγραφή τιμής μητρώου"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Κατάργηση τιμής μητρώου"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Κατάργηση κλειδιού μητρώου"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Δημιουργία συντόμευσης"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Κατάργηση συντόμευσης"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Εγκατάσταση υπηρεσίας"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Έλεγχος υπηρεσίας"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "Εγγραφή τιμής INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Ορισμός μεταβλητής περιβάλλοντος"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Καταχώριση γραμματοσειράς"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Κατάργηση καταχώρισης γραμματοσειράς"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Εκτέλεση ενέργειας"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

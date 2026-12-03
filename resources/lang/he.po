@@ -23,9 +23,6 @@ msgstr ""
 "X-Rubrapack-Group: 5\n"
 "X-Rubrapack-Direction: rtl\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, תיבות דו-שיח {6}{7}\n  1 שם, יצרן, גרסה, ארכיטקטורה                  2 תיקיית התקנה, עבור מי ההתקנה\n  3 תיבות דו-שיח, רישיון, שפות                  4 חלקים אופציונליים\n  5 קיצורי דרך                                  6 קבצים: התאמה לתיקיית התוכנית\n  7 מפתח כלשהו                                  v הצג   l lint   s שמור   q יציאה\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nהודעות עם קוד זה (* מייצג שם או ערך):\n"
 
@@ -35,11 +32,8 @@ msgstr "\nהתוצאות נשלחות ל-stdout, האבחונים ל-stderr.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nמה לעשות: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} כבר לא קיים, אבל קיצור דרך פותח אותו: שנה קודם את קיצורי הדרך (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  {1} קבצים ו-{2} תיקיות שם\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, תיבות דו-שיח {6}{7}\n  1 שם, יצרן, גרסה, ארכיטקטורה                  2 תיקיית התקנה, עבור מי ההתקנה\n  3 תיבות דו-שיח, רישיון, שפות                  4 חלקים אופציונליים\n  5 קיצורי דרך                                  6 קבצים: התאמה לתיקיית התוכנית\n  7 מפתח כלשהו                                  v הצג   l lint   s שמור   q יציאה\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s או q\n"
@@ -92,6 +86,12 @@ msgstr "  ארוך מדי; שוב, בבקשה\n"
 msgid "  y or n\n"
 msgstr "  y או n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  {1} קבצים ו-{2} תיקיות שם\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} כבר לא קיים, אבל קיצור דרך פותח אותו: שנה קודם את קיצורי הדרך (5)\n"
+
 msgid " (changed)"
 msgstr " (שונה)"
 
@@ -110,149 +110,23 @@ msgstr "$({1}) הוא {2}: הוא יכול לפתוח נתיב, או לעמוד 
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) אינו תיקייה שנתיב יכול להתחיל ממנה (מזהה dir, או ProgramFiles, LOCALAPPDATA, ProgramData ... - ראה Paths במדריך){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  מבנה:         {2}\n  תקציר:        {3}\n  חתימה:        {4}\n  שרשרת:        {5}{6}{7}\n  ביטול:        לא נבדק\n  חותמת זמן:    {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: המשתנה אינו מוגדר"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' אינו פקד של תיבת דו-שיח זו"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' אינו ב-{3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': טקסט הרישיון צריך את השם האנגלי של הגופן, ולכן הוא מוצג בגופן של השפה עצמה; כתוב את השם האנגלי (כמו \"Malgun Gothic\") כדי להשתמש בגופן הזה גם שם"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' חייב להיות תיקייה"
-
-msgid "{} component, but the package platform is {}"
-msgstr "רכיב {1}, אך פלטפורמת החבילה היא {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} אינו שייך ל-kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} אינו שייך ל-kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} מכיל מזהי LANGID ‏(1..65535), כמו 1041"
-
-msgid "{} holds strings"
-msgstr "{1} מכיל מחרוזות"
-
-msgid "{} is {} to {} characters long"
-msgstr "האורך של {1} הוא {2} עד {3} תווים"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} הוא רשימה של טקסטים \"מפתח=ערך\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} היא רשימת טקסטים, כמו [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} הוא שם גופן בן 1 עד 31 תווים, כמו \"Segoe UI\" (התקבל {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} הוא תנאי MSI עם מירכאות סגורות וסוגריים מאוזנים"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} הוא מערך מחרוזות, אחת לכל ערך"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} מיועד לחבילות MSI: חבילת MSIX אינה מוסרת על ידי msiexec"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} כבר לא קיים. להסיר את [file.{2}]?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} ארוך מ-240 תווים"
-
-msgid "{} is new. Add it?"
-msgstr "{1} חדש. להוסיף אותו?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} אינו GUID בתבנית הרישום"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} אינו קוד שה-rubrapack הזה משתמש בו{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} חייב להיות \"file:<ID>\" שמציין [file.*] של חבילה זו"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} חייב להיות בין {2} ל-{3} אותיות, ספרות, '.' או '-', ולא להתחיל ב-'.' (התקבל '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} חייב להיות GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} חייב להיות GUID כמו {{12345678-...} (התקבל '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} חייב להיות כתובת http:// או https:// (התקבל '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} חייב להיות כתובת https://, http:// או file://, או נתיב \\\\server\\share (התקבל '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} חייב להיות שונה מ-upgrade-code (משפחת שדרוג אחת לכל ארכיטקטורה)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} דורש Windows build {2} ואילך: הגדר [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} דורש את resources/bin/rubrapack_ca-{2}.dll, שה-rubrapack הזה נבנה בלעדיו"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA לא נבדק (תן --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA מהימן"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA לא מהימן - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} לא קיים או ריק. להסיר את [files.{3}] ואת [dir.{4}]?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ היא תיקייה חדשה. להוסיף אותה?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: שגיאות: {2}{-3}, אזהרות: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: שגיאות: {2}{-3}, אזהרות: {4}{-5} (מול {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} קבצים, {3} בתים\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} קבצים, {3} שגיאות, 0 אזהרות\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: עוד {2} אבחונים שלא הוצגו\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' אינו תוכנית (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' אינו פעולה סטנדרטית ש-rubrapack ממקם"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: הקובץ '{2}' אינו [file.*] של חבילה זו"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: הקובץ '{2}' אינו תוכנית (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' לא נסגר (כתוב '$$(' עבור הטקסט '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' היא השפה של החבילה עצמה ({2}); כתוב את הטקסט הזה בלי הסיומת"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' גורם ל-Windows Installer לכתוב מחרוזת מרובה; השתמש ב-type = \"multi\" ובמערך"
+
+msgid "'_' in numbers is not supported"
+msgstr "'_' במספרים אינו נתמך"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' מקבל לכל היותר שם פקודה אחד"
+
+msgid "'version' takes no arguments"
+msgstr "'version' אינו מקבל ארגומנטים"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' כבר קיים; הוא נשאר כמו שהוא"
@@ -416,18 +290,6 @@ msgstr "'{1}' אינו מציין טרנספורמים (מאפיין תקציר 
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' מתחיל בתיקייה: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': ל-{2} '{3}' יש {4}; דבר לא חולץ"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} רשומות, יותר מהמגבלה {3} ‏(--limit-entries); דבר לא חולץ"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' ו-'{3}' יהיו אותו נתיב ב-Windows; דבר לא חולץ"
 
@@ -467,11 +329,11 @@ msgstr "'{1}': הקובץ '{2}' אינו תואם ל-MsiFileHash שלו"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': לקובץ '{2}' אין רכיב או תיקייה"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': הקובץ '{2}' בגודל {3} בתים, טבלת File אומרת {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': הקובץ '{2}' אינו ב-cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': הקובץ '{2}' בגודל {3} בתים, טבלת File אומרת {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': ה-cabinets החיצוניים שלו אינם מכוסים בחתימה (--allow-unsigned-cabs)"
@@ -503,20 +365,17 @@ msgstr "'{1}': חותמת זמן מ-{2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': לא ניתן לקרוא את הטרנספורם '{2}' מול '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' היא השפה של החבילה עצמה ({2}); כתוב את הטקסט הזה בלי הסיומת"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' גורם ל-Windows Installer לכתוב מחרוזת מרובה; השתמש ב-type = \"multi\" ובמערך"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': ל-{2} '{3}' יש {4}; דבר לא חולץ"
 
-msgid "'_' in numbers is not supported"
-msgstr "'_' במספרים אינו נתמך"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} רשומות, יותר מהמגבלה {3} ‏(--limit-entries); דבר לא חולץ"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' מקבל לכל היותר שם פקודה אחד"
-
-msgid "'version' takes no arguments"
-msgstr "'version' אינו מקבל ארגומנטים"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs מיועד ל-.msi"
@@ -551,14 +410,14 @@ msgstr "--key-store הוא מאגר אישורים של Windows; במקומות 
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store מקבל את טביעת ה-SHA-1 של האישור (40 ספרות הקסדצימליות)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: אין שפה כזו (מובנות: {2}; שפה אחרת צריכה את חבילת השפה שלה, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (או RUBRAPACK_LANG) בוחר את שפת הטקסטים האלה: {1}, או שפה שיש לה חבילת שפה.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang דורש שפה, כמו en או ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: אין שפה כזו (מובנות: {2}; שפה אחרת צריכה את חבילת השפה שלה, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages דורש תיבות דו-שיח: תן גם --ui"
@@ -581,14 +440,14 @@ msgstr "--previous משווה שתי חבילות .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: לא ניתן לקרוא את אישורי השורש של מערכת ההפעלה"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target מקבל msi או msix (התקבל '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} אינו תואם לפלט '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} אינו ממומש (msi או msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target מקבל msi או msix (התקבל '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots ו---proxy באים עם --timestamp"
@@ -611,14 +470,14 @@ msgstr "--winget צריך טבלת [winget]: identifier, installer-url, license,
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget צריך את החבילה בקובץ אחד: winget מוריד אחד, לכן לא cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D דורש NAME=VALUE (התקבל '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} ניתן פעמיים"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' הוא שם של Windows; תן למשתנה שם אחר"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D דורש NAME=VALUE (התקבל '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i שואל על כל תשובה; תן או -i או את האפשרויות"
@@ -794,11 +653,11 @@ msgstr "תת-הקבוצה של TOML"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "קובצי UTF-16 בסדר big-endian אינם נתמכים; שמור כ-UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode ‏{1} שונה מ-{2} של הגרסה הקודמת: חבילה זו אינה מחליפה אותה"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode אינו GUID בתבנית הרישום"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode ‏{1} שונה מ-{2} של הגרסה הקודמת: חבילה זו אינה מחליפה אותה"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "ערך (טקסט, מספר, true/false, [\"a\", \"b\"]; - מסיר את המפתח)"
@@ -823,30 +682,6 @@ msgstr "Windows לא אמר מה מותקן עבור '{1}'"
 
 msgid "Windows name"
 msgstr "שם של Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] דורש '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] לא יכול להיכנס למודול מיזוג; החבילה שממזגת אותו היא שמכילה אותו"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] עדיין אינו נתמך (מתוכנן ל-{3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] לא יכול להיכנס ל-MSIX; הוסף msi-only = true כדי לבנות את ה-MSIX בלעדיו"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] נמצא ב-AppData או ב-LocalAppData של המשתמש: חבילת dual שמותקנת לכל המשתמשים מניחה אותו רק בפרופיל של המשתמש המתקין"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: למזהה במודול מיזוג יש לכל היותר 35 תווים (ה-GUID של המודול מתווסף אליו)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] דורש מזהה: כתוב [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] אינו מקבל מזהה: כתוב [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "ב-[Content_Types].xml אין </Types>"
@@ -875,9 +710,6 @@ msgstr "[action.{1}] מריץ קובץ של חבילה זו לפני InstallFina
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] מריץ דבר אחד: run (קובץ exe), dll (DLL מותקנת) או binary (DLL בחבילה); או do ו-undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} מיועד לפעולה אחת, לא לזוג do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: פעולה דחויה שמריצה קובץ מותקן חייבת לבוא אחרי InstallFiles (sequence > 4000)"
 
@@ -895,6 +727,9 @@ msgstr "[action.{1}]: data מיועד לפעולה דחויה, commit או rollb
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry הוא פונקציה של DLL; run מקבל args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} מיועד לפעולה אחת, לא לזוג do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: ה-args עבור MSIX חייבים להיות טקסט פשוט (ללא [...] שממולא בהתקנה)"
@@ -932,9 +767,6 @@ msgstr "[copy.{1}]: המקור שלו חייב להיות קובץ שנכנס ל
 msgid "[define] values must be strings"
 msgstr "ערכי [define] חייבים להיות מחרוזות"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] דורש '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] דורש image"
 
@@ -947,11 +779,14 @@ msgstr "[dialog-control.{1}] דורש 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] דורש 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "ב-[dialog.{1}] יש {2} פקדים; לכל היותר 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] דורש '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "ל-[dialog.{1}] אין [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "ב-[dialog.{1}] יש {2} פקדים; לכל היותר 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] ממוקם אחרי עצמו דרך תיבות דו-שיח אחרות"
@@ -983,9 +818,6 @@ msgstr "[file.{1}] כבר בתיקיית התוכנית שלו; isolate-for מי
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] נמצא בפרופיל המשתמש ויש לו component-guid: נתיב המפתח נשאר הקובץ, בעוד שכללי Windows דורשים שם ערך HKCU (ICE38); השמט את component-guid כדי לקבל אותו"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' אינו הרכבת .NET (אין כותרת CLI עם שורת Assembly)"
 
@@ -1016,8 +848,14 @@ msgstr "[file.{1}]: המניפסט שלו '{2}' חייב להיות באותו d
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: המניפסט מציין publicKeyToken \"{2}\", אבל האסימון של --key הוא \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: הקובץ '{2}' אינו DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: המניפסט '{2}' שייך להרכבה אחרת או שהוא עצמו הרכבה"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: הסייר טוען מטפל {2} מ-DLL; [com.{3}] הוא תוכנית"
@@ -1184,9 +1022,6 @@ msgstr "[msix-psf]: אין ב-files את '{1}' (המפעיל)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: הקובץ '{2}' אינו DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: הקובץ '{2}' אינו DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] מציין את מנהל ההתקן שלו פעם אחת: driver (רכיב [odbc-driver]) או driver-name"
 
@@ -1307,6 +1142,30 @@ msgstr "‏[ui] embedded מיועד ל-MSI; ל-MSIX אין ממשק התקנה �
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "‏[ui] דורש ui = \"basic\" או ערכת תיבות דו-שיח אחרת ב-[package] (או embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] נמצא ב-AppData או ב-LocalAppData של המשתמש: חבילת dual שמותקנת לכל המשתמשים מניחה אותו רק בפרופיל של המשתמש המתקין"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: למזהה במודול מיזוג יש לכל היותר 35 תווים (ה-GUID של המודול מתווסף אליו)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] לא יכול להיכנס ל-MSIX; הוסף msi-only = true כדי לבנות את ה-MSIX בלעדיו"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] דורש מזהה: כתוב [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] אינו מקבל מזהה: כתוב [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] לא יכול להיכנס למודול מיזוג; החבילה שממזגת אותו היא שמכילה אותו"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] עדיין אינו נתמך (מתוכנן ל-{3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] דורש '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "רצף הבריחה \\{1} אינו ערך סקלרי של Unicode"
 
@@ -1318,18 +1177,6 @@ msgstr "`lint` של חבילה: תיבות דו-שיח, דף קוד, נרמול 
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` של חבילת MSIX או צרור"
-
-msgid "a {} control has no property"
-msgstr "לפקד {1} אין property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "לפקד {1} אין טקסט; שים פקד טקסט לידו"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "פקד {1} דורש [property.{2}] עם אחד מערכיו כברירת מחדל (התקנה שקטה משתמשת בו)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "חבילת {1} לא יכולה לכתוב ל-HKLM; השתמש ב-HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "פלט .msix דורש טבלת [msix-app.ID] שמציינת את קובץ ההפעלה"
@@ -1589,6 +1436,18 @@ msgstr "ערך שהולך 'with' קובץ מקבל את התכונה של הקו
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "גרסה היא 3 או 4 מספרים עם נקודות, כמו 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "לפקד {1} אין property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "לפקד {1} אין טקסט; שים פקד טקסט לידו"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "פקד {1} דורש [property.{2}] עם אחד מערכיו כברירת מחדל (התקנה שקטה משתמשת בו)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "חבילת {1} לא יכולה לכתוב ל-HKLM; השתמש ב-HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account חייב להיות LocalSystem, LocalService או NetworkService"
 
@@ -1679,14 +1538,14 @@ msgstr "as חייב להיות \"system\" או \"user\" (התקבל '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly חייב להיות \"dotnet\" או \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "לכל היותר {1} שפות מלבד אנגלית"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "לכל היותר 100 טבלאות [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "לכל היותר 50 טבלאות [action.*] (בקובץ זה יש {1})"
+
+msgid "at most {} languages besides English"
+msgstr "לכל היותר {1} שפות מלבד אנגלית"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color הוא \"transparent\" או \"#RRGGBB\", כמו \"#1E3A5F\""
@@ -1751,9 +1610,6 @@ msgstr "לא ניתן לקרוא את קובץ המקור '{1}'"
 msgid "cannot read that folder"
 msgstr "לא ניתן לקרוא את התיקייה הזו"
 
-msgid "cannot read the {} file '{}'"
-msgstr "לא ניתן לקרוא את קובץ ה-{1} '{2}'"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "לא ניתן לקרוא את קובץ ה-PIN '{1}'"
 
@@ -1778,8 +1634,8 @@ msgstr "לא ניתן לקרוא את קובץ הסיסמה '{1}'"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "לא ניתן לקרוא את הקובץ הלא דחוס '{1}' לצד '{2}'"
 
-msgid "cannot write {}"
-msgstr "לא ניתן לכתוב את {1}"
+msgid "cannot read the {} file '{}'"
+msgstr "לא ניתן לקרוא את קובץ ה-{1} '{2}'"
 
 msgid "cannot write '{}'"
 msgstr "לא ניתן לכתוב את '{1}'"
@@ -1795,6 +1651,9 @@ msgstr "לא ניתן לכתוב את קובצי התפריט לצד '{1}'"
 
 msgid "cannot write the resource package of {}"
 msgstr "לא ניתן לכתוב את חבילת המשאבים של {1}"
+
+msgid "cannot write {}"
+msgstr "לא ניתן לכתוב את {1}"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities הוא מערך שמות, כמו [\"internetClient\", \"allowElevation\"]"
@@ -1826,14 +1685,14 @@ msgstr "בדוק את נתיבי המקור (יחסית לקובץ המקור); 
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "בדוק את האיות (ההודעה מציעה את השם הקרוב ביותר) ואת המפתחות של הטבלה"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class חייב להיות GUID כמו {{12345678-...} (התקבל '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "המחלקה {1} כבר משורתת על ידי [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "המחלקה {1} נמצאת גם ב-[msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class חייב להיות GUID כמו {{12345678-...} (התקבל '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "ל-close-programs אין השפעה עם preflight = false"
@@ -1850,14 +1709,14 @@ msgstr "העמודה {1} אינה UTF-8 תקין"
 msgid "column {} may not be null"
 msgstr "העמודה {1} לא יכולה להיות null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "העמודה {1}: ‏{2} מחוץ לטווח של העמודה"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "העמודה {1}: ‏{2} יחידות UTF-16, העמודה מכילה {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "העמודה {1}: ‏{2} תווים, העמודה מכילה {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "העמודה {1}: ‏{2} מחוץ לטווח של העמודה"
 
 msgid "command '{}' is not implemented yet"
 msgstr "הפקודה '{1}' עדיין אינה ממומשת"
@@ -2000,14 +1859,8 @@ msgstr "external-location = true דורש Windows בגרסת build 19041 ומע�
 msgid "extra-files has no effect with preflight = false"
 msgstr "ל-extra-files אין השפעה עם preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "ל-surrogate-host אין השפעה עם preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files חייב להיות \"ask\", \"keep\" או \"delete\" (התקבל '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "התכונה {1} נעלמה: התקנות שהיו בהן מאבדות את מה שהיא הכילה"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "התכונה '{1}' היא אב קדמון של עצמה"
@@ -2017,6 +1870,9 @@ msgstr "התכונה '{1}' אינה מוגדרת"
 
 msgid "feature parent '{}' is not defined"
 msgstr "התכונה ההורה '{1}' אינה מוגדרת"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "התכונה {1} נעלמה: התקנות שהיו בהן מאבדות את מה שהיא הכילה"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "הקובץ '{1}' כבר מריץ את השירות '{2}'"
@@ -2069,11 +1925,11 @@ msgstr "follow-parent דורש הורה"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "גופנים דורשים scope = \"machine\" (זו {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} דורש rubrapack חדש יותר (זה קורא format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format הוא מספר שלם: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} דורש rubrapack חדש יותר (זה קורא format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "תן --pass-env או --pass-file, לא את שניהם"
@@ -2342,12 +2198,6 @@ msgstr "launcher הוא שם הקובץ של מפעיל ה-PSF בתוך files, �
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license חייב להיות קובץ .txt, .md (מוצג כטקסט פשוט) או .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: ‏{1} שורה {2}: העמודה {3} אינה ב-NFC ‏({4} שורות{-5}); build --nfc מעביר שמות של תיקיות, קבצים וקיצורי דרך ל-NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: דף קוד {1}, לא 65001: הטקסט אינו נבדק כ-UTF-8, רוחבים רק עבור ASCII"
 
@@ -2357,26 +2207,32 @@ msgstr "lint: אין בעיות\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: ראה את הבעיות למעלה\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: ‏{1} שורה {2}: העמודה {3} אינה ב-NFC ‏({4} שורות{-5}); build --nfc מעביר שמות של תיקיות, קבצים וקיצורי דרך ל-NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "הצגת המפתחות שאסימון או מאגר האישורים של Windows יכולים לחתום בהם"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "הלוגו '{1}' והגרסה .scale-100 שלו קיימים שניהם: השאר אחד"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "הלוגו '{1}' בקנה מידה {2} אינו קובץ PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "הלוגו '{1}' בקנה מידה {2} הוא {3}x{4} פיקסלים; הוא חייב להיות {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "הלוגו '{1}' בקנה מידה {2} אינו קובץ PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "הלוגו '{1}' אינו קובץ PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "הסמל '{1}' בגודל {2}x{3} פיקסלים; הסמל של סוג קובץ חייב להיות ריבועי"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "הלוגו '{1}' הוא {2}x{3} פיקסלים; הוא חייב להיות {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "הלוגו '{1}' אינו קובץ PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "הלוגו '{1}' לא נמצא (וגם לא הגרסאות .scale-100 ... .scale-400)"
@@ -2600,11 +2456,11 @@ msgstr "אין די זיכרון"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "פלט '{1}': rubrapack כותב .msi, .msm, .msix, .msixbundle, .msixupload וקובץ setup .exe של שרשרת"
 
-msgid "package '{}' {}"
-msgstr "החבילה '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "החבילה '{1}' לא נמצאה"
+
+msgid "package '{}' {}"
+msgstr "החבילה '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent חייב להיות upgrade-code של מוצר אחר, לא של חבילה זו"
@@ -2723,11 +2579,11 @@ msgstr "recursive = true לעולם לא רץ כששדרוג מסיר גרסה �
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true מסיר את התיקייה עם כל מה שבתוכה; הוא אינו מקבל 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below ‏{1} גבוה מהגרסה של חבילה זו {2}"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below ‏'{1}' חייב להיות גרסה כמו 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below ‏{1} גבוה מהגרסה של חבילה זו {2}"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message דורש refuse-upgrade-below"
@@ -2891,11 +2747,11 @@ msgstr "עדיין לא ניתן להציג מידע תקציר כ-IDT"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name חייב להיות ASCII (מידע התקציר מכיל ASCII בלבד)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "ל-surrogate-host אין השפעה עם preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols היא רשימה של קובצי .pdb, למשל [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "טבלה {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "הטבלה '{1}' אינה קריאה"
@@ -2908,6 +2764,9 @@ msgstr "צפוי שם טבלה"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "לשמות טבלאות יש לכל היותר שני חלקים: [kind] או [kind.ID]"
+
+msgid "table {} {}"
+msgstr "טבלה {1} {2}"
 
 msgid "tables"
 msgstr "טבלאות"
@@ -3308,11 +3167,11 @@ msgstr "types: כל אחד הוא \".ext\" או \"*\" (כל קובץ)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: כל אחד הוא '.' ואחריו אותיות קטנות, ספרות, '_' או '-' (התקבל '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" מאפשר למשתמש לבחור את התיקייה של ה-dir '{2}', שאינו קיים (הגדר [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" דורש טבלאות [feature.*] לבחור מהן"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" מאפשר למשתמש לבחור את התיקייה של ה-dir '{2}', שאינו קיים (הגדר [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui חייב להיות none, basic, minimal, installdir או features (התקבל '{1}')"
@@ -3362,12 +3221,6 @@ msgstr "upgrade = false מיועד ל-on = \"uninstall\" או \"both\" (התקנ
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code חייב להיות GUID כמו {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "שימוש: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "שימוש: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "שימוש: rubrapack inspect <file.cab> (ללא טבלה או אפשרות)"
 
@@ -3388,6 +3241,12 @@ msgstr "שימוש: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "שימוש: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "שימוש: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "שימוש: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "השתמש ב-'/' בנתיב"
@@ -3446,6 +3305,9 @@ msgstr "אזהרה"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "מה פירוש קוד אבחון, ההודעות שנושאות אותו, מה לעשות והיכן המדריך מרחיב"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "במקום שבו מדיניות חוסמת את ה-DLL המסייע של rubrapack, החבילה הזו לא מותקנת (Windows Installer אינו יכול לעשות את אלה בלעדיו):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with חייב להיות \"file:<ID>\""
 
@@ -3487,6 +3349,147 @@ msgstr "x + width חייב להיות לכל היותר 370 (רוחב העמוד
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height חייב להיות לכל היותר 234 (הקו שמעל הכפתורים)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  מבנה:         {2}\n  תקציר:        {3}\n  חתימה:        {4}\n  שרשרת:        {5}{6}{7}\n  ביטול:        לא נבדק\n  חותמת זמן:    {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' אינו פקד של תיבת דו-שיח זו"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' אינו ב-{3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': טקסט הרישיון צריך את השם האנגלי של הגופן, ולכן הוא מוצג בגופן של השפה עצמה; כתוב את השם האנגלי (כמו \"Malgun Gothic\") כדי להשתמש בגופן הזה גם שם"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' חייב להיות תיקייה"
+
+msgid "{} component, but the package platform is {}"
+msgstr "רכיב {1}, אך פלטפורמת החבילה היא {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} אינו שייך ל-kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} אינו שייך ל-kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} מכיל מזהי LANGID ‏(1..65535), כמו 1041"
+
+msgid "{} holds strings"
+msgstr "{1} מכיל מחרוזות"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} הוא רשימה של טקסטים \"מפתח=ערך\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} היא רשימת טקסטים, כמו [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} הוא שם גופן בן 1 עד 31 תווים, כמו \"Segoe UI\" (התקבל {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} הוא תנאי MSI עם מירכאות סגורות וסוגריים מאוזנים"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} הוא מערך מחרוזות, אחת לכל ערך"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} מיועד לחבילות MSI: חבילת MSIX אינה מוסרת על ידי msiexec"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} כבר לא קיים. להסיר את [file.{2}]?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} ארוך מ-240 תווים"
+
+msgid "{} is new. Add it?"
+msgstr "{1} חדש. להוסיף אותו?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} אינו GUID בתבנית הרישום"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} אינו קוד שה-rubrapack הזה משתמש בו{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "האורך של {1} הוא {2} עד {3} תווים"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} חייב להיות \"file:<ID>\" שמציין [file.*] של חבילה זו"
+
+msgid "{} must be a GUID"
+msgstr "{1} חייב להיות GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} חייב להיות GUID כמו {{12345678-...} (התקבל '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} חייב להיות כתובת http:// או https:// (התקבל '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} חייב להיות כתובת https://, http:// או file://, או נתיב \\\\server\\share (התקבל '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} חייב להיות בין {2} ל-{3} אותיות, ספרות, '.' או '-', ולא להתחיל ב-'.' (התקבל '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} חייב להיות שונה מ-upgrade-code (משפחת שדרוג אחת לכל ארכיטקטורה)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} דורש Windows build {2} ואילך: הגדר [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} דורש את resources/bin/rubrapack_ca-{2}.dll, שה-rubrapack הזה נבנה בלעדיו"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: המשתנה אינו מוגדר"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA לא נבדק (תן --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA מהימן"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA לא מהימן - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} לא קיים או ריק. להסיר את [files.{3}] ואת [dir.{4}]?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ היא תיקייה חדשה. להוסיף אותה?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' אינו תוכנית (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' אינו פעולה סטנדרטית ש-rubrapack ממקם"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: הקובץ '{2}' אינו [file.*] של חבילה זו"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: הקובץ '{2}' אינו תוכנית (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: שגיאות: {2}{-3}, אזהרות: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: שגיאות: {2}{-3}, אזהרות: {4}{-5} (מול {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} קבצים, {3} בתים\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} קבצים, {3} שגיאות, 0 אזהרות\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: עוד {2} אבחונים שלא הוצגו\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4073,76 +4076,12 @@ msgid "NewerInstalled"
 msgstr "אותה גרסה של [ProductName] או גרסה חדשה יותר כבר מותקנת."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "לא ניתן להתקין את [ProductName] במחשב זה: ההתקנה זקוקה לתוכנית עזר שמדיניות של מחשב זה אינה מתירה להפעיל. בקש ממנהל המערכת להתיר אותה."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "חבילה זו אינה יכולה לשדרג את הגרסה הישנה המותקנת של [ProductName]. הסר אותה קודם, ואז הפעל שוב את ההתקנה הזו:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "העתקת קובץ"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "הסרת קובץ"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "תיקון קובץ"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "יצירת תיקייה"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "הסרת תיקייה"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "כתיבת ערך רישום"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "הסרת ערך רישום"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "הסרת מפתח רישום"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "יצירת קיצור דרך"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "הסרת קיצור דרך"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "התקנת שירות"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "בקרת שירות"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "כתיבת ערך INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "הגדרת משתנה סביבה"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "רישום גופן"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "ביטול רישום גופן"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "הפעלת פעולה"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

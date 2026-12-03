@@ -23,9 +23,6 @@ msgstr ""
 "X-Rubrapack-Group: 5\n"
 "X-Rubrapack-Direction: rtl\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}، {4}، {5}، مربعات الحوار {6}{7}\n  1 الاسم، الشركة المصنعة، الإصدار، البنية      2 مجلد التثبيت، لمن يتم التثبيت\n  3 مربعات الحوار، الترخيص، اللغات               4 الأجزاء الاختيارية\n  5 الاختصارات                                   6 الملفات: مطابقة مجلد البرنامج\n  7 أي مفتاح                                     v عرض   l lint   s حفظ   q خروج\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nالرسائل التي تحمل هذا الرمز (* تعني اسماً أو قيمة):\n"
 
@@ -35,11 +32,8 @@ msgstr "\nتذهب النتائج إلى stdout، والتشخيصات إلى st
 msgid "\nWhat to do: {}.\n"
 msgstr "\nما الذي يجب فعله: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} لم يعد موجوداً، لكن اختصاراً يفتحه: غيّر الاختصارات (5) أولاً\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  {1} ملف و{2} مجلد هناك\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}، {4}، {5}، مربعات الحوار {6}{7}\n  1 الاسم، الشركة المصنعة، الإصدار، البنية      2 مجلد التثبيت، لمن يتم التثبيت\n  3 مربعات الحوار، الترخيص، اللغات               4 الأجزاء الاختيارية\n  5 الاختصارات                                   6 الملفات: مطابقة مجلد البرنامج\n  7 أي مفتاح                                     v عرض   l lint   s حفظ   q خروج\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7 أو v أو l أو s أو q\n"
@@ -92,6 +86,12 @@ msgstr "  طويل جداً؛ مرة أخرى من فضلك\n"
 msgid "  y or n\n"
 msgstr "  y أو n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  {1} ملف و{2} مجلد هناك\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} لم يعد موجوداً، لكن اختصاراً يفتحه: غيّر الاختصارات (5) أولاً\n"
+
 msgid " (changed)"
 msgstr " (تم التغيير)"
 
@@ -110,149 +110,23 @@ msgstr "$({1}) هو {2}: يمكن أن يبدأ به مسار، أو أن يحل
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) ليس مجلداً يمكن أن يبدأ منه مسار (معرّف dir، أو ProgramFiles أو LOCALAPPDATA أو ProgramData ... - راجع Paths في الدليل){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  البنية:       {2}\n  الملخص:       {3}\n  التوقيع:      {4}\n  السلسلة:      {5}{6}{7}\n  الإبطال:      لم يُفحص\n  الطابع الزمني: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: المتغير غير معيّن"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' ليس عنصر تحكم في مربع الحوار هذا"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' ليس في {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': يحتاج نص الترخيص إلى الاسم الإنجليزي للخط، لذا يظهر بخط اللغة نفسها؛ اكتب الاسم الإنجليزي (مثل \"Malgun Gothic\") لاستخدام هذا الخط هناك أيضاً"
-
-msgid "{} = '{}' must be a folder"
-msgstr "يجب أن يكون {1} = '{2}' مجلدًا"
-
-msgid "{} component, but the package platform is {}"
-msgstr "مكوّن {1}، لكن نظام الحزمة الأساسي هو {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} لا ينتمي إلى kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} لا ينتمي إلى kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} يحمل معرّفات LANGID ‏(1..65535)، مثل 1041"
-
-msgid "{} holds strings"
-msgstr "{1} يحمل سلاسل نصية"
-
-msgid "{} is {} to {} characters long"
-msgstr "طول {1} من {2} إلى {3} حرفًا"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} قائمة من نصوص \"مفتاح=قيمة\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} قائمة نصوص، مثل [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} اسم خط من 1 إلى 31 حرفاً، مثل \"Segoe UI\" (الموجود {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} شرط MSI بعلامات اقتباس مغلقة وأقواس متوازنة"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} مصفوفة سلاسل نصية، واحدة لكل قيمة"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} مخصص لحزم MSI: لا تتم إزالة MSIX بواسطة msiexec"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} لم يعد موجوداً. هل تريد إزالة [file.{2}]؟"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} أطول من 240 حرفاً"
-
-msgid "{} is new. Add it?"
-msgstr "{1} جديد. هل تريد إضافته؟"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} ليس GUID بتنسيق السجل"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} ليس رمزاً يستخدمه rubrapack هذا{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "يجب أن يكون {1} على شكل \"file:<ID>\" يسمّي [file.*] في هذه الحزمة"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "يجب أن يكون {1} من {2} إلى {3} من الحروف أو الأرقام أو '.' أو '-' ولا يبدأ بـ '.' (الموجود '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "يجب أن يكون {1} معرّف GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "يجب أن يكون {1} معرّف GUID مثل {{12345678-...} (الموجود '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "يجب أن يكون {1} عنوان http:// أو https:// (القيمة '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "يجب أن يكون {1} عنوان https:// أو http:// أو file://، أو مساراً \\\\server\\share (الموجود '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "يجب أن يختلف {1} عن upgrade-code (عائلة ترقية واحدة لكل بنية)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "يحتاج {1} إلى إصدار Windows {2} أو أحدث: عيّن [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "يحتاج {1} إلى resources/bin/rubrapack_ca-{2}.dll، وقد بُني rubrapack هذا بدونه"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}، لم يُفحص TSA (حدد --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}، TSA موثوق"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}، TSA غير موثوق - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} لم يعد موجوداً أو أنه فارغ. هل تريد إزالة [files.{3}] و[dir.{4}]؟"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ مجلد جديد. هل تريد إضافته؟"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: الأخطاء: {2}{-3}، التحذيرات: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: الأخطاء: {2}{-3}، التحذيرات: {4}{-5} (مقارنة بـ {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} ملف، {3} بايت\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} ملف، {3} خطأ، 0 تحذير\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: {2} تشخيصاً آخر لم يُعرض\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' ليس برنامجًا (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' ليس إجراءً قياسيًا يضعه rubrapack"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: الملف '{2}' ليس [file.*] في هذه الحزمة"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: الملف '{2}' ليس برنامجاً (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' غير مغلق (اكتب '$$(' للنص '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' هي لغة الحزمة نفسها ({2})؛ اكتب ذلك النص بدون اللاحقة"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' يجعل Windows Installer يكتب سلسلة متعددة؛ استخدم type = \"multi\" ومصفوفة"
+
+msgid "'_' in numbers is not supported"
+msgstr "'_' في الأرقام غير مدعوم"
+
+msgid "'help' takes at most one command name"
+msgstr "يأخذ 'help' اسم أمر واحد على الأكثر"
+
+msgid "'version' takes no arguments"
+msgstr "لا يأخذ 'version' أي وسيطات"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' موجود بالفعل؛ يُترك كما هو"
@@ -416,18 +290,6 @@ msgstr "'{1}' لا يسمّي أي تحويلات (خاصية الملخص 8): �
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' يبدأ بمجلد: \"$(ProgramFiles)/Example\"، \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' فيه {4}؛ لم يُستخرج شيء"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} إدخالاً، أكثر من الحد {3} ‏(--limit-entries)؛ لم يُستخرج شيء"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': سيكون '{2}' و'{3}' المسار نفسه على Windows؛ لم يُستخرج شيء"
 
@@ -467,11 +329,11 @@ msgstr "'{1}': الملف '{2}' لا يطابق MsiFileHash الخاص به"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': الملف '{2}' ليس له مكوّن أو دليل"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': حجم الملف '{2}' هو {3} بايت، ويذكر جدول File ‏{4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': الملف '{2}' ليس في cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': حجم الملف '{2}' هو {3} بايت، ويذكر جدول File ‏{4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': ملفات cabinet الخارجية الخاصة به لا يغطيها التوقيع (--allow-unsigned-cabs)"
@@ -503,20 +365,17 @@ msgstr "'{1}': طابع زمني من {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': لا يمكن قراءة التحويل '{2}' مقابل '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' هي لغة الحزمة نفسها ({2})؛ اكتب ذلك النص بدون اللاحقة"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' يجعل Windows Installer يكتب سلسلة متعددة؛ استخدم type = \"multi\" ومصفوفة"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' فيه {4}؛ لم يُستخرج شيء"
 
-msgid "'_' in numbers is not supported"
-msgstr "'_' في الأرقام غير مدعوم"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} إدخالاً، أكثر من الحد {3} ‏(--limit-entries)؛ لم يُستخرج شيء"
 
-msgid "'help' takes at most one command name"
-msgstr "يأخذ 'help' اسم أمر واحد على الأكثر"
-
-msgid "'version' takes no arguments"
-msgstr "لا يأخذ 'version' أي وسيطات"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs مخصص لملفات .msi"
@@ -551,14 +410,14 @@ msgstr "--key-store هو مخزن شهادات Windows؛ في غير Windows ا�
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "يأخذ --key-store بصمة SHA-1 للشهادة (40 رقماً ستة عشرياً)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: لا توجد لغة كهذه (المضمّنة: {2}؛ تحتاج لغة أخرى إلى حزمة لغتها، {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (أو RUBRAPACK_LANG) يختار لغة هذه النصوص: {1}، أو لغة لها حزمة لغة.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "يحتاج --lang إلى لغة، مثل en أو ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: لا توجد لغة كهذه (المضمّنة: {2}؛ تحتاج لغة أخرى إلى حزمة لغتها، {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "يحتاج --languages إلى مربعات حوار: أعطِ --ui أيضاً"
@@ -581,14 +440,14 @@ msgstr "يقارن --previous بين حزمتي .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: لا يمكن قراءة شهادات الجذر في نظام التشغيل"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "يأخذ --target القيمة msi أو msix (الموجود '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} لا يطابق الإخراج '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} غير منفّذ (msi أو msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "يأخذ --target القيمة msi أو msix (الموجود '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "تُستخدم --tsa-trust و--tls-trust و--system-roots و--proxy مع --timestamp"
@@ -611,14 +470,14 @@ msgstr "يحتاج --winget إلى جدول [winget]: identifier, installer-url,
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "يحتاج --winget إلى الحزمة في ملف واحد: يُنزّل winget ملفًا واحدًا، فلا cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "يحتاج -D إلى NAME=VALUE (الموجود '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "أُعطي -D {1} مرتين"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' اسم من أسماء Windows؛ أعط المتغير اسماً آخر"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "يحتاج -D إلى NAME=VALUE (الموجود '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "يطلب -i كل إجابة؛ أعطِ إما -i أو الخيارات"
@@ -794,11 +653,11 @@ msgstr "مجموعة TOML الفرعية"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "ملفات UTF-16 بترتيب big-endian غير مدعومة؛ احفظها بترميز UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode ‏{1} يختلف عن {2} للإصدار السابق: هذه الحزمة لا تستبدله"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode ليس GUID بتنسيق السجل"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode ‏{1} يختلف عن {2} للإصدار السابق: هذه الحزمة لا تستبدله"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "القيمة (نص، رقم، true/false، [\"a\", \"b\"]؛ - تزيل المفتاح)"
@@ -823,30 +682,6 @@ msgstr "لم يذكر Windows ما المثبت لـ '{1}'"
 
 msgid "Windows name"
 msgstr "اسم Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] يحتاج إلى '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "لا يمكن أن يدخل [{1}{2}] في وحدة دمج؛ الحزمة التي تدمجها هي التي تحتويه"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] غير مدعوم بعد (مخطط له في {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "لا يمكن أن يدخل [{1}] في MSIX؛ أضف msi-only = true لبناء MSIX بدونه"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] موجود في AppData أو LocalAppData الخاص بالمستخدم: حزمة dual المثبتة لجميع المستخدمين تضعه في ملف تعريف المستخدم الذي يثبّتها فقط"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: للمعرّف في وحدة الدمج 35 حرفاً على الأكثر (يُضاف إليه GUID الوحدة)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "يحتاج [{1}] إلى معرّف: اكتب [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "لا يأخذ [{1}] معرّفاً: اكتب [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "لا يحتوي [Content_Types].xml على </Types>"
@@ -875,9 +710,6 @@ msgstr "يشغّل [action.{1}] ملفًا من هذه الحزمة قبل Insta
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] يشغّل شيئًا واحدًا: run (ملف exe) أو dll (مكتبة DLL مثبَّتة) أو binary (مكتبة DLL في الحزمة)؛ أو do وundo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} لإجراء واحد، لا لزوج do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: الإجراء المؤجَّل الذي يشغّل ملفًا مثبَّتًا يجب أن يأتي بعد InstallFiles (sequence > 4000)"
 
@@ -895,6 +727,9 @@ msgstr "[action.{1}]: data لإجراء مؤجَّل أو commit أو rollback (
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry دالة في مكتبة DLL؛ وrun يأخذ args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} لإجراء واحد، لا لزوج do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: يجب أن تكون args لحزمة MSIX نصاً عادياً (لا [...] تُملأ عند التثبيت)"
@@ -932,9 +767,6 @@ msgstr "[copy.{1}]: يجب أن يكون مصدره ملفاً يدخل في ا�
 msgid "[define] values must be strings"
 msgstr "يجب أن تكون قيم [define] سلاسل نصية"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "يحتاج [dialog-control.{1}] إلى '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] يحتاج إلى image"
 
@@ -947,11 +779,14 @@ msgstr "يحتاج [dialog-control.{1}] إلى 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "يحتاج [dialog-control.{1}] إلى 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "في [dialog.{1}] ‏{2} عنصر تحكم؛ 64 على الأكثر"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "يحتاج [dialog-control.{1}] إلى '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "لا يحتوي [dialog.{1}] على أي [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "في [dialog.{1}] ‏{2} عنصر تحكم؛ 64 على الأكثر"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] موضوع بعد نفسه عبر مربعات حوار أخرى"
@@ -983,9 +818,6 @@ msgstr "[file.{1}] موجود فعلًا في مجلد برنامجه؛ وisolat
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] موجود في ملف تعريف المستخدم وله component-guid: يبقى مسار المفتاح هو الملف، بينما تريد قواعد Windows قيمة HKCU هناك (ICE38)؛ احذف component-guid للحصول عليها"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' ليس تجميع .NET (لا يوجد رأس CLI فيه صف Assembly)"
 
@@ -1016,8 +848,14 @@ msgstr "[file.{1}]: يجب أن يكون بيانه '{2}' في نفس dir وfeat
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: يسمّي البيان publicKeyToken \"{2}\"، لكن رمز المفتاح --key هو \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: الملف '{2}' ليس مكتبة DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: البيان '{2}' يخص تجميعًا آخر أو هو نفسه تجميع"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: يحمّل المستكشف معالج {2} من DLL؛ [com.{3}] برنامج"
@@ -1184,9 +1022,6 @@ msgstr "[msix-psf]: لا يحوي files الملف '{1}' (المشغّل)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: الملف '{2}' ليس مكتبة DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: الملف '{2}' ليس مكتبة DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] يحدد برنامج تشغيله مرة واحدة: driver (أي [odbc-driver]) أو driver-name"
 
@@ -1307,6 +1142,30 @@ msgstr "[ui] embedded مخصص لـ MSI؛ لا تملك حزمة MSIX واجهة
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "يحتاج [ui] إلى ui = \"basic\" أو مجموعة حوارات أخرى في [package] (أو embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] موجود في AppData أو LocalAppData الخاص بالمستخدم: حزمة dual المثبتة لجميع المستخدمين تضعه في ملف تعريف المستخدم الذي يثبّتها فقط"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: للمعرّف في وحدة الدمج 35 حرفاً على الأكثر (يُضاف إليه GUID الوحدة)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "لا يمكن أن يدخل [{1}] في MSIX؛ أضف msi-only = true لبناء MSIX بدونه"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "يحتاج [{1}] إلى معرّف: اكتب [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "لا يأخذ [{1}] معرّفاً: اكتب [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "لا يمكن أن يدخل [{1}{2}] في وحدة دمج؛ الحزمة التي تدمجها هي التي تحتويه"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] غير مدعوم بعد (مخطط له في {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] يحتاج إلى '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "تسلسل الهروب \\{1} ليس قيمة Unicode قياسية"
 
@@ -1318,18 +1177,6 @@ msgstr "`lint` لحزمة: مربعات الحوار، صفحة الترميز،
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` لحزمة MSIX أو مجموعة حزم"
-
-msgid "a {} control has no property"
-msgstr "عنصر التحكم {1} ليس له property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "لا يحتوي عنصر التحكم {1} على نص؛ ضع عنصر تحكم نصياً بجانبه"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "يحتاج عنصر التحكم {1} إلى [property.{2}] بإحدى قيمه كقيمة افتراضية (يستخدمها التثبيت الصامت)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "لا يمكن لحزمة {1} الكتابة في HKLM؛ استخدم HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "يحتاج إخراج .msix إلى جدول [msix-app.ID] يسمّي الملف التنفيذي"
@@ -1589,6 +1436,18 @@ msgstr "القيمة التي تذهب 'with' ملف تأخذ ميزة ذلك ا
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "الإصدار 3 أو 4 أرقام بنقاط، مثل 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "عنصر التحكم {1} ليس له property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "لا يحتوي عنصر التحكم {1} على نص؛ ضع عنصر تحكم نصياً بجانبه"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "يحتاج عنصر التحكم {1} إلى [property.{2}] بإحدى قيمه كقيمة افتراضية (يستخدمها التثبيت الصامت)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "لا يمكن لحزمة {1} الكتابة في HKLM؛ استخدم HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "يجب أن يكون account هو LocalSystem أو LocalService أو NetworkService"
 
@@ -1679,14 +1538,14 @@ msgstr "يجب أن يكون as إما \"system\" أو \"user\" (وردت '{1}')
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "يجب أن يكون assembly إما \"dotnet\" أو \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "{1} لغات على الأكثر إلى جانب الإنجليزية"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "100 جدول [msix-app.*] على الأكثر"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "50 جدول [action.*] على الأكثر (في هذا الملف {1})"
+
+msgid "at most {} languages besides English"
+msgstr "{1} لغات على الأكثر إلى جانب الإنجليزية"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color هو \"transparent\" أو \"#RRGGBB\"، مثل \"#1E3A5F\""
@@ -1751,9 +1610,6 @@ msgstr "لا يمكن قراءة ملف المصدر '{1}'"
 msgid "cannot read that folder"
 msgstr "لا يمكن قراءة ذلك المجلد"
 
-msgid "cannot read the {} file '{}'"
-msgstr "لا يمكن قراءة ملف {1} ‏'{2}'"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "لا يمكن قراءة ملف PIN ‏'{1}'"
 
@@ -1778,8 +1634,8 @@ msgstr "لا يمكن قراءة ملف كلمة المرور '{1}'"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "لا يمكن قراءة الملف غير المضغوط '{1}' بجوار '{2}'"
 
-msgid "cannot write {}"
-msgstr "لا يمكن كتابة {1}"
+msgid "cannot read the {} file '{}'"
+msgstr "لا يمكن قراءة ملف {1} ‏'{2}'"
 
 msgid "cannot write '{}'"
 msgstr "لا يمكن كتابة '{1}'"
@@ -1795,6 +1651,9 @@ msgstr "لا يمكن كتابة ملفات القائمة بجوار '{1}'"
 
 msgid "cannot write the resource package of {}"
 msgstr "لا يمكن كتابة حزمة الموارد لـ {1}"
+
+msgid "cannot write {}"
+msgstr "لا يمكن كتابة {1}"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities مصفوفة أسماء، مثل [\"internetClient\", \"allowElevation\"]"
@@ -1826,14 +1685,14 @@ msgstr "تحقق من مسارات المصدر (بالنسبة لملف الم�
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "تحقق من الإملاء (تقترح الرسالة أقرب اسم) ومن مفاتيح الجدول"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "يجب أن تكون class معرّف GUID مثل {{12345678-...} (الموجود '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "الفئة {1} يخدمها بالفعل [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "الفئة {1} موجودة أيضاً في [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "يجب أن تكون class معرّف GUID مثل {{12345678-...} (الموجود '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "لا أثر لـ close-programs مع preflight = false"
@@ -1850,14 +1709,14 @@ msgstr "العمود {1} ليس UTF-8 صالحاً"
 msgid "column {} may not be null"
 msgstr "لا يجوز أن يكون العمود {1} فارغاً (null)"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "العمود {1}: ‏{2} خارج نطاق العمود"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "العمود {1}: ‏{2} وحدة UTF-16، والعمود يتسع لـ {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "العمود {1}: ‏{2} حرفاً، والعمود يتسع لـ {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "العمود {1}: ‏{2} خارج نطاق العمود"
 
 msgid "command '{}' is not implemented yet"
 msgstr "الأمر '{1}' غير منفّذ بعد"
@@ -2000,14 +1859,8 @@ msgstr "external-location = true يحتاج إلى إصدار Windows 19041 أو
 msgid "extra-files has no effect with preflight = false"
 msgstr "لا أثر لـ extra-files مع preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "لا أثر لـ surrogate-host مع preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "يجب أن يكون extra-files هو \"ask\" أو \"keep\" أو \"delete\" (الموجود '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "الميزة {1} لم تعد موجودة: تفقد التثبيتات التي كانت تحتوي عليها ما كانت تحمله"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "الميزة '{1}' هي سلفها الخاص"
@@ -2017,6 +1870,9 @@ msgstr "الميزة '{1}' غير معرّفة"
 
 msgid "feature parent '{}' is not defined"
 msgstr "أصل الميزة '{1}' غير معرّف"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "الميزة {1} لم تعد موجودة: تفقد التثبيتات التي كانت تحتوي عليها ما كانت تحمله"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "الملف '{1}' يشغّل الخدمة '{2}' بالفعل"
@@ -2069,11 +1925,11 @@ msgstr "يحتاج follow-parent إلى أصل"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "تحتاج الخطوط إلى scope = \"machine\" (هذه {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "يحتاج format {1} إلى rubrapack أحدث (هذا يقرأ format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format عدد صحيح: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "يحتاج format {1} إلى rubrapack أحدث (هذا يقرأ format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "أعطِ --pass-env أو --pass-file، وليس كليهما"
@@ -2342,12 +2198,6 @@ msgstr "launcher هو اسم ملف مشغّل PSF في files، مثل \"PsfLaun
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "يجب أن يكون license ملف .txt أو .md (يُعرض كنص عادي) أو .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: ‏{1} الصف {2}: العمود {3} ليس بصيغة NFC ‏({4} صف{-5})؛ يضع build --nfc أسماء المجلدات والملفات والاختصارات بصيغة NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: صفحة الترميز {1}، وليست 65001: لا يُفحص النص كـ UTF-8، والعروض لـ ASCII فقط"
 
@@ -2357,26 +2207,32 @@ msgstr "lint: لا توجد مشكلات\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: راجع المشكلات أعلاه\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: ‏{1} الصف {2}: العمود {3} ليس بصيغة NFC ‏({4} صف{-5})؛ يضع build --nfc أسماء المجلدات والملفات والاختصارات بصيغة NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "سرد المفاتيح التي يمكن لرمز مميز أو لمخزن شهادات Windows التوقيع بها"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "الشعار '{1}' ومتغيره .scale-100 موجودان كلاهما: احتفظ بواحد"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "الشعار '{1}' عند المقياس {2} ليس ملف PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "الشعار '{1}' عند المقياس {2} هو {3}x{4} بكسل؛ يجب أن يكون {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "الشعار '{1}' عند المقياس {2} ليس ملف PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "الشعار '{1}' ليس ملف PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "الشعار '{1}' هو {2}x{3} بكسل؛ يجب أن يكون شعار نوع الملف مربعاً"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "الشعار '{1}' هو {2}x{3} بكسل؛ يجب أن يكون {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "الشعار '{1}' ليس ملف PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "لم يُعثر على الشعار '{1}' (ولا على متغيراته .scale-100 ... .scale-400)"
@@ -2600,11 +2456,11 @@ msgstr "نفدت الذاكرة"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "الإخراج '{1}': يكتب rubrapack ملفات .msi و.msm و.msix و.msixbundle و.msixupload وملف setup .exe للسلسلة"
 
-msgid "package '{}' {}"
-msgstr "الحزمة '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "لم يُعثر على الحزمة '{1}'"
+
+msgid "package '{}' {}"
+msgstr "الحزمة '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "يجب أن يكون parent هو upgrade-code لمنتج آخر، وليس الخاص بهذه الحزمة"
@@ -2723,11 +2579,11 @@ msgstr "لا يعمل recursive = true أبداً عندما تزيل ترقية
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "يزيل recursive = true المجلد بكل ما فيه؛ ولا يأخذ 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below ‏{1} أعلى من إصدار هذه الحزمة {2}"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "يجب أن يكون refuse-upgrade-below ‏'{1}' إصداراً مثل 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below ‏{1} أعلى من إصدار هذه الحزمة {2}"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "يحتاج refuse-upgrade-message إلى refuse-upgrade-below"
@@ -2891,11 +2747,11 @@ msgstr "لا يمكن عرض معلومات الملخص بصيغة IDT بعد"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "يجب أن يكون summary-name بأحرف ASCII (تحمل معلومات الملخص ASCII فقط)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "لا أثر لـ surrogate-host مع preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols قائمة بملفات .pdb، مثل [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "الجدول {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "الجدول '{1}' غير قابل للقراءة"
@@ -2908,6 +2764,9 @@ msgstr "كان متوقعاً اسم جدول"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "لأسماء الجداول جزءان على الأكثر: [kind] أو [kind.ID]"
+
+msgid "table {} {}"
+msgstr "الجدول {1} {2}"
 
 msgid "tables"
 msgstr "الجداول"
@@ -3308,11 +3167,11 @@ msgstr "types: كل منها \".ext\" أو \"*\" (كل ملف)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: كل منها '.' ثم حروف صغيرة أو أرقام أو '_' أو '-' (الموجود '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "يتيح ui = \"{1}\" للمستخدم اختيار مجلد dir ‏'{2}'، وهو غير موجود (عيّن [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "يحتاج ui = \"features\" إلى جداول [feature.*] للاختيار منها"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "يتيح ui = \"{1}\" للمستخدم اختيار مجلد dir ‏'{2}'، وهو غير موجود (عيّن [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "يجب أن يكون ui هو none أو basic أو minimal أو installdir أو features (الموجود '{1}')"
@@ -3362,12 +3221,6 @@ msgstr "upgrade = false مخصص لـ on = \"uninstall\" أو \"both\" (التث
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "يجب أن يكون upgrade-code معرّف GUID مثل {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "الاستخدام: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "الاستخدام: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "الاستخدام: rubrapack inspect <file.cab> (بلا جدول أو خيار)"
 
@@ -3388,6 +3241,12 @@ msgstr "الاستخدام: rubrapack lint <file.msi> [--previous <old.msi>] [--
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "الاستخدام: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "الاستخدام: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "الاستخدام: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "استخدم '/' في المسار"
@@ -3446,6 +3305,9 @@ msgstr "تحذير"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "معنى رمز التشخيص، والرسائل التي تحمله، وما يجب فعله وأين يقول الدليل المزيد"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "حيث تحظر سياسةٌ مكتبة DLL المساعدة في rubrapack لا تُثبَّت هذه الحزمة (لا يستطيع Windows Installer القيام بما يلي بدونها):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "يجب أن يكون with على شكل \"file:<ID>\""
 
@@ -3487,6 +3349,147 @@ msgstr "يجب أن يكون x + width ‏370 على الأكثر (عرض الص
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "يجب أن يكون y + height ‏234 على الأكثر (الخط فوق الأزرار)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  البنية:       {2}\n  الملخص:       {3}\n  التوقيع:      {4}\n  السلسلة:      {5}{6}{7}\n  الإبطال:      لم يُفحص\n  الطابع الزمني: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' ليس عنصر تحكم في مربع الحوار هذا"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' ليس في {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': يحتاج نص الترخيص إلى الاسم الإنجليزي للخط، لذا يظهر بخط اللغة نفسها؛ اكتب الاسم الإنجليزي (مثل \"Malgun Gothic\") لاستخدام هذا الخط هناك أيضاً"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "يجب أن يكون {1} = '{2}' مجلدًا"
+
+msgid "{} component, but the package platform is {}"
+msgstr "مكوّن {1}، لكن نظام الحزمة الأساسي هو {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} لا ينتمي إلى kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} لا ينتمي إلى kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} يحمل معرّفات LANGID ‏(1..65535)، مثل 1041"
+
+msgid "{} holds strings"
+msgstr "{1} يحمل سلاسل نصية"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} قائمة من نصوص \"مفتاح=قيمة\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} قائمة نصوص، مثل [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} اسم خط من 1 إلى 31 حرفاً، مثل \"Segoe UI\" (الموجود {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} شرط MSI بعلامات اقتباس مغلقة وأقواس متوازنة"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} مصفوفة سلاسل نصية، واحدة لكل قيمة"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} مخصص لحزم MSI: لا تتم إزالة MSIX بواسطة msiexec"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} لم يعد موجوداً. هل تريد إزالة [file.{2}]؟"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} أطول من 240 حرفاً"
+
+msgid "{} is new. Add it?"
+msgstr "{1} جديد. هل تريد إضافته؟"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} ليس GUID بتنسيق السجل"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} ليس رمزاً يستخدمه rubrapack هذا{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "طول {1} من {2} إلى {3} حرفًا"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "يجب أن يكون {1} على شكل \"file:<ID>\" يسمّي [file.*] في هذه الحزمة"
+
+msgid "{} must be a GUID"
+msgstr "يجب أن يكون {1} معرّف GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "يجب أن يكون {1} معرّف GUID مثل {{12345678-...} (الموجود '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "يجب أن يكون {1} عنوان http:// أو https:// (القيمة '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "يجب أن يكون {1} عنوان https:// أو http:// أو file://، أو مساراً \\\\server\\share (الموجود '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "يجب أن يكون {1} من {2} إلى {3} من الحروف أو الأرقام أو '.' أو '-' ولا يبدأ بـ '.' (الموجود '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "يجب أن يختلف {1} عن upgrade-code (عائلة ترقية واحدة لكل بنية)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "يحتاج {1} إلى إصدار Windows {2} أو أحدث: عيّن [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "يحتاج {1} إلى resources/bin/rubrapack_ca-{2}.dll، وقد بُني rubrapack هذا بدونه"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: المتغير غير معيّن"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}، لم يُفحص TSA (حدد --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}، TSA موثوق"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}، TSA غير موثوق - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} لم يعد موجوداً أو أنه فارغ. هل تريد إزالة [files.{3}] و[dir.{4}]؟"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ مجلد جديد. هل تريد إضافته؟"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' ليس برنامجًا (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' ليس إجراءً قياسيًا يضعه rubrapack"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: الملف '{2}' ليس [file.*] في هذه الحزمة"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: الملف '{2}' ليس برنامجاً (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: الأخطاء: {2}{-3}، التحذيرات: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: الأخطاء: {2}{-3}، التحذيرات: {4}{-5} (مقارنة بـ {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} ملف، {3} بايت\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} ملف، {3} خطأ، 0 تحذير\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: {2} تشخيصاً آخر لم يُعرض\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4073,76 +4076,12 @@ msgid "NewerInstalled"
 msgstr "الإصدار نفسه من [ProductName] أو إصدار أحدث منه مثبت بالفعل."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "لا يمكن تثبيت [ProductName] على هذا الكمبيوتر: يحتاج الإعداد إلى برنامج مساعد لا تسمح سياسة هذا الكمبيوتر بتشغيله. اطلب من المسؤول السماح به."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "لا يمكن لهذه الحزمة ترقية الإصدار الأقدم المثبت من [ProductName]. أزله أولاً، ثم شغّل هذا التثبيت مرة أخرى:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "نسخ ملف"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "إزالة ملف"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "تصحيح ملف"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "إنشاء مجلد"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "إزالة مجلد"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "كتابة قيمة في السجل"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "إزالة قيمة من السجل"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "إزالة مفتاح من السجل"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "إنشاء اختصار"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "إزالة اختصار"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "تثبيت خدمة"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "التحكم في خدمة"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "كتابة قيمة INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "تعيين متغير بيئة"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "تسجيل خط"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "إلغاء تسجيل خط"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "تشغيل إجراء"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 8\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialogy {6}{7}\n  1 název, výrobce, verze, architektura         2 instalační složka, pro koho\n  3 dialogy, licence, jazyky                    4 volitelné části\n  5 zástupci                                    6 soubory: podle složky programu\n  7 libovolný klíč                              v zobrazit   l lint   s uložit   q konec\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nZprávy s tímto kódem (* zastupuje název nebo hodnotu):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nVýsledky jdou na stdout, diagnostika na stderr.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nCo udělat: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} už neexistuje, ale otevírá ho zástupce: nejprve změňte zástupce (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  je tam souborů: {1}, složek: {2}\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialogy {6}{7}\n  1 název, výrobce, verze, architektura         2 instalační složka, pro koho\n  3 dialogy, licence, jazyky                    4 volitelné části\n  5 zástupci                                    6 soubory: podle složky programu\n  7 libovolný klíč                              v zobrazit   l lint   s uložit   q konec\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s nebo q\n"
@@ -90,6 +84,12 @@ msgstr "  příliš dlouhé; znovu, prosím\n"
 msgid "  y or n\n"
 msgstr "  y nebo n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  je tam souborů: {1}, složek: {2}\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} už neexistuje, ale otevírá ho zástupce: nejprve změňte zástupce (5)\n"
+
 msgid " (changed)"
 msgstr " (změněno)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) je {2}: může začínat cestu nebo zastupovat hodnotu, kterou do
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) není složka, od které může začínat cesta (ID dir, nebo ProgramFiles, LOCALAPPDATA, ProgramData ... - viz Paths v příručce){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  struktura:    {2}\n  otisk:        {3}\n  podpis:       {4}\n  řetěz:        {5}{6}{7}\n  odvolání:     nekontrolováno\n  časové razítko: {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: proměnná není nastavena"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' není ovládací prvek tohoto dialogu"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' není v {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': text licence potřebuje anglický název písma, a proto se zobrazí ve vlastním písmu jazyka; zapište anglický název (například \"Malgun Gothic\"), aby se toto písmo použilo i tam"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' musí být složka"
-
-msgid "{} component, but the package platform is {}"
-msgstr "součást {1}, ale platforma balíčku je {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} nepatří ke kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} nepatří ke kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} obsahuje LANGID (1..65535), například 1041"
-
-msgid "{} holds strings"
-msgstr "{1} obsahuje řetězce"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} má délku {2} až {3} znaků"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} je seznam textů \"Klíč=Hodnota\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} je seznam textů, například [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} je název písma o 1 až 31 znacích, například \"Segoe UI\" (zadáno {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} je podmínka MSI s uzavřenými uvozovkami a vyváženými závorkami"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} je pole řetězců, jeden na hodnotu"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} je pro balíčky MSI: MSIX msiexec neodebere"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} už neexistuje. Odebrat [file.{2}]?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} je delší než 240 znaků"
-
-msgid "{} is new. Add it?"
-msgstr "{1} je nový. Přidat ho?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} není GUID ve formátu registru"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} není kód, který tento rubrapack používá{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} musí být \"file:<ID>\" a jmenovat [file.*] tohoto balíčku"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} musí mít {2} až {3} písmen, číslic, '.' nebo '-' a nesmí začínat '.' (zadáno '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} musí být GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} musí být GUID jako {12345678-...} (zadáno '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} musí být adresa http:// nebo https:// (zadáno '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} musí být adresa https://, http:// nebo file://, nebo cesta \\\\server\\share (zadáno '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} se musí lišit od upgrade-code (jedna rodina upgradů na architekturu)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} vyžaduje sestavení Windows {2} nebo novější: nastavte [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} vyžaduje resources/bin/rubrapack_ca-{2}.dll, bez které byl tento rubrapack sestaven"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA nekontrolováno (zadejte --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA důvěryhodný"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA nedůvěryhodný - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} už neexistuje nebo je prázdná. Odebrat [files.{3}] a [dir.{4}]?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ je nová složka. Přidat ji?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: chyby: {2}{-3}, varování: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: chyby: {2}{-3}, varování: {4}{-5} (oproti {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: souborů: {2}, bajtů: {3}\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: souborů: {2}, chyb: {3}, varování: 0\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: dalších diagnostik nezobrazeno: {2}\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' není program (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' není standardní akce, kterou rubrapack umísťuje"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: soubor '{2}' není [file.*] tohoto balíčku"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: soubor '{2}' není program (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' není uzavřeno (pro text '$(' napište '$$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' je vlastní jazyk balíčku ({2}); zadejte ten text bez přípony"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' způsobí, že Instalační služba systému Windows zapíše vícenásobný řetězec; použijte type = \"multi\" a pole"
+
+msgid "'_' in numbers is not supported"
+msgstr "'_' v číslech není podporováno"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' přijímá nejvýše jeden název příkazu"
+
+msgid "'version' takes no arguments"
+msgstr "'version' nepřijímá argumenty"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' už existuje; zůstává, jak je"
@@ -414,18 +288,6 @@ msgstr "'{1}' neuvádí žádné transformace (souhrnná vlastnost 8): není to 
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' začíná složkou: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' má {4}; nic se nerozbalilo"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': položek: {2}, víc než limit {3} (--limit-entries); nic se nerozbalilo"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' a '{3}' by byly ve Windows stejná cesta; nic se nerozbalilo"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': soubor '{2}' neodpovídá svému MsiFileHash"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': soubor '{2}' nemá součást ani adresář"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': soubor '{2}' má {3} B, tabulka File uvádí {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': soubor '{2}' není v cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': soubor '{2}' má {3} B, tabulka File uvádí {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': jeho externí soubory cabinet nejsou pokryty podpisem (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': časové razítko z {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': transformaci '{2}' nelze číst oproti '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' je vlastní jazyk balíčku ({2}); zadejte ten text bez přípony"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' způsobí, že Instalační služba systému Windows zapíše vícenásobný řetězec; použijte type = \"multi\" a pole"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' má {4}; nic se nerozbalilo"
 
-msgid "'_' in numbers is not supported"
-msgstr "'_' v číslech není podporováno"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': položek: {2}, víc než limit {3} (--limit-entries); nic se nerozbalilo"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' přijímá nejvýše jeden název příkazu"
-
-msgid "'version' takes no arguments"
-msgstr "'version' nepřijímá argumenty"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs je pro .msi"
@@ -549,14 +408,14 @@ msgstr "--key-store je úložiště certifikátů Windows; jinde použijte soubo
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store přijímá kryptografický otisk SHA-1 certifikátu (40 šestnáctkových číslic)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: takový jazyk neexistuje (vestavěné: {2}; jiný potřebuje svůj jazykový balíček, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (nebo RUBRAPACK_LANG) volí jazyk těchto textů: {1}, nebo jazyk s jazykovým balíčkem.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang potřebuje jazyk, například en nebo ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: takový jazyk neexistuje (vestavěné: {2}; jiný potřebuje svůj jazykový balíček, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages potřebuje dialogy: zadejte také --ui"
@@ -579,14 +438,14 @@ msgstr "--previous porovnává dva balíčky .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: kořenové certifikáty operačního systému nelze číst"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target přijímá msi nebo msix (zadáno '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} neodpovídá výstupu '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} není implementován (msi nebo msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target přijímá msi nebo msix (zadáno '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots a --proxy patří k --timestamp"
@@ -609,14 +468,14 @@ msgstr "--winget potřebuje tabulku [winget]: identifier, installer-url, license
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget potřebuje balíček v jednom souboru: winget stahuje jeden, tedy ne cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D potřebuje NÁZEV=HODNOTA (zadáno '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} je zadáno dvakrát"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' je název systému Windows; pojmenujte proměnnou jinak"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D potřebuje NÁZEV=HODNOTA (zadáno '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i se ptá na každou odpověď; zadejte buď -i, nebo volby"
@@ -792,11 +651,11 @@ msgstr "Podmnožina TOML"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "Soubory UTF-16 big-endian nejsou podporovány; uložte jako UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} se liší od kódu předchozí verze {2}: tento balíček ji nenahrazuje"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode není GUID ve formátu registru"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} se liší od kódu předchozí verze {2}: tento balíček ji nenahrazuje"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Hodnota (text, číslo, true/false, [\"a\", \"b\"]; - odebere klíč)"
@@ -821,30 +680,6 @@ msgstr "Windows neřekl, co je pro '{1}' nainstalováno"
 
 msgid "Windows name"
 msgstr "název Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] potřebuje '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] nemůže být ve slučovacím modulu; má to balíček, který ho slučuje"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] zatím není podporováno (plánováno na {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] nemůže být v MSIX; přidejte msi-only = true a MSIX se sestaví bez něj"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] je v AppData nebo LocalAppData uživatele: balíček dual nainstalovaný pro všechny uživatele jej umístí jen do profilu instalujícího uživatele"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: ID ve slučovacím modulu má nejvýše 35 znaků (přidá se k němu GUID modulu)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] potřebuje ID: napište [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] nepřijímá ID: napište [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml nemá </Types>"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] spouští soubor tohoto balíčku před InstallFinalize, kd
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] spouští jednu věc: run (exe), dll (nainstalovaná DLL) nebo binary (DLL v balíčku); nebo do a undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} je pro jednu akci, ne pro dvojici do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: odložená akce spouštějící nainstalovaný soubor musí být za InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data je pro odloženou, commit nebo rollback akci (okamži
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry je funkce knihovny DLL; run bere args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} je pro jednu akci, ne pro dvojici do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: args pro MSIX musí být prostý text (žádné [...] doplňované při instalaci)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: jeho zdrojem musí být soubor, který jde do balíčku"
 msgid "[define] values must be strings"
 msgstr "Hodnoty [define] musí být řetězce"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] potřebuje '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] vyžaduje image"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] potřebuje 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] potřebuje 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] má ovládacích prvků: {2}; nejvýše 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] potřebuje '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] nemá [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] má ovládacích prvků: {2}; nejvýše 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] je přes jiné dialogy umístěn za sebou samým"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] už je ve složce svého programu; isolate-for je pro sdílen
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] je v profilu uživatele a má component-guid: cestou klíče zůstává soubor, kde pravidla Windows chtějí hodnotu HKCU (ICE38); vynechte component-guid, abyste ji získali"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' není sestavení .NET (chybí hlavička CLI s řádkem Assembly)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: jeho manifest '{2}' musí být ve stejném dir a feature (a 
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: manifest uvádí publicKeyToken \"{2}\", ale token klíče --key je \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: soubor '{2}' není knihovna DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: manifest '{2}' patří jinému sestavení nebo je sám sestavením"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Průzkumník načítá obslužnou rutinu {2} z DLL; [com.{3}] je program"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: ve files chybí '{1}' (spouštěč)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: soubor '{2}' není knihovna DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: soubor '{2}' není knihovna DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] určuje svůj ovladač jednou: driver (jeden [odbc-driver]) nebo driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded je pro MSI; MSIX nemá vlastní uživatelské rozhraní in
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] vyžaduje ui = \"basic\" nebo jinou sadu dialogů v [package] (nebo embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] je v AppData nebo LocalAppData uživatele: balíček dual nainstalovaný pro všechny uživatele jej umístí jen do profilu instalujícího uživatele"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: ID ve slučovacím modulu má nejvýše 35 znaků (přidá se k němu GUID modulu)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] nemůže být v MSIX; přidejte msi-only = true a MSIX se sestaví bez něj"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] potřebuje ID: napište [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] nepřijímá ID: napište [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] nemůže být ve slučovacím modulu; má to balíček, který ho slučuje"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] zatím není podporováno (plánováno na {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] potřebuje '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "escape sekvence \\{1} není skalární hodnota Unicode"
 
@@ -1316,18 +1175,6 @@ msgstr "`lint` balíčku: dialogy, znaková stránka, normalizace textu"
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` balíčku nebo sady MSIX"
-
-msgid "a {} control has no property"
-msgstr "ovládací prvek {1} nemá property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "ovládací prvek {1} nemá text; dejte vedle něj textový prvek"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "ovládací prvek {1} potřebuje [property.{2}] s jednou ze svých hodnot jako výchozí (použije ji tichá instalace)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "balíček {1} nemůže zapisovat do HKLM; použijte HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "výstup .msix potřebuje tabulku [msix-app.ID] se spustitelným souborem"
@@ -1587,6 +1434,18 @@ msgstr "hodnota jdoucí 'with' souborem přebírá funkci toho souboru"
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "verze jsou 3 nebo 4 čísla s tečkami, například 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "ovládací prvek {1} nemá property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "ovládací prvek {1} nemá text; dejte vedle něj textový prvek"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "ovládací prvek {1} potřebuje [property.{2}] s jednou ze svých hodnot jako výchozí (použije ji tichá instalace)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "balíček {1} nemůže zapisovat do HKLM; použijte HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account musí být LocalSystem, LocalService nebo NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "as musí být \"system\" nebo \"user\" (zadáno '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly musí být \"dotnet\" nebo \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "nejvýše {1} jazyků kromě angličtiny"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "nejvýše 100 tabulek [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "nejvýše 50 tabulek [action.*] (tento soubor má {1})"
+
+msgid "at most {} languages besides English"
+msgstr "nejvýše {1} jazyků kromě angličtiny"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color je \"transparent\" nebo \"#RRGGBB\", například \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "zdrojový soubor '{1}' nelze číst"
 msgid "cannot read that folder"
 msgstr "tuto složku nelze číst"
 
-msgid "cannot read the {} file '{}'"
-msgstr "soubor {1} '{2}' nelze číst"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "soubor PIN '{1}' nelze číst"
 
@@ -1776,8 +1632,8 @@ msgstr "soubor hesla '{1}' nelze číst"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "nekomprimovaný soubor '{1}' vedle '{2}' nelze číst"
 
-msgid "cannot write {}"
-msgstr "{1} nelze zapsat"
+msgid "cannot read the {} file '{}'"
+msgstr "soubor {1} '{2}' nelze číst"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' nelze zapsat"
@@ -1793,6 +1649,9 @@ msgstr "soubory nabídky vedle '{1}' nelze zapsat"
 
 msgid "cannot write the resource package of {}"
 msgstr "balíček prostředků {1} nelze zapsat"
+
+msgid "cannot write {}"
+msgstr "{1} nelze zapsat"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities je pole názvů, například [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "zkontrolujte cesty zdroje (relativně k souboru zdroje); pro záměrně 
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "zkontrolujte pravopis (zpráva navrhuje nejbližší název) a klíče tabulky"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class musí být GUID jako {12345678-...} (zadáno '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "třídu {1} již obsluhuje [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "třída {1} je také v [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class musí být GUID jako {12345678-...} (zadáno '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "close-programs nemá s preflight = false účinek"
@@ -1848,14 +1707,14 @@ msgstr "sloupec {1} není platné UTF-8"
 msgid "column {} may not be null"
 msgstr "sloupec {1} nesmí být null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "sloupec {1}: {2} je mimo rozsah sloupce"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "sloupec {1}: jednotek UTF-16: {2}, sloupec pojme {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "sloupec {1}: znaků: {2}, sloupec pojme {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "sloupec {1}: {2} je mimo rozsah sloupce"
 
 msgid "command '{}' is not implemented yet"
 msgstr "příkaz '{1}' zatím není implementován"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true vyžaduje Windows sestavení 19041 nebo nověj�
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files nemá s preflight = false účinek"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "surrogate-host nemá s preflight = false účinek"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files musí být \"ask\", \"keep\" nebo \"delete\" (zadáno '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "funkce {1} zmizela: instalace, které ji měly, přijdou o její obsah"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "funkce '{1}' je svým vlastním předkem"
@@ -2015,6 +1868,9 @@ msgstr "funkce '{1}' není definována"
 
 msgid "feature parent '{}' is not defined"
 msgstr "nadřazená funkce '{1}' není definována"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "funkce {1} zmizela: instalace, které ji měly, přijdou o její obsah"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "soubor '{1}' už spouští službu '{2}'"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent potřebuje parent"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "písma potřebují scope = \"machine\" (toto je {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} potřebuje novější rubrapack (tento čte format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format je celé číslo: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} potřebuje novější rubrapack (tento čte format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "zadejte --pass-env, nebo --pass-file, ne obojí"
@@ -2340,12 +2196,6 @@ msgstr "launcher je název souboru spouštěče PSF ve files, například \"PsfL
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license musí být soubor .txt, .md (zobrazený jako prostý text) nebo .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} řádek {2}: sloupec {3} není v NFC (řádků: {4}{-5}); build --nfc převede názvy složek, souborů a zástupců do NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: znaková stránka {1}, ne 65001: text se nekontroluje jako UTF-8, šířky jen pro ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: žádné problémy\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: viz problémy výše\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} řádek {2}: sloupec {3} není v NFC (řádků: {4}{-5}); build --nfc převede názvy složek, souborů a zástupců do NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "vypíše klíče, kterými může podepisovat token nebo úložiště certifikátů Windows"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "logo '{1}' i jeho varianta .scale-100 jsou obě přítomné: ponechte jedno"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "logo '{1}' v měřítku {2} není soubor PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "logo '{1}' v měřítku {2} má {3}x{4} pixelů; musí mít {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "logo '{1}' v měřítku {2} není soubor PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "logo '{1}' není soubor PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "logo '{1}' má {2}x{3} pixelů; logo typu souboru musí být čtvercové"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "logo '{1}' má {2}x{3} pixelů; musí mít {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "logo '{1}' není soubor PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "logo '{1}' nebylo nalezeno (ani jako varianty .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "nedostatek paměti"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "výstup '{1}': rubrapack zapisuje .msi, .msm, .msix, .msixbundle, .msixupload a instalační .exe řetězu"
 
-msgid "package '{}' {}"
-msgstr "balíček '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "balíček '{1}' nebyl nalezen"
+
+msgid "package '{}' {}"
+msgstr "balíček '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent musí být upgrade-code jiného produktu, ne tohoto balíčku"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true se nikdy nespustí, když upgrade odebírá tuto verzi;
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true odebere složku se vším v ní; nepřijímá 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} je nad verzí {2} tohoto balíčku"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' musí být verze jako 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} je nad verzí {2} tohoto balíčku"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message potřebuje refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "souhrnné informace zatím nelze zobrazit jako IDT"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name musí být v ASCII (souhrnné informace obsahují jen ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host nemá s preflight = false účinek"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols je seznam souborů .pdb, například [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "tabulka {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "tabulka '{1}' je nečitelná"
@@ -2906,6 +2762,9 @@ msgstr "očekává se název tabulky"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "názvy tabulek mají nejvýše dvě části: [kind] nebo [kind.ID]"
+
+msgid "table {} {}"
+msgstr "tabulka {1} {2}"
 
 msgid "tables"
 msgstr "tabulky"
@@ -3306,11 +3165,11 @@ msgstr "types: každý je \".ext\" nebo \"*\" (každý soubor)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: každý je '.' a malá písmena, číslice, '_' nebo '-' (zadáno '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" nechá uživatele zvolit složku dir '{2}', která neexistuje (nastavte [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" potřebuje tabulky [feature.*], ze kterých lze vybírat"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" nechá uživatele zvolit složku dir '{2}', která neexistuje (nastavte [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui musí být none, basic, minimal, installdir nebo features (zadáno '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false je pro on = \"uninstall\" nebo \"both\" (instalace nikdy
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code musí být GUID jako {12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "použití: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "použití: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "použití: rubrapack inspect <file.cab> (bez tabulky či volby)"
 
@@ -3386,6 +3239,12 @@ msgstr "použití: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "použití: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "použití: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "použití: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "v cestě použijte '/'"
@@ -3444,6 +3303,9 @@ msgstr "varování"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "co znamená diagnostický kód, zprávy, které ho nesou, co dělat a kde příručka říká víc"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "tam, kde zásady blokují pomocnou knihovnu DLL rubrapack, se tento balíček nenainstaluje (Instalační služba systému Windows to bez ní nedokáže):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with musí být \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "x + width smí být nejvýše 370 (šířka stránky)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height smí být nejvýše 234 (čára nad tlačítky)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  struktura:    {2}\n  otisk:        {3}\n  podpis:       {4}\n  řetěz:        {5}{6}{7}\n  odvolání:     nekontrolováno\n  časové razítko: {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' není ovládací prvek tohoto dialogu"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' není v {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': text licence potřebuje anglický název písma, a proto se zobrazí ve vlastním písmu jazyka; zapište anglický název (například \"Malgun Gothic\"), aby se toto písmo použilo i tam"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' musí být složka"
+
+msgid "{} component, but the package platform is {}"
+msgstr "součást {1}, ale platforma balíčku je {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} nepatří ke kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} nepatří ke kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} obsahuje LANGID (1..65535), například 1041"
+
+msgid "{} holds strings"
+msgstr "{1} obsahuje řetězce"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} je seznam textů \"Klíč=Hodnota\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} je seznam textů, například [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} je název písma o 1 až 31 znacích, například \"Segoe UI\" (zadáno {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} je podmínka MSI s uzavřenými uvozovkami a vyváženými závorkami"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} je pole řetězců, jeden na hodnotu"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} je pro balíčky MSI: MSIX msiexec neodebere"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} už neexistuje. Odebrat [file.{2}]?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} je delší než 240 znaků"
+
+msgid "{} is new. Add it?"
+msgstr "{1} je nový. Přidat ho?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} není GUID ve formátu registru"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} není kód, který tento rubrapack používá{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} má délku {2} až {3} znaků"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} musí být \"file:<ID>\" a jmenovat [file.*] tohoto balíčku"
+
+msgid "{} must be a GUID"
+msgstr "{1} musí být GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} musí být GUID jako {12345678-...} (zadáno '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} musí být adresa http:// nebo https:// (zadáno '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} musí být adresa https://, http:// nebo file://, nebo cesta \\\\server\\share (zadáno '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} musí mít {2} až {3} písmen, číslic, '.' nebo '-' a nesmí začínat '.' (zadáno '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} se musí lišit od upgrade-code (jedna rodina upgradů na architekturu)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} vyžaduje sestavení Windows {2} nebo novější: nastavte [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} vyžaduje resources/bin/rubrapack_ca-{2}.dll, bez které byl tento rubrapack sestaven"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: proměnná není nastavena"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA nekontrolováno (zadejte --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA důvěryhodný"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA nedůvěryhodný - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} už neexistuje nebo je prázdná. Odebrat [files.{3}] a [dir.{4}]?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ je nová složka. Přidat ji?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' není program (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' není standardní akce, kterou rubrapack umísťuje"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: soubor '{2}' není [file.*] tohoto balíčku"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: soubor '{2}' není program (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: chyby: {2}{-3}, varování: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: chyby: {2}{-3}, varování: {4}{-5} (oproti {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: souborů: {2}, bajtů: {3}\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: souborů: {2}, chyb: {3}, varování: 0\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: dalších diagnostik nezobrazeno: {2}\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "Stejná nebo novější verze [ProductName] je již nainstalována."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] nelze na tento počítač nainstalovat: instalace potřebuje pomocný program, jehož spuštění zásady tohoto počítače nepovolují. Požádejte správce o povolení."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Tento balíček nemůže upgradovat nainstalovanou starší verzi [ProductName]. Nejprve ji odeberte a pak tuto instalaci spusťte znovu:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Kopírovat soubor"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Odebrat soubor"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Opravit soubor"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Vytvořit složku"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Odebrat složku"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Zapsat hodnotu registru"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Odebrat hodnotu registru"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Odebrat klíč registru"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Vytvořit zástupce"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Odebrat zástupce"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Nainstalovat službu"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Řídit službu"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "Zapsat hodnotu INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Nastavit proměnnou prostředí"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Zaregistrovat písmo"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Zrušit registraci písma"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Spustit akci"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

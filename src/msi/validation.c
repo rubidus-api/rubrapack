@@ -196,6 +196,8 @@ static const rule_t rules[] = {
     RN("RpText", "Format", 0, 1),
     // RFC-0034 F9: the volume list's column titles per dialog language, put into UIText by RpUiText.
     R("RpUiText", "Lang", "Identifier"), R("RpUiText", "Key", "Identifier"), R("RpUiText", "Text", "Text"),
+    // The helper's own messages per language (plan 2026-12-01-texts-in-tables M1), read by the helper.
+    R("RpMsg", "Lang", "Identifier"), R("RpMsg", "Id", "Identifier"), R("RpMsg", "Text", "Text"),
 };
 
 static const rp_msi_wcolumn_t validation_cols[] = {

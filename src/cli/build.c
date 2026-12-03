@@ -334,6 +334,42 @@ static int build_bundle(proven_allocator_t heap, const rp_tdoc_t *doc, const cha
     return rc;
 }
 
+// RP1902, once, after everything else: what makes the package stop where a policy blocks the helper
+// DLL (AppLocker, WDAC) - REG_QWORD values, which Windows Installer cannot write, and guarded folders.
+// Every other use of the DLL is left out there (lower.c, gate_helper). Each with its source line.
+static void helper_needed(const rp_ir_t *ir, rp_srcdiags_t *d) {
+    struct { uint32_t line; const proven_u8str_view_t *id; bool dir; } at[64];
+    size_t n = 0, more = 0;
+    for (size_t i = 0; i < ir->registry_count + ir->dir_count; ++i) {
+        bool dir = i >= ir->registry_count;
+        const rp_ir_registry_t *r = dir ? NULL : &ir->registries[i];
+        const rp_ir_dir_t *g = dir ? &ir->dirs[i - ir->registry_count] : NULL;
+        if (dir ? !g->guard : r->type != RP_REG_QWORD || r->remove) continue;
+        if (n == sizeof at / sizeof at[0]) { ++more; continue; }
+        at[n++] = (typeof(at[0])){ dir ? g->pos.line : r->pos.line, dir ? &g->id : &r->id, dir };
+    }
+    if (n == 0) return;
+    for (size_t i = 1; i < n; ++i) {        // in the order of the source
+        for (size_t j = i; j > 0 && at[j - 1].line > at[j].line; --j) {
+            typeof(at[0]) x = at[j]; at[j] = at[j - 1]; at[j - 1] = x;
+        }
+    }
+    char list[900] = "";
+    size_t len = 0;
+    for (size_t i = 0; i < n; ++i) {
+        char one[200];
+        int w = rp_fmt_n(proven_fmt_to(one, sizeof one, at[i].dir ? "{}line {} [dir.{}] guard = true" : "{}line {} [registry.{}] type = \"qword\"",
+                                       proven_arg_cstr("\n    "), proven_arg_u32(at[i].line), proven_arg_cstr_n((const char *)at[i].id->ptr, (int)at[i].id->size)));
+        size_t wl = w > 0 ? strlen(one) : 0;
+        if (wl == 0 || len + wl + 24 >= sizeof list) { ++more; continue; }
+        memcpy(list + len, one, wl + 1);
+        len += wl;
+    }
+    if (more) (void)proven_fmt_to(list + len, sizeof list - len, "\n    ... and {} more", proven_arg_u64(more));
+    rp_srcdiag_add(d, ((rp_pos_t){ 0, 0 }), "RP1902", true,
+                   "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}", proven_arg_cstr(list));
+}
+
 // `build`, or with `lint` set `lint <src.toml>`: the same steps (parse, model, tables, RP20xx/RP21xx)
 // without writing anything (RFC-0006 1). --strict turns warnings into a lint failure.
 // The package goes straight into its output file through a mapping (RFC-0013 R2b): no heap copy
@@ -797,6 +833,7 @@ static int run(int argc, char **argv, bool lint) {
             size_t ncabs = 0;
             err = rp_msi_from_ir(heap, &ir, &bopt, &limits, &msi, &msi_len, &cabs, &ncabs, &d);
             if (err != PROVEN_OK && of.failed) rp_diag_error(RP_DIAG_OUTPUT, "cannot write '{}'", proven_arg_cstr(out));     // said nothing else
+            if (err == PROVEN_OK) helper_needed(&ir, &d);
             rp_ir_free(&ir);
             rp_mem_free(heap, cert);
             rp_cab_signer_free(heap, &signer);

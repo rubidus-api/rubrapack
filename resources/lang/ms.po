@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 2\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialog {6}{7}\n  1 nama, pengilang, versi, seni bina            2 folder pemasangan, dipasang untuk siapa\n  3 dialog, lesen, bahasa                        4 bahagian pilihan\n  5 pintasan                                     6 fail: padankan dengan folder program\n  7 sebarang kunci                               v lihat   l lint   s simpan   q keluar\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nMesej dengan kod ini (* mewakili nama atau nilai):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nHasil dihantar ke stdout, diagnostik ke stderr.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nApa yang perlu dibuat: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} sudah tiada, tetapi ada pintasan yang membukanya: tukar pintasan (5) dahulu\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  {1} fail dan {2} folder di sana\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialog {6}{7}\n  1 nama, pengilang, versi, seni bina            2 folder pemasangan, dipasang untuk siapa\n  3 dialog, lesen, bahasa                        4 bahagian pilihan\n  5 pintasan                                     6 fail: padankan dengan folder program\n  7 sebarang kunci                               v lihat   l lint   s simpan   q keluar\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s atau q\n"
@@ -90,6 +84,12 @@ msgstr "  terlalu panjang; sila ulang\n"
 msgid "  y or n\n"
 msgstr "  y atau n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  {1} fail dan {2} folder di sana\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} sudah tiada, tetapi ada pintasan yang membukanya: tukar pintasan (5) dahulu\n"
+
 msgid " (changed)"
 msgstr " (diubah)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) ialah {2}: ia boleh memulakan laluan, atau menggantikan nilai yan
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) bukan folder permulaan laluan (ID dir, atau ProgramFiles, LOCALAPPDATA, ProgramData ... - lihat Paths dalam manual){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  struktur:     {2}\n  digest:       {3}\n  tandatangan:  {4}\n  rantai:       {5}{6}{7}\n  pembatalan:   tidak disemak\n  cap masa:     {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: pemboleh ubah tidak ditetapkan"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' bukan kawalan dialog ini"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' tiada dalam {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': teks lesen memerlukan nama fon dalam bahasa Inggeris, jadi ia dipaparkan dengan fon bahasa itu sendiri; tulis nama bahasa Inggerisnya (seperti \"Malgun Gothic\") supaya fon ini digunakan di sana juga"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' mestilah folder"
-
-msgid "{} component, but the package platform is {}"
-msgstr "komponen {1}, tetapi platform pakej ialah {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} bukan milik kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} bukan milik kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} mengandungi LANGID (1..65535), seperti 1041"
-
-msgid "{} holds strings"
-msgstr "{1} mengandungi rentetan"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} panjangnya {2} hingga {3} aksara"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} ialah senarai teks \"Kunci=Nilai\""
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} ialah senarai teks, seperti [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} ialah nama fon 1 hingga 31 aksara, seperti \"Segoe UI\" (diterima {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} ialah syarat MSI dengan tanda petik tertutup dan kurungan seimbang"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} ialah tatasusunan rentetan, satu bagi setiap nilai"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} untuk pakej MSI: MSIX tidak dibuang oleh msiexec"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} sudah tiada. Buang [file.{2}]?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} lebih panjang daripada 240 aksara"
-
-msgid "{} is new. Add it?"
-msgstr "{1} baharu. Tambah?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} bukan GUID dalam format pendaftaran"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} bukan kod yang digunakan oleh rubrapack ini{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} mesti \"file:<ID>\" yang menamakan [file.*] dalam pakej ini"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} mesti terdiri daripada {2} hingga {3} huruf, digit, '.' atau '-', tidak bermula dengan '.' (diterima '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} mesti GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} mesti GUID seperti {{12345678-...} (diterima '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} mestilah alamat http:// atau https:// (diterima '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} mesti alamat https://, http:// atau file://, atau laluan \\\\server\\share (diterima '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} mesti berbeza daripada upgrade-code (satu keluarga naik taraf bagi setiap seni bina)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} memerlukan Windows build {2} atau lebih baharu: tetapkan [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} memerlukan resources/bin/rubrapack_ca-{2}.dll, yang tidak disertakan semasa rubrapack ini dibina"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA tidak disemak (berikan --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA dipercayai"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA tidak dipercayai - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} sudah tiada atau kosong. Buang [files.{3}] dan [dir.{4}]?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ ialah folder baharu. Tambah?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: {2} ralat{-3}, {4} amaran{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: {2} ralat{-3}, {4} amaran{-5} (berbanding {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} fail, {3} bait\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} fail, {3} ralat, 0 amaran\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: {2} lagi diagnostik tidak dipaparkan\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' bukan program (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' bukan tindakan standard yang diletakkan oleh rubrapack"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: fail '{2}' bukan [file.*] dalam pakej ini"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: fail '{2}' bukan program (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' tidak ditutup (tulis '$$(' untuk teks '$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' ialah bahasa pakej itu sendiri ({2}); berikan teks itu tanpa akhiran"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' menyebabkan Windows Installer menulis multi-string; gunakan type = \"multi\" dan tatasusunan"
+
+msgid "'_' in numbers is not supported"
+msgstr "'_' dalam nombor tidak disokong"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' menerima paling banyak satu nama arahan"
+
+msgid "'version' takes no arguments"
+msgstr "'version' tidak menerima argumen"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' sudah wujud; dibiarkan seperti sedia ada"
@@ -414,18 +288,6 @@ msgstr "'{1}' tidak menamakan transform (sifat ringkasan 8): bukan tampalan"
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' bermula dengan folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' mempunyai {4}; tiada apa yang diekstrak"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} entri, melebihi had {3} (--limit-entries); tiada apa yang diekstrak"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' dan '{3}' akan menjadi laluan yang sama pada Windows; tiada apa yang diekstrak"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': fail '{2}' tidak sepadan dengan MsiFileHash-nya"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': fail '{2}' tiada komponen atau direktori"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': fail '{2}' bersaiz {3} bait, jadual File menyatakan {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': fail '{2}' tiada dalam cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': fail '{2}' bersaiz {3} bait, jadual File menyatakan {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': cabinet luarannya tidak diliputi tandatangan (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': cap masa daripada {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': transform '{2}' tidak dapat dibaca berbanding '{3}': {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' ialah bahasa pakej itu sendiri ({2}); berikan teks itu tanpa akhiran"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' menyebabkan Windows Installer menulis multi-string; gunakan type = \"multi\" dan tatasusunan"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' mempunyai {4}; tiada apa yang diekstrak"
 
-msgid "'_' in numbers is not supported"
-msgstr "'_' dalam nombor tidak disokong"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} entri, melebihi had {3} (--limit-entries); tiada apa yang diekstrak"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' menerima paling banyak satu nama arahan"
-
-msgid "'version' takes no arguments"
-msgstr "'version' tidak menerima argumen"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs untuk .msi"
@@ -549,14 +408,14 @@ msgstr "--key-store ialah stor sijil Windows; di tempat lain gunakan fail kunci 
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store menerima cap jari SHA-1 sijil (40 digit heks)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: bahasa itu tiada (terbina dalam: {2}; bahasa lain memerlukan pek bahasanya, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (atau RUBRAPACK_LANG) memilih bahasa teks-teks ini: {1}, atau bahasa yang mempunyai pek bahasa.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang memerlukan bahasa, seperti en atau ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: bahasa itu tiada (terbina dalam: {2}; bahasa lain memerlukan pek bahasanya, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages memerlukan dialog: berikan juga --ui"
@@ -579,14 +438,14 @@ msgstr "--previous membandingkan dua pakej .msi"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: sijil akar sistem pengendalian tidak dapat dibaca"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target menerima msi atau msix (diterima '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} tidak sepadan dengan output '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} belum dilaksanakan (msi atau msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target menerima msi atau msix (diterima '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots dan --proxy digunakan bersama --timestamp"
@@ -609,14 +468,14 @@ msgstr "--winget memerlukan jadual [winget]: identifier, installer-url, license,
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget memerlukan pakej dalam satu fail: winget memuat turun satu, jadi bukan cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D memerlukan NAME=VALUE (diterima '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} diberikan dua kali"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' ialah nama Windows; beri pemboleh ubah nama lain"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D memerlukan NAME=VALUE (diterima '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i bertanya setiap jawapan; berikan sama ada -i atau pilihan-pilihannya"
@@ -792,11 +651,11 @@ msgstr "Subset TOML"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "Fail UTF-16 big-endian tidak disokong; simpan sebagai UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} berbeza daripada {2} versi sebelumnya: pakej ini tidak menggantikannya"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode bukan GUID dalam format pendaftaran"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} berbeza daripada {2} versi sebelumnya: pakej ini tidak menggantikannya"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Nilai (teks, nombor, true/false, [\"a\", \"b\"]; - membuang kunci)"
@@ -821,30 +680,6 @@ msgstr "Windows tidak memberitahu apa yang dipasang untuk '{1}'"
 
 msgid "Windows name"
 msgstr "nama Windows"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] memerlukan '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] tidak boleh masuk ke modul gabungan; pakej yang menggabungkannya yang memilikinya"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] belum disokong (dirancang untuk {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] tidak boleh masuk ke MSIX; tambah msi-only = true untuk membina MSIX tanpanya"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] berada dalam AppData atau LocalAppData pengguna: pakej dual yang dipasang untuk semua pengguna hanya meletakkannya dalam profil pengguna yang memasang"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: ID dalam modul gabungan paling banyak 35 aksara (GUID modul ditambah padanya)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] memerlukan ID: tulis [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] tidak menerima ID: tulis [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml tiada </Types>"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] menjalankan fail pakej ini sebelum InstallFinalize, ketika 
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] menjalankan satu perkara: run (exe), dll (DLL terpasang) atau binary (DLL dalam pakej); atau do dan undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} untuk satu tindakan, bukan untuk pasangan do/undo"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: tindakan tertangguh yang menjalankan fail terpasang mesti selepas InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data untuk tindakan tertangguh, commit atau rollback (yang
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry ialah fungsi DLL; run mengambil args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} untuk satu tindakan, bukan untuk pasangan do/undo"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: args untuk MSIX mesti teks biasa (tiada [...] yang diisi semasa pemasangan)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: sumbernya mesti fail yang masuk ke dalam pakej"
 msgid "[define] values must be strings"
 msgstr "Nilai [define] mesti rentetan"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] memerlukan '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] memerlukan image"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] memerlukan 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] memerlukan 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] mempunyai {2} kawalan; paling banyak 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] memerlukan '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] tiada [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] mempunyai {2} kawalan; paling banyak 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] diletakkan selepas dirinya sendiri melalui dialog lain"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] sudah ada dalam folder programnya; isolate-for untuk DLL diko
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] berada dalam profil pengguna dan mempunyai component-guid: laluan kuncinya kekal fail itu, sedangkan peraturan Windows mahukan nilai HKCU di situ (ICE38); buang component-guid untuk mendapatkannya"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' bukan himpunan .NET (tiada pengepala CLI dengan baris Assembly)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: manifesnya '{2}' mesti dalam dir dan feature yang sama (dan 
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: manifes menamakan publicKeyToken \"{2}\", tetapi token --key ialah \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: fail '{2}' bukan DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: manifes '{2}' milik himpunan lain atau ialah himpunan itu sendiri"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer memuatkan pengendali {2} daripada DLL; [com.{3}] ialah program"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: files tiada '{1}' (pelancar)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: fail '{2}' bukan DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: fail '{2}' bukan DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] menamakan pemacunya sekali: driver (satu [odbc-driver]) atau driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded adalah untuk MSI; MSIX tiada UI pemasang sendiri"
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] memerlukan ui = \"basic\" atau set dialog lain dalam [package] (atau embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] berada dalam AppData atau LocalAppData pengguna: pakej dual yang dipasang untuk semua pengguna hanya meletakkannya dalam profil pengguna yang memasang"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: ID dalam modul gabungan paling banyak 35 aksara (GUID modul ditambah padanya)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] tidak boleh masuk ke MSIX; tambah msi-only = true untuk membina MSIX tanpanya"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] memerlukan ID: tulis [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] tidak menerima ID: tulis [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] tidak boleh masuk ke modul gabungan; pakej yang menggabungkannya yang memilikinya"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] belum disokong (dirancang untuk {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] memerlukan '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "Escape \\{1} bukan nilai skalar Unicode"
 
@@ -1316,18 +1175,6 @@ msgstr "`lint` pakej: dialog, halaman kod, penormalan teks"
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "`lint` pakej atau himpunan MSIX"
-
-msgid "a {} control has no property"
-msgstr "kawalan {1} tiada property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "kawalan {1} tiada teks; letakkan kawalan teks di sebelahnya"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "kawalan {1} memerlukan [property.{2}] dengan salah satu nilainya sebagai lalai (pemasangan senyap menggunakannya)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "pakej {1} tidak boleh menulis HKLM; gunakan HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr "output .msix memerlukan jadual [msix-app.ID] yang menamakan boleh laku"
@@ -1587,6 +1434,18 @@ msgstr "nilai yang pergi 'with' sebuah fail mengambil ciri fail itu"
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "versi ialah 3 atau 4 nombor dengan titik, seperti 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "kawalan {1} tiada property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "kawalan {1} tiada teks; letakkan kawalan teks di sebelahnya"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "kawalan {1} memerlukan [property.{2}] dengan salah satu nilainya sebagai lalai (pemasangan senyap menggunakannya)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "pakej {1} tidak boleh menulis HKLM; gunakan HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account mesti LocalSystem, LocalService atau NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "as mesti \"system\" atau \"user\" (diterima '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly mesti \"dotnet\" atau \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "paling banyak {1} bahasa selain bahasa Inggeris"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "paling banyak 100 jadual [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "paling banyak 50 jadual [action.*] (fail ini mempunyai {1})"
+
+msgid "at most {} languages besides English"
+msgstr "paling banyak {1} bahasa selain bahasa Inggeris"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color ialah \"transparent\" atau \"#RRGGBB\", seperti \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "tidak dapat membaca fail sumber '{1}'"
 msgid "cannot read that folder"
 msgstr "tidak dapat membaca folder itu"
 
-msgid "cannot read the {} file '{}'"
-msgstr "tidak dapat membaca fail {1} '{2}'"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "tidak dapat membaca fail PIN '{1}'"
 
@@ -1776,8 +1632,8 @@ msgstr "tidak dapat membaca fail kata laluan '{1}'"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "tidak dapat membaca fail tidak dimampatkan '{1}' di sebelah '{2}'"
 
-msgid "cannot write {}"
-msgstr "tidak dapat menulis {1}"
+msgid "cannot read the {} file '{}'"
+msgstr "tidak dapat membaca fail {1} '{2}'"
 
 msgid "cannot write '{}'"
 msgstr "tidak dapat menulis '{1}'"
@@ -1793,6 +1649,9 @@ msgstr "tidak dapat menulis fail menu di sebelah '{1}'"
 
 msgid "cannot write the resource package of {}"
 msgstr "tidak dapat menulis pakej sumber {1}"
+
+msgid "cannot write {}"
+msgstr "tidak dapat menulis {1}"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities ialah tatasusunan nama, seperti [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "semak laluan sumber (relatif kepada fail sumber); tetapkan any-arch = tr
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "semak ejaan (mesej mencadangkan nama terdekat) dan kunci jadual"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class mesti GUID seperti {{12345678-...} (diterima '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "kelas {1} sudah disediakan oleh [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "kelas {1} juga ada dalam [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class mesti GUID seperti {{12345678-...} (diterima '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "close-programs tiada kesan dengan preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "lajur {1} bukan UTF-8 yang sah"
 msgid "column {} may not be null"
 msgstr "lajur {1} tidak boleh null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "lajur {1}: {2} di luar julat lajur"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "lajur {1}: {2} unit UTF-16, lajur memuatkan {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "lajur {1}: {2} aksara, lajur memuatkan {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "lajur {1}: {2} di luar julat lajur"
 
 msgid "command '{}' is not implemented yet"
 msgstr "arahan '{1}' belum dilaksanakan"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true memerlukan binaan Windows 19041 atau lebih baha
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files tiada kesan dengan preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "surrogate-host tiada kesan dengan preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files mesti \"ask\", \"keep\" atau \"delete\" (diterima '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "ciri {1} sudah tiada: pemasangan yang memilikinya kehilangan kandungannya"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "ciri '{1}' ialah leluhurnya sendiri"
@@ -2015,6 +1868,9 @@ msgstr "ciri '{1}' tidak ditakrifkan"
 
 msgid "feature parent '{}' is not defined"
 msgstr "ciri induk '{1}' tidak ditakrifkan"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "ciri {1} sudah tiada: pemasangan yang memilikinya kehilangan kandungannya"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "fail '{1}' sudah menjalankan perkhidmatan '{2}'"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent memerlukan parent"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "fon memerlukan scope = \"machine\" (ini {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} memerlukan rubrapack yang lebih baharu (yang ini membaca format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format ialah nombor bulat: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} memerlukan rubrapack yang lebih baharu (yang ini membaca format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "berikan --pass-env atau --pass-file, bukan kedua-duanya"
@@ -2340,12 +2196,6 @@ msgstr "launcher ialah nama fail pelancar PSF dalam files, seperti \"PsfLauncher
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license mesti fail .txt, .md (dipaparkan sebagai teks biasa) atau .rtf"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} baris {2}: lajur {3} tidak dalam NFC ({4} baris{-5}); build --nfc menjadikan nama folder, fail dan pintasan NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: halaman kod {1}, bukan 65001: teks tidak disemak sebagai UTF-8, lebar hanya untuk ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: tiada masalah\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: lihat masalah di atas\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} baris {2}: lajur {3} tidak dalam NFC ({4} baris{-5}); build --nfc menjadikan nama folder, fail dan pintasan NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "senaraikan kunci yang boleh digunakan oleh token atau stor sijil Windows untuk menandatangani"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "logo '{1}' dan varian .scale-100-nya kedua-duanya ada: simpan satu"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "logo '{1}' pada skala {2} bukan fail PNG"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "logo '{1}' pada skala {2} bersaiz {3}x{4} piksel; mesti {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "logo '{1}' pada skala {2} bukan fail PNG"
+msgid "logo '{}' is not a PNG file"
+msgstr "logo '{1}' bukan fail PNG"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "logo '{1}' bersaiz {2}x{3} piksel; logo jenis fail mestilah segi empat sama"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "logo '{1}' bersaiz {2}x{3} piksel; mesti {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "logo '{1}' bukan fail PNG"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "logo '{1}' tidak dijumpai (juga tidak sebagai varian .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "kehabisan memori"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "output '{1}': rubrapack menulis .msi, .msm, .msix, .msixbundle, .msixupload dan setup .exe bagi chain"
 
-msgid "package '{}' {}"
-msgstr "pakej '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "pakej '{1}' tidak dijumpai"
+
+msgid "package '{}' {}"
+msgstr "pakej '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent mesti upgrade-code produk lain, bukan milik pakej ini sendiri"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true tidak pernah berjalan apabila naik taraf membuang versi
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true membuang folder bersama semua kandungannya; ia tidak menerima 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} melebihi versi pakej ini {2}"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' mesti versi seperti 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} melebihi versi pakej ini {2}"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message memerlukan refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "maklumat ringkasan belum boleh dipaparkan sebagai IDT"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name mesti ASCII (maklumat ringkasan hanya memuat ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host tiada kesan dengan preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols ialah senarai fail .pdb, seperti [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "jadual {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "jadual '{1}' tidak boleh dibaca"
@@ -2906,6 +2762,9 @@ msgstr "dijangka nama jadual"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "nama jadual mempunyai paling banyak dua bahagian: [kind] atau [kind.ID]"
+
+msgid "table {} {}"
+msgstr "jadual {1} {2}"
 
 msgid "tables"
 msgstr "jadual"
@@ -3306,11 +3165,11 @@ msgstr "types: setiap satu ialah \".ext\" atau \"*\" (setiap fail)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: setiap satu ialah '.' dan huruf kecil, digit, '_' atau '-' (diterima '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" membenarkan pengguna memilih folder dir '{2}', yang tidak wujud (tetapkan [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" memerlukan jadual [feature.*] untuk dipilih"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" membenarkan pengguna memilih folder dir '{2}', yang tidak wujud (tetapkan [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui mesti none, basic, minimal, installdir atau features (diterima '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false untuk on = \"uninstall\" atau \"both\" (pemasangan tidak
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code mesti GUID seperti {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "penggunaan: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "penggunaan: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "penggunaan: rubrapack inspect <file.cab> (tanpa jadual atau pilihan)"
 
@@ -3386,6 +3239,12 @@ msgstr "penggunaan: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "penggunaan: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "penggunaan: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "penggunaan: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "gunakan '/' dalam laluan"
@@ -3444,6 +3303,9 @@ msgstr "amaran"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "maksud kod diagnostik, mesej yang membawanya, apa yang perlu dibuat dan di mana manual menerangkan lebih lanjut"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "di tempat dasar menyekat DLL pembantu rubrapack, pakej ini tidak dipasang (Windows Installer tidak dapat melakukan perkara berikut tanpanya):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with mesti \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "x + width mesti paling banyak 370 (lebar halaman)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height mesti paling banyak 234 (garisan di atas butang)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  struktur:     {2}\n  digest:       {3}\n  tandatangan:  {4}\n  rantai:       {5}{6}{7}\n  pembatalan:   tidak disemak\n  cap masa:     {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' bukan kawalan dialog ini"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' tiada dalam {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': teks lesen memerlukan nama fon dalam bahasa Inggeris, jadi ia dipaparkan dengan fon bahasa itu sendiri; tulis nama bahasa Inggerisnya (seperti \"Malgun Gothic\") supaya fon ini digunakan di sana juga"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' mestilah folder"
+
+msgid "{} component, but the package platform is {}"
+msgstr "komponen {1}, tetapi platform pakej ialah {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} bukan milik kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} bukan milik kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} mengandungi LANGID (1..65535), seperti 1041"
+
+msgid "{} holds strings"
+msgstr "{1} mengandungi rentetan"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} ialah senarai teks \"Kunci=Nilai\""
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} ialah senarai teks, seperti [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} ialah nama fon 1 hingga 31 aksara, seperti \"Segoe UI\" (diterima {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} ialah syarat MSI dengan tanda petik tertutup dan kurungan seimbang"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} ialah tatasusunan rentetan, satu bagi setiap nilai"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} untuk pakej MSI: MSIX tidak dibuang oleh msiexec"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} sudah tiada. Buang [file.{2}]?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} lebih panjang daripada 240 aksara"
+
+msgid "{} is new. Add it?"
+msgstr "{1} baharu. Tambah?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} bukan GUID dalam format pendaftaran"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} bukan kod yang digunakan oleh rubrapack ini{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} panjangnya {2} hingga {3} aksara"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} mesti \"file:<ID>\" yang menamakan [file.*] dalam pakej ini"
+
+msgid "{} must be a GUID"
+msgstr "{1} mesti GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} mesti GUID seperti {{12345678-...} (diterima '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} mestilah alamat http:// atau https:// (diterima '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} mesti alamat https://, http:// atau file://, atau laluan \\\\server\\share (diterima '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} mesti terdiri daripada {2} hingga {3} huruf, digit, '.' atau '-', tidak bermula dengan '.' (diterima '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} mesti berbeza daripada upgrade-code (satu keluarga naik taraf bagi setiap seni bina)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} memerlukan Windows build {2} atau lebih baharu: tetapkan [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} memerlukan resources/bin/rubrapack_ca-{2}.dll, yang tidak disertakan semasa rubrapack ini dibina"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: pemboleh ubah tidak ditetapkan"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA tidak disemak (berikan --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA dipercayai"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA tidak dipercayai - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} sudah tiada atau kosong. Buang [files.{3}] dan [dir.{4}]?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ ialah folder baharu. Tambah?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' bukan program (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' bukan tindakan standard yang diletakkan oleh rubrapack"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: fail '{2}' bukan [file.*] dalam pakej ini"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: fail '{2}' bukan program (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: {2} ralat{-3}, {4} amaran{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: {2} ralat{-3}, {4} amaran{-5} (berbanding {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} fail, {3} bait\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} fail, {3} ralat, 0 amaran\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: {2} lagi diagnostik tidak dipaparkan\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "Versi [ProductName] yang sama atau lebih baharu sudah dipasang."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] tidak dapat dipasang pada komputer ini: persediaannya memerlukan program pembantu yang tidak dibenarkan berjalan oleh dasar komputer ini. Minta pentadbir anda membenarkannya."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Versi lama [ProductName] yang dipasang tidak boleh dinaik taraf oleh pakej ini. Buang dahulu, kemudian jalankan pemasangan ini semula:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Salin fail"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Buang fail"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Tampal fail"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Cipta folder"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Buang folder"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Tulis nilai pendaftaran"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Buang nilai pendaftaran"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Buang kunci pendaftaran"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Cipta pintasan"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Buang pintasan"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Pasang perkhidmatan"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Kawal perkhidmatan"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "Tulis nilai INI"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Tetapkan pemboleh ubah persekitaran"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Daftar fon"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Batal daftar fon"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Jalankan tindakan"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

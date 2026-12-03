@@ -6,6 +6,18 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.67.0] - 2026-12-03
+
+### Added
+
+- **A package installs, repairs, upgrades and is removed where a company's policy blocks the helper DLL** (it stopped with 1603 or an error box). What the helper does is then left out - the preflight, the details box, Save log, wiping at removal, the cleanup task - and the log says so. An installation that would be unsafe or wrong without it still stops, now with a message of its own in the dialogs' language: `guard = true` and `type = "qword"` (they can be removed). `build` and `lint` warn about these once, at the end, with every such place and its line (`RP1902`). Packages built before this do not change until they are built again.
+
+### Changed
+
+- **The details box and the finished page's box are in English in every language** (they were in the dialogs' language), so that a log reads the same wherever it comes from; the dialogs, the status line and the questions stay in the language chosen. The `Details.*` texts of a language pack are not used any more (a pack that has them still works). Packages are smaller by the labels' 49 languages.
+- **The details box is in Segoe UI in every language**, as its lines are English: on a Korean, Japanese or Chinese page a path's backslashes are backslashes (they could come as currency signs), and a file name in another script still shows in that script's face.
+- **The installer keeps its texts out of the property list.** The helper's messages are rows of a table of their own (`RpMsg`), and with up to eight dialog languages each language's dialog texts are in the actions that put them in place, not a property per language and text (a text longer than 255 characters stays a property). A package with Korean and English dialogs and the questions before files are replaced has about 120 properties instead of about 990, and the list of them that a verbose log prints at its end is that much shorter. What the dialogs and messages say and when they show does not change.
+
 ## [0.66.1] - 2026-12-01
 
 ### Changed

@@ -21,9 +21,6 @@ msgstr ""
 "X-Rubrapack-Font: Segoe UI\n"
 "X-Rubrapack-Group: 7\n"
 
-msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
-msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialogai {6}{7}\n  1 pavadinimas, gamintojas, versija, architektūra  2 diegimo aplankas, kam diegiama\n  3 dialogai, licencija, kalbos                  4 pasirenkamos dalys\n  5 nuorodos                                     6 failai: suderinti su programos aplanku\n  7 bet kuris raktas                             v rodyti   l lint   s įrašyti   q išeiti\n"
-
 msgid "\nMessages with this code (* stands for a name or a value):\n"
 msgstr "\nPranešimai su šiuo kodu (* reiškia pavadinimą arba reikšmę):\n"
 
@@ -33,11 +30,8 @@ msgstr "\nRezultatai siunčiami į stdout, diagnostika į stderr.\n"
 msgid "\nWhat to do: {}.\n"
 msgstr "\nKą daryti: {1}.\n"
 
-msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
-msgstr "  {1} nebėra, bet nuoroda jį atveria: pirmiausia pakeiskite nuorodas (5)\n"
-
-msgid "  {} files and {} folders there\n"
-msgstr "  {1} failai ir {2} aplankai ten\n"
+msgid "\n{}: \"{}\" {}, {}, {}, dialogs {}{}\n  1 name, manufacturer, version, architecture   2 install folder, who it installs for\n  3 dialogs, license, languages                  4 optional parts\n  5 shortcuts                                    6 files: match the program folder\n  7 any key                                      v view   l lint   s save   q quit\n"
+msgstr "\n{1}: \"{2}\" {3}, {4}, {5}, dialogai {6}{7}\n  1 pavadinimas, gamintojas, versija, architektūra  2 diegimo aplankas, kam diegiama\n  3 dialogai, licencija, kalbos                  4 pasirenkamos dalys\n  5 nuorodos                                     6 failai: suderinti su programos aplanku\n  7 bet kuris raktas                             v rodyti   l lint   s įrašyti   q išeiti\n"
 
 msgid "  1-7, v, l, s or q\n"
 msgstr "  1-7, v, l, s arba q\n"
@@ -90,6 +84,12 @@ msgstr "  per ilgas; prašom dar kartą\n"
 msgid "  y or n\n"
 msgstr "  y arba n\n"
 
+msgid "  {} files and {} folders there\n"
+msgstr "  {1} failai ir {2} aplankai ten\n"
+
+msgid "  {} is gone, but a shortcut opens it: change the shortcuts (5) first\n"
+msgstr "  {1} nebėra, bet nuoroda jį atveria: pirmiausia pakeiskite nuorodas (5)\n"
+
 msgid " (changed)"
 msgstr " (pakeista)"
 
@@ -108,149 +108,23 @@ msgstr "$({1}) yra {2}: juo gali prasidėti kelias arba jis gali pakeisti reikš
 msgid "$({}) is not a folder a path can start from (a dir ID, or ProgramFiles, LOCALAPPDATA, ProgramData ... - see the manual's Paths){}"
 msgstr "$({1}) nėra aplankas, nuo kurio gali prasidėti kelias (dir ID arba ProgramFiles, LOCALAPPDATA, ProgramData ... - žr. vadovo skyrių Paths){2}"
 
-msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
-msgstr "{1}\n  struktūra:    {2}\n  santrauka:    {3}\n  parašas:      {4}\n  grandinė:     {5}{6}{7}\n  atšaukimas:   netikrinta\n  laiko žyma:   {8}\n"
-
-msgid "{} {}: the variable is not set"
-msgstr "{1} {2}: kintamasis nenustatytas"
-
-msgid "{} '{}' is not a control of this dialog"
-msgstr "{1} '{2}' nėra šio dialogo valdiklis"
-
-msgid "{} '{}' is not in {}"
-msgstr "{1} '{2}' nėra {3}"
-
-msgid "{} '{}': {}"
-msgstr "{1} '{2}': {3}"
-
-msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
-msgstr "{1} '{2}': licencijos tekstui reikia šrifto pavadinimo anglų kalba, todėl jis rodomas pačios kalbos šriftu; parašykite angliškąjį pavadinimą (pvz., \"Malgun Gothic\"), kad šis šriftas būtų naudojamas ir ten"
-
-msgid "{} = '{}' must be a folder"
-msgstr "{1} = '{2}' turi būti aplankas"
-
-msgid "{} component, but the package platform is {}"
-msgstr "komponentas {1}, bet paketo platforma yra {2}"
-
-msgid "{} does not belong to kind = \"{}\""
-msgstr "{1} nepriklauso kind = \"{2}\""
-
-msgid "{} does not belong to kind = \"firewall\""
-msgstr "{1} nepriklauso kind = \"firewall\""
-
-msgid "{} holds LANGIDs (1..65535), like 1041"
-msgstr "{1} turi LANGID (1..65535), pvz., 1041"
-
-msgid "{} holds strings"
-msgstr "{1} turi eilutes"
-
-msgid "{} is {} to {} characters long"
-msgstr "{1} ilgis yra {2}–{3} simbolių"
-
-msgid "{} is a list of \"Key=Value\" texts"
-msgstr "{1} yra \"Raktas=Reikšmė\" tekstų sąrašas"
-
-msgid "{} is a list of texts, like [\"{}\"]"
-msgstr "{1} yra tekstų sąrašas, pvz., [\"{2}\"]"
-
-msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
-msgstr "{1} yra šrifto pavadinimas iš 1-31 simbolio, pvz., \"Segoe UI\" (gauta {2})"
-
-msgid "{} is an MSI condition with closed quotes and balanced parentheses"
-msgstr "{1} yra MSI sąlyga su uždarytomis kabutėmis ir subalansuotais skliaustais"
-
-msgid "{} is an array of strings, one per value"
-msgstr "{1} yra eilučių masyvas, po vieną kiekvienai reikšmei"
-
-msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
-msgstr "{1} skirtas MSI paketams: MSIX nepašalinamas su msiexec"
-
-msgid "{} is gone. Remove [file.{}]?"
-msgstr "{1} nebėra. Pašalinti [file.{2}]?"
-
-msgid "{} is longer than 240 characters"
-msgstr "{1} yra ilgesnis nei 240 simbolių"
-
-msgid "{} is new. Add it?"
-msgstr "{1} yra naujas. Pridėti?"
-
-msgid "{} is not a GUID in registry format"
-msgstr "{1} nėra GUID registro formatu"
-
-msgid "{} is not a code this rubrapack uses{}{}"
-msgstr "{1} nėra kodas, kurį naudoja šis rubrapack{2}{3}"
-
-msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
-msgstr "{1} turi būti \"file:<ID>\", nurodantis šio paketo [file.*]"
-
-msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
-msgstr "{1} turi būti nuo {2} iki {3} raidžių, skaitmenų, '.' arba '-' ir negali prasidėti '.' (gauta '{4}')"
-
-msgid "{} must be a GUID"
-msgstr "{1} turi būti GUID"
-
-msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "{1} turi būti GUID kaip {{12345678-...} (gauta '{2}')"
-
-msgid "{} must be an http:// or https:// address (got '{}')"
-msgstr "{1} turi būti http:// arba https:// adresas (gauta '{2}')"
-
-msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
-msgstr "{1} turi būti adresas https://, http:// arba file:// arba kelias \\\\server\\share (gauta '{2}')"
-
-msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
-msgstr "{1} turi skirtis nuo upgrade-code (viena naujinimo šeima kiekvienai architektūrai)"
-
-msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
-msgstr "{1} reikia Windows versijos {2} arba naujesnės: nustatykite [msix] min-version = \"10.0.{3}.0\""
-
-msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
-msgstr "{1} reikia resources/bin/rubrapack_ca-{2}.dll, be kurio šis rubrapack buvo sukurtas"
-
-msgid "{}, TSA not-checked (give --tsa-trust)"
-msgstr "{1}, TSA netikrinta (nurodykite --tsa-trust)"
-
-msgid "{}, TSA trusted"
-msgstr "{1}, TSA patikima"
-
-msgid "{}, TSA untrusted - {}"
-msgstr "{1}, TSA nepatikima - {2}"
-
-msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
-msgstr "{1}/{2} nėra arba tuščias. Pašalinti [files.{3}] ir [dir.{4}]?"
-
-msgid "{}/{}/ is a new folder. Add it?"
-msgstr "{1}/{2}/ yra naujas aplankas. Pridėti?"
-
-msgid "{}: {} error{}, {} warning{}\n"
-msgstr "{1}: klaidos: {2}{-3}, įspėjimai: {4}{-5}\n"
-
-msgid "{}: {} error{}, {} warning{} (against {})\n"
-msgstr "{1}: klaidos: {2}{-3}, įspėjimai: {4}{-5} (palyginti su {6})\n"
-
-msgid "{}: {} files, {} bytes\n"
-msgstr "{1}: {2} failai, {3} baitai\n"
-
-msgid "{}: {} files, {} errors, 0 warnings\n"
-msgstr "{1}: {2} failai, {3} klaidos, 0 įspėjimų\n"
-
-msgid "{}: {} more diagnostics not shown\n"
-msgstr "{1}: dar {2} diagnostikos neparodyta\n"
-
-msgid "{}: '{}' is not a program (.exe)"
-msgstr "{1}: '{2}' nėra programa (.exe)"
-
-msgid "{}: '{}' is not a standard action rubrapack places"
-msgstr "{1}: '{2}' nėra standartinis veiksmas, kurį įdeda rubrapack"
-
-msgid "{}: file '{}' is not a [file.*] of this package"
-msgstr "{1}: failas '{2}' nėra šio paketo [file.*]"
-
-msgid "{}: file '{}' is not a program (.exe)"
-msgstr "{1}: failas '{2}' nėra programa (.exe)"
-
 msgid "'$(' is not closed (write '$$(' for the text '$(')"
 msgstr "'$(' neuždarytas (tekstui '$(' rašykite '$$(')"
+
+msgid "'-{}' is the package's own language ({}); give that text without the suffix"
+msgstr "'-{1}' yra paties paketo kalba ({2}); šį tekstą pateikite be priesagos"
+
+msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
+msgstr "'[~]' priverčia Windows Installer įrašyti kelių eilučių reikšmę; naudokite type = \"multi\" ir masyvą"
+
+msgid "'_' in numbers is not supported"
+msgstr "'_' skaičiuose nepalaikomas"
+
+msgid "'help' takes at most one command name"
+msgstr "'help' priima ne daugiau kaip vieną komandos pavadinimą"
+
+msgid "'version' takes no arguments"
+msgstr "'version' nepriima argumentų"
 
 msgid "'{}' already exists; it is left as it is"
 msgstr "'{1}' jau yra; paliekamas toks, koks yra"
@@ -414,18 +288,6 @@ msgstr "'{1}' nenurodo transformacijų (suvestinės savybė 8): nėra pataisa"
 msgid "'{}' starts with a folder: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 msgstr "'{1}' prasideda aplanku: \"$(ProgramFiles)/Example\", \"$(INSTALLDIR)/docs\""
 
-msgid "'{}': {}"
-msgstr "'{1}': {2}"
-
-msgid "'{}': {} '{}' has {}; nothing was extracted"
-msgstr "'{1}': {2} '{3}' turi {4}; niekas neišskleista"
-
-msgid "'{}': {}{}"
-msgstr "'{1}': {2}{3}"
-
-msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
-msgstr "'{1}': {2} įrašai, daugiau nei riba {3} (--limit-entries); niekas neišskleista"
-
 msgid "'{}': '{}' and '{}' would be the same path on Windows; nothing was extracted"
 msgstr "'{1}': '{2}' ir '{3}' sistemoje Windows būtų tas pats kelias; niekas neišskleista"
 
@@ -465,11 +327,11 @@ msgstr "'{1}': failas '{2}' neatitinka savo MsiFileHash"
 msgid "'{}': file '{}' has no component or directory"
 msgstr "'{1}': failas '{2}' neturi komponento arba katalogo"
 
-msgid "'{}': file '{}' is {} bytes, the File table says {}"
-msgstr "'{1}': failas '{2}' yra {3} baitų, lentelė File nurodo {4}"
-
 msgid "'{}': file '{}' is not in cabinet '{}'"
 msgstr "'{1}': failo '{2}' nėra cabinet '{3}'"
+
+msgid "'{}': file '{}' is {} bytes, the File table says {}"
+msgstr "'{1}': failas '{2}' yra {3} baitų, lentelė File nurodo {4}"
 
 msgid "'{}': its external cabinets are not covered by the signature (--allow-unsigned-cabs)"
 msgstr "'{1}': jo išoriniai cabinet nepadengti parašu (--allow-unsigned-cabs)"
@@ -501,20 +363,17 @@ msgstr "'{1}': laiko žyma iš {2}: {3}"
 msgid "'{}': transform '{}' cannot be read against '{}': {}"
 msgstr "'{1}': transformacijos '{2}' negalima perskaityti '{3}' atžvilgiu: {4}"
 
-msgid "'-{}' is the package's own language ({}); give that text without the suffix"
-msgstr "'-{1}' yra paties paketo kalba ({2}); šį tekstą pateikite be priesagos"
+msgid "'{}': {}"
+msgstr "'{1}': {2}"
 
-msgid "'[~]' makes Windows Installer write a multi-string; use type = \"multi\" and an array"
-msgstr "'[~]' priverčia Windows Installer įrašyti kelių eilučių reikšmę; naudokite type = \"multi\" ir masyvą"
+msgid "'{}': {} '{}' has {}; nothing was extracted"
+msgstr "'{1}': {2} '{3}' turi {4}; niekas neišskleista"
 
-msgid "'_' in numbers is not supported"
-msgstr "'_' skaičiuose nepalaikomas"
+msgid "'{}': {} entries, more than the limit {} (--limit-entries); nothing was extracted"
+msgstr "'{1}': {2} įrašai, daugiau nei riba {3} (--limit-entries); niekas neišskleista"
 
-msgid "'help' takes at most one command name"
-msgstr "'help' priima ne daugiau kaip vieną komandos pavadinimą"
-
-msgid "'version' takes no arguments"
-msgstr "'version' nepriima argumentų"
+msgid "'{}': {}{}"
+msgstr "'{1}': {2}{3}"
 
 msgid "--allow-unsigned-cabs is for .msi"
 msgstr "--allow-unsigned-cabs skirtas .msi"
@@ -549,14 +408,14 @@ msgstr "--key-store yra Windows sertifikatų saugykla; kitur naudokite rakto fai
 msgid "--key-store takes the certificate's SHA-1 thumbprint (40 hex digits)"
 msgstr "--key-store priima sertifikato SHA-1 kontrolinį kodą (40 šešioliktainių skaitmenų)"
 
-msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
-msgstr "--lang {1}: tokios kalbos nėra (įtaisytosios: {2}; kitai reikia savo kalbos paketo, {3}.po)"
-
 msgid "--lang (or RUBRAPACK_LANG) chooses the language of these texts: {}, or one with a language pack.\n"
 msgstr "--lang (arba RUBRAPACK_LANG) parenka šių tekstų kalbą: {1} arba kalbą, turinčią kalbos paketą.\n"
 
 msgid "--lang needs a language, such as en or ko"
 msgstr "--lang reikia kalbos, pvz., en arba ko"
+
+msgid "--lang {}: no such language (built in: {}; another needs its language pack, {}.po)"
+msgstr "--lang {1}: tokios kalbos nėra (įtaisytosios: {2}; kitai reikia savo kalbos paketo, {3}.po)"
 
 msgid "--languages needs dialogs: give --ui too"
 msgstr "--languages reikia dialogų: nurodykite ir --ui"
@@ -579,14 +438,14 @@ msgstr "--previous palygina du .msi paketus"
 msgid "--system-roots: the operating system's root certificates cannot be read"
 msgstr "--system-roots: operacinės sistemos šakninių sertifikatų perskaityti negalima"
 
+msgid "--target takes msi or msix (got '{}')"
+msgstr "--target priima msi arba msix (gauta '{1}')"
+
 msgid "--target {} does not match the output '{}'"
 msgstr "--target {1} neatitinka išvesties '{2}'"
 
 msgid "--target {} is not implemented (msi or msix)"
 msgstr "--target {1} neįgyvendintas (msi arba msix)"
-
-msgid "--target takes msi or msix (got '{}')"
-msgstr "--target priima msi arba msix (gauta '{1}')"
 
 msgid "--tsa-trust, --tls-trust, --system-roots and --proxy go with --timestamp"
 msgstr "--tsa-trust, --tls-trust, --system-roots ir --proxy naudojami su --timestamp"
@@ -609,14 +468,14 @@ msgstr "--winget reikia lentelės [winget]: identifier, installer-url, license, 
 msgid "--winget needs the package in one file: winget downloads one, so not cab = \"external\""
 msgstr "--winget reikia paketo viename faile: winget atsisiunčia vieną, todėl ne cab = \"external\""
 
+msgid "-D needs NAME=VALUE (got '{}')"
+msgstr "-D reikia NAME=VALUE (gauta '{1}')"
+
 msgid "-D {} is given twice"
 msgstr "-D {1} nurodytas du kartus"
 
 msgid "-D {}: '{}' is a Windows name; give the variable another name"
 msgstr "-D {1}: '{2}' yra Windows pavadinimas; kintamajam duokite kitą pavadinimą"
-
-msgid "-D needs NAME=VALUE (got '{}')"
-msgstr "-D reikia NAME=VALUE (gauta '{1}')"
 
 msgid "-i asks for every answer; give either -i or the options"
 msgstr "-i klausia kiekvieno atsakymo; nurodykite arba -i, arba parinktis"
@@ -792,11 +651,11 @@ msgstr "TOML poaibis"
 msgid "UTF-16 big-endian files are not supported; save as UTF-8"
 msgstr "UTF-16 big-endian failai nepalaikomi; įrašykite kaip UTF-8"
 
-msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
-msgstr "UpgradeCode {1} skiriasi nuo ankstesnės versijos {2}: šis paketas jos nepakeičia"
-
 msgid "UpgradeCode is not a GUID in registry format"
 msgstr "UpgradeCode nėra GUID registro formatu"
+
+msgid "UpgradeCode {} differs from the previous version's {}: this package does not replace it"
+msgstr "UpgradeCode {1} skiriasi nuo ankstesnės versijos {2}: šis paketas jos nepakeičia"
 
 msgid "Value (text, a number, true/false, [\"a\", \"b\"]; - removes the key)"
 msgstr "Reikšmė (tekstas, skaičius, true/false, [\"a\", \"b\"]; - pašalina raktą)"
@@ -821,30 +680,6 @@ msgstr "Windows nepasakė, kas įdiegta '{1}'"
 
 msgid "Windows name"
 msgstr "Windows pavadinimas"
-
-msgid "[{}{}{}] needs '{}'"
-msgstr "[{1}{2}{3}] reikia '{4}'"
-
-msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
-msgstr "[{1}{2}] negali būti suliejimo modulyje; jį turi modulį suliejantis paketas"
-
-msgid "[{}{}] is not supported yet (planned for {})"
-msgstr "[{1}{2}] dar nepalaikomas (planuojama {3})"
-
-msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
-msgstr "[{1}] negali būti MSIX; pridėkite msi-only = true, kad MSIX būtų sukurtas be jo"
-
-msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
-msgstr "[{1}.{2}] yra naudotojo AppData arba LocalAppData aplanke: visiems naudotojams įdiegtas dual paketas jį padeda tik diegiančio naudotojo profilyje"
-
-msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
-msgstr "[{1}.{2}]: ID suliejimo modulyje turi ne daugiau kaip 35 simbolius (prie jo pridedamas modulio GUID)"
-
-msgid "[{}] needs an ID: write [{}.ID]"
-msgstr "[{1}] reikia ID: rašykite [{2}.ID]"
-
-msgid "[{}] takes no ID: write [{}]"
-msgstr "[{1}] nepriima ID: rašykite [{2}]"
 
 msgid "[Content_Types].xml has no </Types>"
 msgstr "[Content_Types].xml neturi </Types>"
@@ -873,9 +708,6 @@ msgstr "[action.{1}] paleidžia šio paketo failą prieš InstallFinalize, kai p
 msgid "[action.{}] runs one thing: run (an exe), dll (an installed DLL) or binary (a DLL in the package); or do and undo"
 msgstr "[action.{1}] paleidžia vieną dalyką: run (exe), dll (įdiegta DLL) arba binary (DLL pakete); arba do ir undo"
 
-msgid "[action.{}]: {} is for a single action, not a do/undo pair"
-msgstr "[action.{1}]: {2} skirtas vienam veiksmui, ne do/undo porai"
-
 msgid "[action.{}]: a deferred action that runs an installed file must be after InstallFiles (sequence > 4000)"
 msgstr "[action.{1}]: atidėtas veiksmas, paleidžiantis įdiegtą failą, turi būti po InstallFiles (sequence > 4000)"
 
@@ -893,6 +725,9 @@ msgstr "[action.{1}]: data skirtas atidėtam, commit arba rollback veiksmui (nea
 
 msgid "[action.{}]: entry is a DLL's function; run takes args"
 msgstr "[action.{1}]: entry yra DLL funkcija; run ima args"
+
+msgid "[action.{}]: {} is for a single action, not a do/undo pair"
+msgstr "[action.{1}]: {2} skirtas vienam veiksmui, ne do/undo porai"
 
 msgid "[assoc.{}]: args for an MSIX must be plain text (no [...] filled in at install)"
 msgstr "[assoc.{1}]: MSIX args turi būti paprastas tekstas (be [...], užpildomų diegiant)"
@@ -930,9 +765,6 @@ msgstr "[copy.{1}]: jo šaltinis turi būti failas, patenkantis į paketą"
 msgid "[define] values must be strings"
 msgstr "[define] reikšmės turi būti eilutės"
 
-msgid "[dialog-control.{}] needs '{}'"
-msgstr "[dialog-control.{1}] reikia '{2}'"
-
 msgid "[dialog-control.{}] needs 'image'"
 msgstr "[dialog-control.{1}] reikia image"
 
@@ -945,11 +777,14 @@ msgstr "[dialog-control.{1}] reikia 'text'"
 msgid "[dialog-control.{}] needs 'values'"
 msgstr "[dialog-control.{1}] reikia 'values'"
 
-msgid "[dialog.{}] has {} controls; at most 64"
-msgstr "[dialog.{1}] turi {2} valdiklių; ne daugiau kaip 64"
+msgid "[dialog-control.{}] needs '{}'"
+msgstr "[dialog-control.{1}] reikia '{2}'"
 
 msgid "[dialog.{}] has no [dialog-control.*]"
 msgstr "[dialog.{1}] neturi [dialog-control.*]"
+
+msgid "[dialog.{}] has {} controls; at most 64"
+msgstr "[dialog.{1}] turi {2} valdiklių; ne daugiau kaip 64"
 
 msgid "[dialog.{}] is placed after itself through other dialogs"
 msgstr "[dialog.{1}] per kitus dialogus padėtas po savęs paties"
@@ -981,9 +816,6 @@ msgstr "[file.{1}] jau yra savo programos aplanke; isolate-for skirtas bendrai D
 msgid "[file.{}] is in the user's profile and has component-guid: its key path stays the file, where Windows' rules want an HKCU value (ICE38); leave component-guid out to get one"
 msgstr "[file.{1}] yra naudotojo profilyje ir turi component-guid: rakto kelias lieka failas, nors Windows taisyklės ten nori HKCU reikšmės (ICE38); praleiskite component-guid, kad ją gautumėte"
 
-msgid "[file.{}]: {}"
-msgstr "[file.{1}]: {2}"
-
 msgid "[file.{}]: '{}' is not a .NET assembly (no CLI header with an Assembly row)"
 msgstr "[file.{1}]: '{2}' nėra .NET rinkinys (nėra CLI antraštės su Assembly eilute)"
 
@@ -1014,8 +846,14 @@ msgstr "[file.{1}]: jo manifestas '{2}' turi būti tame pačiame dir ir feature 
 msgid "[file.{}]: its manifest names publicKeyToken \"{}\", but the --key's token is \"{}\""
 msgstr "[file.{1}]: manifestas nurodo publicKeyToken \"{2}\", bet --key rakto žetonas yra \"{3}\""
 
+msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
+msgstr "[file.{1}]: surrogate-host: failas '{2}' nėra DLL"
+
 msgid "[file.{}]: the manifest '{}' is another assembly's or an assembly itself"
 msgstr "[file.{1}]: manifestas '{2}' priklauso kitam rinkiniui arba pats yra rinkinys"
+
+msgid "[file.{}]: {}"
+msgstr "[file.{1}]: {2}"
 
 msgid "[handler.{}]: Explorer loads a {} handler from a DLL; [com.{}] is a program"
 msgstr "[handler.{1}]: Explorer įkelia {2} doroklį iš DLL; [com.{3}] yra programa"
@@ -1182,9 +1020,6 @@ msgstr "[msix-psf]: aplanke files nėra '{1}' (paleidiklio)"
 msgid "[odbc-driver.{}]: file '{}' is not a DLL"
 msgstr "[odbc-driver.{1}]: failas '{2}' nėra DLL"
 
-msgid "[file.{}]: surrogate-host: file '{}' is not a DLL"
-msgstr "[file.{1}]: surrogate-host: failas '{2}' nėra DLL"
-
 msgid "[odbc-source.{}] names its driver once: driver (an [odbc-driver]) or driver-name"
 msgstr "[odbc-source.{1}] savo tvarkyklę nurodo vieną kartą: driver (vienas [odbc-driver]) arba driver-name"
 
@@ -1305,6 +1140,30 @@ msgstr "[ui] embedded skirtas MSI; MSIX neturi savo diegimo programos sąsajos"
 msgid "[ui] needs ui = \"basic\" or another dialog set in [package] (or embedded = \"...dll\")"
 msgstr "[ui] reikia ui = \"basic\" arba kito dialogų rinkinio [package] (arba embedded = \"....dll\")"
 
+msgid "[{}.{}] is in the user's AppData or LocalAppData: a dual package installed for all users puts it in the installing user's profile only"
+msgstr "[{1}.{2}] yra naudotojo AppData arba LocalAppData aplanke: visiems naudotojams įdiegtas dual paketas jį padeda tik diegiančio naudotojo profilyje"
+
+msgid "[{}.{}]: an ID in a merge module has at most 35 characters (the module's GUID is added to it)"
+msgstr "[{1}.{2}]: ID suliejimo modulyje turi ne daugiau kaip 35 simbolius (prie jo pridedamas modulio GUID)"
+
+msgid "[{}] cannot go into an MSIX; add msi-only = true to build the MSIX without it"
+msgstr "[{1}] negali būti MSIX; pridėkite msi-only = true, kad MSIX būtų sukurtas be jo"
+
+msgid "[{}] needs an ID: write [{}.ID]"
+msgstr "[{1}] reikia ID: rašykite [{2}.ID]"
+
+msgid "[{}] takes no ID: write [{}]"
+msgstr "[{1}] nepriima ID: rašykite [{2}]"
+
+msgid "[{}{}] cannot go into a merge module; the package that merges it has it"
+msgstr "[{1}{2}] negali būti suliejimo modulyje; jį turi modulį suliejantis paketas"
+
+msgid "[{}{}] is not supported yet (planned for {})"
+msgstr "[{1}{2}] dar nepalaikomas (planuojama {3})"
+
+msgid "[{}{}{}] needs '{}'"
+msgstr "[{1}{2}{3}] reikia '{4}'"
+
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "valdymo seka \\{1} nėra Unicode skaliarinė reikšmė"
 
@@ -1316,18 +1175,6 @@ msgstr "paketo `lint`: dialogai, kodų lentelė, teksto normalizavimas"
 
 msgid "`lint` of an MSIX package or bundle"
 msgstr "MSIX paketo arba rinkinio `lint`"
-
-msgid "a {} control has no property"
-msgstr "valdiklis {1} neturi property"
-
-msgid "a {} control has no text; put a text control beside it"
-msgstr "valdiklis {1} neturi teksto; šalia padėkite teksto valdiklį"
-
-msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
-msgstr "valdikliui {1} reikia [property.{2}] su viena iš jo reikšmių kaip numatytąja (tylusis diegimas ją naudoja)"
-
-msgid "a {} package cannot write HKLM; use HKMU"
-msgstr "{1} paketas negali rašyti į HKLM; naudokite HKMU"
 
 msgid "a .msix output needs an [msix-app.ID] table naming the executable"
 msgstr ".msix išvesčiai reikia lentelės [msix-app.ID], nurodančios vykdomąjį failą"
@@ -1587,6 +1434,18 @@ msgstr "reikšmė, einanti 'with' failu, perima to failo funkciją"
 msgid "a version is 3 or 4 numbers with dots, such as 1.0.0"
 msgstr "versija yra 3 arba 4 skaičiai su taškais, pvz., 1.0.0"
 
+msgid "a {} control has no property"
+msgstr "valdiklis {1} neturi property"
+
+msgid "a {} control has no text; put a text control beside it"
+msgstr "valdiklis {1} neturi teksto; šalia padėkite teksto valdiklį"
+
+msgid "a {} control needs [property.{}] with one of its values as the default (a silent installation uses it)"
+msgstr "valdikliui {1} reikia [property.{2}] su viena iš jo reikšmių kaip numatytąja (tylusis diegimas ją naudoja)"
+
+msgid "a {} package cannot write HKLM; use HKMU"
+msgstr "{1} paketas negali rašyti į HKLM; naudokite HKMU"
+
 msgid "account must be LocalSystem, LocalService or NetworkService"
 msgstr "account turi būti LocalSystem, LocalService arba NetworkService"
 
@@ -1677,14 +1536,14 @@ msgstr "as turi būti \"system\" arba \"user\" (gauta '{1}')"
 msgid "assembly must be \"dotnet\" or \"win32\""
 msgstr "assembly turi būti \"dotnet\" arba \"win32\""
 
-msgid "at most {} languages besides English"
-msgstr "ne daugiau kaip {1} kalbų be anglų"
-
 msgid "at most 100 [msix-app.*] tables"
 msgstr "ne daugiau kaip 100 lentelių [msix-app.*]"
 
 msgid "at most 50 [action.*] tables (this file has {})"
 msgstr "ne daugiau kaip 50 lentelių [action.*] (šiame faile yra {1})"
+
+msgid "at most {} languages besides English"
+msgstr "ne daugiau kaip {1} kalbų be anglų"
 
 msgid "background-color is \"transparent\" or \"#RRGGBB\", like \"#1E3A5F\""
 msgstr "background-color yra \"transparent\" arba \"#RRGGBB\", pvz., \"#1E3A5F\""
@@ -1749,9 +1608,6 @@ msgstr "šaltinio failo '{1}' negalima perskaityti"
 msgid "cannot read that folder"
 msgstr "to aplanko negalima perskaityti"
 
-msgid "cannot read the {} file '{}'"
-msgstr "{1} failo '{2}' negalima perskaityti"
-
 msgid "cannot read the PIN file '{}'"
 msgstr "PIN failo '{1}' negalima perskaityti"
 
@@ -1776,8 +1632,8 @@ msgstr "slaptažodžio failo '{1}' negalima perskaityti"
 msgid "cannot read the uncompressed file '{}' next to '{}'"
 msgstr "nesuglaudinto failo '{1}' šalia '{2}' negalima perskaityti"
 
-msgid "cannot write {}"
-msgstr "{1} negalima įrašyti"
+msgid "cannot read the {} file '{}'"
+msgstr "{1} failo '{2}' negalima perskaityti"
 
 msgid "cannot write '{}'"
 msgstr "'{1}' negalima įrašyti"
@@ -1793,6 +1649,9 @@ msgstr "meniu failų šalia '{1}' negalima įrašyti"
 
 msgid "cannot write the resource package of {}"
 msgstr "{1} išteklių paketo negalima įrašyti"
+
+msgid "cannot write {}"
+msgstr "{1} negalima įrašyti"
 
 msgid "capabilities is an array of names, like [\"internetClient\", \"allowElevation\"]"
 msgstr "capabilities yra pavadinimų masyvas, pvz., [\"internetClient\", \"allowElevation\"]"
@@ -1824,14 +1683,14 @@ msgstr "patikrinkite šaltinio kelius (šaltinio failo atžvilgiu); sąmoningai 
 msgid "check the spelling (the message suggests the nearest name) and the table's keys"
 msgstr "patikrinkite rašybą (pranešimas siūlo artimiausią pavadinimą) ir lentelės raktus"
 
+msgid "class must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "class turi būti GUID kaip {{12345678-...} (gauta '{1}')"
+
 msgid "class {} is already served by [com.{}]"
 msgstr "klasę {1} jau aptarnauja [com.{2}]"
 
 msgid "class {} is also in [msix-extension.{}]"
 msgstr "klasė {1} taip pat yra [msix-extension.{2}]"
-
-msgid "class must be a GUID like {{12345678-...}} (got '{}')"
-msgstr "class turi būti GUID kaip {{12345678-...} (gauta '{1}')"
 
 msgid "close-programs has no effect with preflight = false"
 msgstr "close-programs neturi poveikio su preflight = false"
@@ -1848,14 +1707,14 @@ msgstr "stulpelis {1} nėra tinkamas UTF-8"
 msgid "column {} may not be null"
 msgstr "stulpelis {1} negali būti null"
 
-msgid "column {}: {} is outside the column's range"
-msgstr "stulpelis {1}: {2} yra už stulpelio intervalo ribų"
-
 msgid "column {}: {} UTF-16 units, the column holds {}"
 msgstr "stulpelis {1}: {2} UTF-16 vienetai, stulpelyje telpa {3}"
 
 msgid "column {}: {} characters, the column holds {}"
 msgstr "stulpelis {1}: {2} simboliai, stulpelyje telpa {3}"
+
+msgid "column {}: {} is outside the column's range"
+msgstr "stulpelis {1}: {2} yra už stulpelio intervalo ribų"
 
 msgid "command '{}' is not implemented yet"
 msgstr "komanda '{1}' dar neįgyvendinta"
@@ -1998,14 +1857,8 @@ msgstr "external-location = true reikia Windows 19041 ar naujesnio darinio: nust
 msgid "extra-files has no effect with preflight = false"
 msgstr "extra-files neturi poveikio su preflight = false"
 
-msgid "surrogate-host has no effect with preflight = false"
-msgstr "surrogate-host neturi poveikio su preflight = false"
-
 msgid "extra-files must be \"ask\", \"keep\" or \"delete\" (got '{}')"
 msgstr "extra-files turi būti \"ask\", \"keep\" arba \"delete\" (gauta '{1}')"
-
-msgid "feature {} is gone: installations that had it lose what it held"
-msgstr "funkcijos {1} nebėra: diegimai, kurie ją turėjo, praranda jos turinį"
 
 msgid "feature '{}' is its own ancestor"
 msgstr "funkcija '{1}' yra pati sau protėvis"
@@ -2015,6 +1868,9 @@ msgstr "funkcija '{1}' neapibrėžta"
 
 msgid "feature parent '{}' is not defined"
 msgstr "tėvinė funkcija '{1}' neapibrėžta"
+
+msgid "feature {} is gone: installations that had it lose what it held"
+msgstr "funkcijos {1} nebėra: diegimai, kurie ją turėjo, praranda jos turinį"
 
 msgid "file '{}' already runs service '{}'"
 msgstr "failas '{1}' jau paleidžia paslaugą '{2}'"
@@ -2067,11 +1923,11 @@ msgstr "follow-parent reikia tėvinio"
 msgid "fonts need scope = \"machine\" (this is {})"
 msgstr "šriftams reikia scope = \"machine\" (šis yra {1})"
 
-msgid "format {} needs a newer rubrapack (this one reads format {})"
-msgstr "format {1} reikia naujesnio rubrapack (šis skaito format {2})"
-
 msgid "format is a whole number: format = {}"
 msgstr "format yra sveikasis skaičius: format = {1}"
+
+msgid "format {} needs a newer rubrapack (this one reads format {})"
+msgstr "format {1} reikia naujesnio rubrapack (šis skaito format {2})"
 
 msgid "give --pass-env or --pass-file, not both"
 msgstr "nurodykite --pass-env arba --pass-file, ne abu"
@@ -2340,12 +2196,6 @@ msgstr "launcher yra PSF paleidiklio failo vardas aplanke files, pvz., \"PsfLaun
 msgid "license must be a .txt, .md (shown as plain text) or .rtf file"
 msgstr "license turi būti .txt, .md (rodomas kaip paprastas tekstas) arba .rtf failas"
 
-msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
-msgstr "lint: {1} eilutė {2}: stulpelis {3} nėra NFC ({4} eilutė{-5}); build --nfc paverčia aplankų, failų ir nuorodų pavadinimus NFC"
-
-msgid "lint: {}{}"
-msgstr "lint: {1}{2}"
-
 msgid "lint: code page {}, not 65001: text is not checked as UTF-8, widths only for ASCII"
 msgstr "lint: kodų lentelė {1}, ne 65001: tekstas netikrinamas kaip UTF-8, pločiai tik ASCII"
 
@@ -2355,26 +2205,32 @@ msgstr "lint: problemų nėra\n"
 msgid "lint: see the problems above\n"
 msgstr "lint: žr. problemas aukščiau\n"
 
+msgid "lint: {} row {}: column {} is not in NFC ({} row{}); build --nfc puts folder, file and shortcut names in NFC"
+msgstr "lint: {1} eilutė {2}: stulpelis {3} nėra NFC ({4} eilutė{-5}); build --nfc paverčia aplankų, failų ir nuorodų pavadinimus NFC"
+
+msgid "lint: {}{}"
+msgstr "lint: {1}{2}"
+
 msgid "list the keys a token or the Windows certificate store can sign with"
 msgstr "raktų, kuriais gali pasirašyti žetonas arba Windows sertifikatų saugykla, sąrašas"
 
 msgid "logo '{}' and its .scale-100 variant are both there: keep one"
 msgstr "logotipas '{1}' ir jo .scale-100 variantas abu yra: palikite vieną"
 
+msgid "logo '{}' at scale {} is not a PNG file"
+msgstr "logotipas '{1}' mastelyje {2} nėra PNG failas"
+
 msgid "logo '{}' at scale {} is {}x{} pixels; it must be {}x{}"
 msgstr "logotipas '{1}' mastelyje {2} yra {3}x{4} pikselių; turi būti {5}x{6}"
 
-msgid "logo '{}' at scale {} is not a PNG file"
-msgstr "logotipas '{1}' mastelyje {2} nėra PNG failas"
+msgid "logo '{}' is not a PNG file"
+msgstr "logotipas '{1}' nėra PNG failas"
 
 msgid "logo '{}' is {}x{} pixels; a file type's logo is square"
 msgstr "logotipas '{1}' yra {2}x{3} taškų; failo tipo logotipas turi būti kvadratinis"
 
 msgid "logo '{}' is {}x{} pixels; it must be {}x{}"
 msgstr "logotipas '{1}' yra {2}x{3} pikselių; turi būti {4}x{5}"
-
-msgid "logo '{}' is not a PNG file"
-msgstr "logotipas '{1}' nėra PNG failas"
 
 msgid "logo '{}' not found (nor as .scale-100 ... .scale-400 variants)"
 msgstr "logotipas '{1}' nerastas (net kaip variantai .scale-100 ... .scale-400)"
@@ -2598,11 +2454,11 @@ msgstr "trūksta atminties"
 msgid "output '{}': rubrapack writes .msi, .msm, .msix, .msixbundle, .msixupload and a chain's setup .exe"
 msgstr "išvestis '{1}': rubrapack rašo .msi, .msm, .msix, .msixbundle, .msixupload ir grandinės setup .exe"
 
-msgid "package '{}' {}"
-msgstr "paketas '{1}' {2}"
-
 msgid "package '{}' not found"
 msgstr "paketas '{1}' nerastas"
+
+msgid "package '{}' {}"
+msgstr "paketas '{1}' {2}"
 
 msgid "parent must be another product's upgrade-code, not this package's own"
 msgstr "parent turi būti kito produkto upgrade-code, ne paties šio paketo"
@@ -2721,11 +2577,11 @@ msgstr "recursive = true niekada nevykdomas, kai naujinimas pašalina šią vers
 msgid "recursive = true removes the folder with everything in it; it takes no 'name'"
 msgstr "recursive = true pašalina aplanką su visu turiniu; jis nepriima 'name'"
 
-msgid "refuse-upgrade-below {} is above this package's version {}"
-msgstr "refuse-upgrade-below {1} yra aukštesnė už šio paketo versiją {2}"
-
 msgid "refuse-upgrade-below '{}' must be a version like 1.2.3"
 msgstr "refuse-upgrade-below '{1}' turi būti versija kaip 1.2.3"
+
+msgid "refuse-upgrade-below {} is above this package's version {}"
+msgstr "refuse-upgrade-below {1} yra aukštesnė už šio paketo versiją {2}"
 
 msgid "refuse-upgrade-message needs refuse-upgrade-below"
 msgstr "refuse-upgrade-message reikia refuse-upgrade-below"
@@ -2889,11 +2745,11 @@ msgstr "suvestinės informacijos dar negalima parodyti kaip IDT"
 msgid "summary-name must be ASCII (summary information holds ASCII only)"
 msgstr "summary-name turi būti ASCII (suvestinės informacijoje yra tik ASCII)"
 
+msgid "surrogate-host has no effect with preflight = false"
+msgstr "surrogate-host neturi poveikio su preflight = false"
+
 msgid "symbols is a list of .pdb files, like [\"build/$(ARCH)/app.pdb\"]"
 msgstr "symbols yra .pdb failų sąrašas, pvz., [\"build/$(ARCH)/app.pdb\"]"
-
-msgid "table {} {}"
-msgstr "lentelė {1} {2}"
 
 msgid "table '{}' is unreadable"
 msgstr "lentelė '{1}' neperskaitoma"
@@ -2906,6 +2762,9 @@ msgstr "tikimasi lentelės pavadinimo"
 
 msgid "table names have at most two parts: [kind] or [kind.ID]"
 msgstr "lentelių pavadinimai turi ne daugiau kaip dvi dalis: [kind] arba [kind.ID]"
+
+msgid "table {} {}"
+msgstr "lentelė {1} {2}"
 
 msgid "tables"
 msgstr "lentelės"
@@ -3306,11 +3165,11 @@ msgstr "types: kiekvienas yra \".ext\" arba \"*\" (kiekvienas failas)"
 msgid "types: each is '.' and lower-case letters, digits, '_' or '-' (got '{}')"
 msgstr "types: kiekvienas yra '.' ir mažosios raidės, skaitmenys, '_' arba '-' (gauta '{1}')"
 
-msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
-msgstr "ui = \"{1}\" leidžia naudotojui pasirinkti dir '{2}' aplanką, kurio nėra (nustatykite [ui] install-dir)"
-
 msgid "ui = \"features\" needs [feature.*] tables to choose from"
 msgstr "ui = \"features\" reikia [feature.*] lentelių pasirinkimui"
+
+msgid "ui = \"{}\" lets the user choose the folder of dir '{}', which does not exist (set [ui] install-dir)"
+msgstr "ui = \"{1}\" leidžia naudotojui pasirinkti dir '{2}' aplanką, kurio nėra (nustatykite [ui] install-dir)"
 
 msgid "ui must be none, basic, minimal, installdir or features (got '{}')"
 msgstr "ui turi būti none, basic, minimal, installdir arba features (gauta '{1}')"
@@ -3360,12 +3219,6 @@ msgstr "upgrade = false skirtas on = \"uninstall\" arba \"both\" (diegimas nieka
 msgid "upgrade-code must be a GUID like {{12345678-1234-1234-1234-123456789ABC}}"
 msgstr "upgrade-code turi būti GUID kaip {{12345678-1234-1234-1234-123456789ABC}"
 
-msgid "usage: rubrapack {}"
-msgstr "naudojimas: rubrapack {1}"
-
-msgid "usage: rubrapack {}\n\n{}{}\n"
-msgstr "naudojimas: rubrapack {1}\n\n{2}{3}\n"
-
 msgid "usage: rubrapack inspect <file.cab> (no table or option)"
 msgstr "naudojimas: rubrapack inspect <file.cab> (be lentelės ar parinkties)"
 
@@ -3386,6 +3239,12 @@ msgstr "naudojimas: rubrapack lint <file.msi> [--previous <old.msi>] [--strict]"
 
 msgid "usage: rubrapack lint <file.msix|file.msixbundle> [--strict]"
 msgstr "naudojimas: rubrapack lint <file.msix|file.msixbundle> [--strict]"
+
+msgid "usage: rubrapack {}"
+msgstr "naudojimas: rubrapack {1}"
+
+msgid "usage: rubrapack {}\n\n{}{}\n"
+msgstr "naudojimas: rubrapack {1}\n\n{2}{3}\n"
 
 msgid "use '/' in path"
 msgstr "naudokite '/' kelyje"
@@ -3444,6 +3303,9 @@ msgstr "įspėjimas"
 msgid "what a diagnostic code means, the messages that carry it, what to do and where the manual says more"
 msgstr "ką reiškia diagnostikos kodas, jį nešantys pranešimai, ką daryti ir kur vadove parašyta daugiau"
 
+msgid "where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):{}"
+msgstr "kur strategija blokuoja rubrapack pagalbinį DLL, šis paketas neįdiegiamas („Windows Installer“ be jo negali atlikti šių dalykų):{1}"
+
 msgid "with must be \"file:<ID>\""
 msgstr "with turi būti \"file:<ID>\""
 
@@ -3485,6 +3347,147 @@ msgstr "x + width turi būti ne daugiau kaip 370 (puslapio plotis)"
 
 msgid "y + height must be at most 234 (the line above the buttons)"
 msgstr "y + height turi būti ne daugiau kaip 234 (linija virš mygtukų)"
+
+msgid "{}\n  structure:  {}\n  digest:     {}\n  signature:  {}\n  chain:      {}{}{}\n  revocation: not-checked\n  timestamp:  {}\n"
+msgstr "{1}\n  struktūra:    {2}\n  santrauka:    {3}\n  parašas:      {4}\n  grandinė:     {5}{6}{7}\n  atšaukimas:   netikrinta\n  laiko žyma:   {8}\n"
+
+msgid "{} '{}' is not a control of this dialog"
+msgstr "{1} '{2}' nėra šio dialogo valdiklis"
+
+msgid "{} '{}' is not in {}"
+msgstr "{1} '{2}' nėra {3}"
+
+msgid "{} '{}': the license text needs the face's English name, so it shows in the language's own face; write the English name (like \"Malgun Gothic\") to use this face there too"
+msgstr "{1} '{2}': licencijos tekstui reikia šrifto pavadinimo anglų kalba, todėl jis rodomas pačios kalbos šriftu; parašykite angliškąjį pavadinimą (pvz., \"Malgun Gothic\"), kad šis šriftas būtų naudojamas ir ten"
+
+msgid "{} '{}': {}"
+msgstr "{1} '{2}': {3}"
+
+msgid "{} = '{}' must be a folder"
+msgstr "{1} = '{2}' turi būti aplankas"
+
+msgid "{} component, but the package platform is {}"
+msgstr "komponentas {1}, bet paketo platforma yra {2}"
+
+msgid "{} does not belong to kind = \"firewall\""
+msgstr "{1} nepriklauso kind = \"firewall\""
+
+msgid "{} does not belong to kind = \"{}\""
+msgstr "{1} nepriklauso kind = \"{2}\""
+
+msgid "{} holds LANGIDs (1..65535), like 1041"
+msgstr "{1} turi LANGID (1..65535), pvz., 1041"
+
+msgid "{} holds strings"
+msgstr "{1} turi eilutes"
+
+msgid "{} is a list of \"Key=Value\" texts"
+msgstr "{1} yra \"Raktas=Reikšmė\" tekstų sąrašas"
+
+msgid "{} is a list of texts, like [\"{}\"]"
+msgstr "{1} yra tekstų sąrašas, pvz., [\"{2}\"]"
+
+msgid "{} is a typeface name of 1 to 31 characters, like \"Segoe UI\" (got {})"
+msgstr "{1} yra šrifto pavadinimas iš 1-31 simbolio, pvz., \"Segoe UI\" (gauta {2})"
+
+msgid "{} is an MSI condition with closed quotes and balanced parentheses"
+msgstr "{1} yra MSI sąlyga su uždarytomis kabutėmis ir subalansuotais skliaustais"
+
+msgid "{} is an array of strings, one per value"
+msgstr "{1} yra eilučių masyvas, po vieną kiekvienai reikšmei"
+
+msgid "{} is for MSI packages: an MSIX is not removed by msiexec"
+msgstr "{1} skirtas MSI paketams: MSIX nepašalinamas su msiexec"
+
+msgid "{} is gone. Remove [file.{}]?"
+msgstr "{1} nebėra. Pašalinti [file.{2}]?"
+
+msgid "{} is longer than 240 characters"
+msgstr "{1} yra ilgesnis nei 240 simbolių"
+
+msgid "{} is new. Add it?"
+msgstr "{1} yra naujas. Pridėti?"
+
+msgid "{} is not a GUID in registry format"
+msgstr "{1} nėra GUID registro formatu"
+
+msgid "{} is not a code this rubrapack uses{}{}"
+msgstr "{1} nėra kodas, kurį naudoja šis rubrapack{2}{3}"
+
+msgid "{} is {} to {} characters long"
+msgstr "{1} ilgis yra {2}–{3} simbolių"
+
+msgid "{} must be \"file:<ID>\" naming a [file.*] of this package"
+msgstr "{1} turi būti \"file:<ID>\", nurodantis šio paketo [file.*]"
+
+msgid "{} must be a GUID"
+msgstr "{1} turi būti GUID"
+
+msgid "{} must be a GUID like {{12345678-...}} (got '{}')"
+msgstr "{1} turi būti GUID kaip {{12345678-...} (gauta '{2}')"
+
+msgid "{} must be an http:// or https:// address (got '{}')"
+msgstr "{1} turi būti http:// arba https:// adresas (gauta '{2}')"
+
+msgid "{} must be an https://, http:// or file:// address, or a \\\\server\\share path (got '{}')"
+msgstr "{1} turi būti adresas https://, http:// arba file:// arba kelias \\\\server\\share (gauta '{2}')"
+
+msgid "{} must be {} to {} letters, digits, '.' or '-', not starting with '.' (got '{}')"
+msgstr "{1} turi būti nuo {2} iki {3} raidžių, skaitmenų, '.' arba '-' ir negali prasidėti '.' (gauta '{4}')"
+
+msgid "{} must differ from upgrade-code (one upgrade family per architecture)"
+msgstr "{1} turi skirtis nuo upgrade-code (viena naujinimo šeima kiekvienai architektūrai)"
+
+msgid "{} needs Windows build {} or later: set [msix] min-version = \"10.0.{}.0\""
+msgstr "{1} reikia Windows versijos {2} arba naujesnės: nustatykite [msix] min-version = \"10.0.{3}.0\""
+
+msgid "{} needs resources/bin/rubrapack_ca-{}.dll, which this rubrapack was built without"
+msgstr "{1} reikia resources/bin/rubrapack_ca-{2}.dll, be kurio šis rubrapack buvo sukurtas"
+
+msgid "{} {}: the variable is not set"
+msgstr "{1} {2}: kintamasis nenustatytas"
+
+msgid "{}, TSA not-checked (give --tsa-trust)"
+msgstr "{1}, TSA netikrinta (nurodykite --tsa-trust)"
+
+msgid "{}, TSA trusted"
+msgstr "{1}, TSA patikima"
+
+msgid "{}, TSA untrusted - {}"
+msgstr "{1}, TSA nepatikima - {2}"
+
+msgid "{}/{} is gone or empty. Remove [files.{}] and [dir.{}]?"
+msgstr "{1}/{2} nėra arba tuščias. Pašalinti [files.{3}] ir [dir.{4}]?"
+
+msgid "{}/{}/ is a new folder. Add it?"
+msgstr "{1}/{2}/ yra naujas aplankas. Pridėti?"
+
+msgid "{}: '{}' is not a program (.exe)"
+msgstr "{1}: '{2}' nėra programa (.exe)"
+
+msgid "{}: '{}' is not a standard action rubrapack places"
+msgstr "{1}: '{2}' nėra standartinis veiksmas, kurį įdeda rubrapack"
+
+msgid "{}: file '{}' is not a [file.*] of this package"
+msgstr "{1}: failas '{2}' nėra šio paketo [file.*]"
+
+msgid "{}: file '{}' is not a program (.exe)"
+msgstr "{1}: failas '{2}' nėra programa (.exe)"
+
+msgid "{}: {} error{}, {} warning{}\n"
+msgstr "{1}: klaidos: {2}{-3}, įspėjimai: {4}{-5}\n"
+
+msgid "{}: {} error{}, {} warning{} (against {})\n"
+msgstr "{1}: klaidos: {2}{-3}, įspėjimai: {4}{-5} (palyginti su {6})\n"
+
+msgid "{}: {} files, {} bytes\n"
+msgstr "{1}: {2} failai, {3} baitai\n"
+
+msgid "{}: {} files, {} errors, 0 warnings\n"
+msgstr "{1}: {2} failai, {3} klaidos, 0 įspėjimų\n"
+
+msgid "{}: {} more diagnostics not shown\n"
+msgstr "{1}: dar {2} diagnostikos neparodyta\n"
 
 msgctxt "installer"
 msgid "Back"
@@ -4071,76 +4074,12 @@ msgid "NewerInstalled"
 msgstr "Jau įdiegta ta pati arba naujesnė [ProductName] versija."
 
 msgctxt "installer"
+msgid "DllBlocked"
+msgstr "[ProductName] negalima įdiegti šiame kompiuteryje: diegimui reikia pagalbinės programos, kurios paleisti šio kompiuterio strategija neleidžia. Paprašykite administratoriaus ją leisti."
+
+msgctxt "installer"
 msgid "OlderRefused"
 msgstr "Šis paketas negali naujinti įdiegtos senesnės [ProductName] versijos. Pirmiausia ją pašalinkite, tada vėl paleiskite šį diegimą:"
-
-msgctxt "installer"
-msgid "Details.FileCopy"
-msgstr "Kopijuoti failą"
-
-msgctxt "installer"
-msgid "Details.FileRemove"
-msgstr "Šalinti failą"
-
-msgctxt "installer"
-msgid "Details.FilePatch"
-msgstr "Taisyti failą"
-
-msgctxt "installer"
-msgid "Details.FolderCreate"
-msgstr "Kurti aplanką"
-
-msgctxt "installer"
-msgid "Details.FolderRemove"
-msgstr "Šalinti aplanką"
-
-msgctxt "installer"
-msgid "Details.RegAddValue"
-msgstr "Rašyti registro reikšmę"
-
-msgctxt "installer"
-msgid "Details.RegRemoveValue"
-msgstr "Šalinti registro reikšmę"
-
-msgctxt "installer"
-msgid "Details.RegRemoveKey"
-msgstr "Šalinti registro raktą"
-
-msgctxt "installer"
-msgid "Details.ShortcutCreate"
-msgstr "Kurti nuorodą"
-
-msgctxt "installer"
-msgid "Details.ShortcutRemove"
-msgstr "Šalinti nuorodą"
-
-msgctxt "installer"
-msgid "Details.ServiceInstall"
-msgstr "Diegti paslaugą"
-
-msgctxt "installer"
-msgid "Details.ServiceControl"
-msgstr "Valdyti paslaugą"
-
-msgctxt "installer"
-msgid "Details.IniWriteRemoveValue"
-msgstr "Rašyti INI reikšmę"
-
-msgctxt "installer"
-msgid "Details.UpdateEnvironmentStrings"
-msgstr "Nustatyti aplinkos kintamąjį"
-
-msgctxt "installer"
-msgid "Details.RegisterFont"
-msgstr "Registruoti šriftą"
-
-msgctxt "installer"
-msgid "Details.UnregisterFont"
-msgstr "Išregistruoti šriftą"
-
-msgctxt "installer"
-msgid "Details.CustomActionSchedule"
-msgstr "Vykdyti veiksmą"
 
 msgctxt "installer"
 msgid "Setup.Damaged"

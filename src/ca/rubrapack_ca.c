@@ -15,15 +15,15 @@
 //   RpGuardDirs     immediate, execute sequence, first installation only: every directory named in
 //                   RP_GUARD (';'-separated Directory keys) must not pass through a reparse point,
 //                   and when it already exists it must be owned by SYSTEM, Administrators or
-//                   TrustedInstaller - otherwise the error message RpGuardMsg_<RPLANGUAGE> (or
-//                   RpGuardMsg_en; [1] = the folder) and the installation stops before any file is
+//                   TrustedInstaller - otherwise the error message Guard of RpMsg in RPLANGUAGE
+//                   (or English; [1] = the folder) and the installation stops before any file is
 //                   placed.
 //
 // Saving the log (RFC-0020):
 //   RpSaveLog       DoAction of the Save log button on the last pages: asks where to save (the
 //                   standard Save As window) and copies the log of this run (MsiLogFileLocation)
-//                   there; on failure the message RpLogMsg_<RPLANGUAGE> (or RpLogMsg_en; [1] = the
-//                   file). It never fails the installation.
+//                   there; on failure the message SaveLogFail of RpMsg in RPLANGUAGE (or
+//                   English; [1] = the file). It never fails the installation.
 //
 // [remove] upgrade = false (DECISIONS 2026-10-02):
 //   RpRemovePrepare immediate: nothing when UPGRADINGPRODUCTCODE is set (an upgrade removing this
@@ -87,6 +87,7 @@
 #include "../clean/keypath.h"
 #include "../clean/pfro.h"
 #include "../clean/purge_rule.h"
+#include "rp_actions.h"
 #include "rp_appx.h"
 #include "rp_ask.h"
 #include "rp_browse.h"
@@ -174,6 +175,57 @@ static wchar_t *get_property(MSIHANDLE h, const wchar_t *name) {
     return s;
 }
 
+// Field `f` of a record as a heap string (any length), or NULL.
+static wchar_t *rec_string(MSIHANDLE rec, UINT f) {
+    DWORD n = 0;
+    wchar_t probe[1] = L"";
+    if (MsiRecordGetStringW(rec, f, probe, &n) != ERROR_MORE_DATA && n == 0) {
+        wchar_t *empty = HeapAlloc(GetProcessHeap(), 0, sizeof(wchar_t));
+        if (empty) *empty = 0;
+        return empty;
+    }
+    ++n;
+    wchar_t *s = HeapAlloc(GetProcessHeap(), 0, n * sizeof *s);
+    if (s && MsiRecordGetStringW(rec, f, s, &n) != ERROR_SUCCESS) {
+        HeapFree(GetProcessHeap(), 0, s);
+        s = NULL;
+    }
+    return s;
+}
+
+// The text `id` in language `lang` from the RpMsg table (Lang, Id, Text; the helper's own messages,
+// plan 2026-12-01-texts-in-tables M1): a heap string, empty when there is no such row, NULL when out
+// of memory. An immediate action only (a deferred one has no database).
+static wchar_t *msg_text(MSIHANDLE h, const wchar_t *lang, const wchar_t *id) {
+    MSIHANDLE db = MsiGetActiveDatabase(h), view = 0, rec = 0, arg = MsiCreateRecord(2);
+    wchar_t *text = NULL;
+    if (db && arg && MsiRecordSetStringW(arg, 1, lang) == ERROR_SUCCESS && MsiRecordSetStringW(arg, 2, id) == ERROR_SUCCESS &&
+        MsiDatabaseOpenViewW(db, L"SELECT `Text` FROM `RpMsg` WHERE `Lang` = ? AND `Id` = ?", &view) == ERROR_SUCCESS &&
+        MsiViewExecute(view, arg) == ERROR_SUCCESS && MsiViewFetch(view, &rec) == ERROR_SUCCESS) {
+        text = rec_string(rec, 1);
+        MsiCloseHandle(rec);
+    } else {
+        text = HeapAlloc(GetProcessHeap(), 0, sizeof(wchar_t));
+        if (text) *text = 0;
+    }
+    if (view) MsiCloseHandle(view);
+    if (arg) MsiCloseHandle(arg);
+    if (db) MsiCloseHandle(db);
+    return text;
+}
+
+// msg_text in RPLANGUAGE's language, else in English.
+static wchar_t *msg_chosen(MSIHANDLE h, const wchar_t *id) {
+    wchar_t *lang = get_property(h, L"RPLANGUAGE");
+    wchar_t *msg = lang && lang[0] ? msg_text(h, lang, id) : NULL;
+    if (msg == NULL || msg[0] == 0) {
+        if (msg) HeapFree(GetProcessHeap(), 0, msg);
+        msg = msg_text(h, L"en", id);
+    }
+    if (lang) HeapFree(GetProcessHeap(), 0, lang);
+    return msg;
+}
+
 // Formats into out. A text that does not fit is not cut short (a path cut short is another path):
 // out is then empty and the result -1, so whatever is done with it fails instead.
 static int wfmt(wchar_t *out, size_t cap, const wchar_t *fmt, ...) {
@@ -247,6 +299,14 @@ static const wchar_t *dual_value(MSIHANDLE h, const wchar_t *value, const wchar_
     bool m = all && rp_weq(all, L"1");
     if (all) HeapFree(GetProcessHeap(), 0, all);
     return m ? machine : user;
+}
+
+// RpProbe (immediate, the first action of both sequences, failure ignored): RpDll, which every other
+// action's condition asks for. Where a policy blocks the helper DLL it stays unset and the actions are
+// left out (lower.c, gate_helper). A private property: each sequence asks on its own side.
+__declspec(dllexport) UINT __stdcall RpProbe(MSIHANDLE h) {
+    MsiSetPropertyW(h, L"RpDll", L"1");
+    return ERROR_SUCCESS;
 }
 
 __declspec(dllexport) UINT __stdcall RpQwordPrepare(MSIHANDLE h) {
@@ -514,21 +574,13 @@ __declspec(dllexport) UINT __stdcall RpGuardDirs(MSIHANDLE h) {
         if (len > 3 && path[len - 1] == L'\\') path[len - 1] = 0;
         if (check_dir(h, path, machine) == 0) continue;
         // The message in the chosen language, with [1] = the folder.
-        wchar_t *lang = get_property(h, L"RPLANGUAGE");
-        wchar_t name[64];
-        wfmt(name, 64, L"RpGuardMsg_%ls", lang && lang[0] ? lang : L"en");
-        wchar_t *msg = get_property(h, name);
-        if (msg == NULL || msg[0] == 0) {
-            if (msg) HeapFree(GetProcessHeap(), 0, msg);
-            msg = get_property(h, L"RpGuardMsg_en");
-        }
+        wchar_t *msg = msg_chosen(h, L"Guard");
         MSIHANDLE rec = MsiCreateRecord(1);
         MsiRecordSetStringW(rec, 0, msg ? msg : L"[1]");
         MsiRecordSetStringW(rec, 1, path);
         MsiProcessMessage(h, (INSTALLMESSAGE)(INSTALLMESSAGE_ERROR | MB_OK | MB_ICONWARNING), rec);
         MsiCloseHandle(rec);
         if (msg) HeapFree(GetProcessHeap(), 0, msg);
-        if (lang) HeapFree(GetProcessHeap(), 0, lang);
         rc = ERROR_INSTALL_FAILURE;
     }
     HeapFree(GetProcessHeap(), 0, list);
@@ -591,21 +643,13 @@ __declspec(dllexport) UINT __stdcall RpSaveLog(MSIHANDLE h) {
         if (copy_log(log, file)) {
             log_line(h, L"rubrapack: the log was saved to %ls", file);
         } else {
-            wchar_t *lang = get_property(h, L"RPLANGUAGE");
-            wchar_t name[64];
-            wfmt(name, 64, L"RpLogMsg_%ls", lang && lang[0] ? lang : L"en");
-            wchar_t *msg = get_property(h, name);
-            if (msg == NULL || msg[0] == 0) {
-                if (msg) HeapFree(GetProcessHeap(), 0, msg);
-                msg = get_property(h, L"RpLogMsg_en");
-            }
+            wchar_t *msg = msg_chosen(h, L"SaveLogFail");
             MSIHANDLE rec = MsiCreateRecord(1);
             MsiRecordSetStringW(rec, 0, msg && msg[0] ? msg : L"[1]");
             MsiRecordSetStringW(rec, 1, file);
             MsiProcessMessage(h, (INSTALLMESSAGE)(INSTALLMESSAGE_ERROR | MB_OK | MB_ICONWARNING), rec);
             MsiCloseHandle(rec);
             if (msg) HeapFree(GetProcessHeap(), 0, msg);
-            if (lang) HeapFree(GetProcessHeap(), 0, lang);
         }
     }
     HeapFree(GetProcessHeap(), 0, log);
@@ -1598,7 +1642,7 @@ __declspec(dllexport) UINT __stdcall RpMenuRemove(MSIHANDLE h) {
 //   2. For an installation or an upgrade (never a removal): every package folder that exists is a
 //      folder SYSTEM may delete in, and the installed older versions still have their cached
 //      packages - otherwise the message says what is wrong and to remove the product first.
-// Texts: RpPre<Name>_<language> properties, in the language pre_lang chooses, else in English.
+// Texts: RpMsg rows (Lang, Id, Text), in the language pre_lang chooses, else in English.
 
 #include <restartmanager.h>
 
@@ -1641,20 +1685,15 @@ static void pre_lang(MSIHANDLE h, wchar_t code[16]) {
     if (map) HeapFree(GetProcessHeap(), 0, map);
 }
 
-// Text `id` in pre_lang's language, else in English (RpPre<id>_<code> properties); *rtl (when given):
+// Text `id` in pre_lang's language, else in English (RpMsg rows); *rtl (when given):
 // whether the language of the text found reads right to left (RFC-0031 L12) - both from one choice.
 static wchar_t *pre_text_rtl(MSIHANDLE h, const wchar_t *id, bool *rtl) {
-    wchar_t code[16], name[80];
+    wchar_t code[16];
     pre_lang(h, code);
-    wchar_t *text = NULL;
-    if (code[0]) {
-        wfmt(name, 80, L"RpPre%ls_%ls", id, code);
-        text = get_property(h, name);
-    }
+    wchar_t *text = code[0] ? msg_text(h, code, id) : NULL;
     if (text == NULL || text[0] == 0) {
         if (text) HeapFree(GetProcessHeap(), 0, text);
-        wfmt(name, 80, L"RpPre%ls_en", id);
-        text = get_property(h, name);
+        text = msg_text(h, L"en", id);
         rp_wcpy(code, 16, L"en");
     }
     if (rtl) {
@@ -2413,7 +2452,7 @@ __declspec(dllexport) UINT __stdcall RpPurgeOthers(MSIHANDLE h) {
 // Cancel, in a window of its own; Remove is asked once more (Yes / No). The dialog sets have pages
 // for this (RpMaintenanceDlg, RpRemoveDlg). The
 // choice is what the command line would have said: REINSTALL=ALL REINSTALLMODE=ecmus, or REMOVE=ALL.
-// Texts: the RpPreMaint* properties, as the preflight's.
+// Texts: RpMsg rows, as the preflight's.
 
 #include "rp_script.h"
 
@@ -2779,7 +2818,7 @@ static UINT pre_users(MSIHANDLE h, bool silent, const wchar_t *product) {
 // installed another way. RP_OTHER is "kind|action|ID|what;...": kind m = an MSIX package family
 // registered for the installing user, u = another MSI's upgrade code; action w = ask Yes / No (No
 // stops; without a window it goes on), r = say so and stop. The text is the author's
-// RpPreOther_<ID>_<language> when there is one, else the default of its kind: [1] this product,
+// Other_<ID> of RpMsg in the language when there is one, else the default of its kind: [1] this product,
 // [2] the copy found.
 typedef LONG(WINAPI *packages_fn)(PCWSTR, UINT32 *, PWSTR *, UINT32 *, WCHAR *);
 
@@ -3235,9 +3274,9 @@ static LRESULT det_send(HWND w, UINT m, WPARAM wp, LPARAM lp) {
 // dialog's and, on a Korean Windows, with the backslash drawn as a currency sign (x59). Text and
 // RTF sent across processes do not change it (WM_SETTEXT and EM_REPLACESEL insert RTF literally,
 // observed); EM_SETCHARFORMAT takes a pointer, so the format is written into the dialog's process
-// first (below 2 GiB when the helper is 32-bit and the dialog 64-bit). The face is the dialog
-// language's (RpDetFont_<code>), else Segoe UI, with that language's character set (its LANGID's
-// ANSI code page, RpDetLcid_<code>; none for a Unicode-only language such as Hindi): with the
+// first (below 2 GiB when the helper is 32-bit and the dialog 64-bit). The face is Segoe UI with
+// English's character set in every language since the lines are English (until 0.66.1 the dialog
+// language's face and its LANGID's ANSI code page, which brought what follows): with the
 // default set RichEdit's font binding gives the Chinese or Japanese characters of a line the
 // system's own CJK face (Malgun Gothic on a Korean Windows), and the path after them stays in it,
 // with won signs for backslashes (x59, zh_TW). A letter outside the language's code page (Vietnamese
@@ -3437,13 +3476,12 @@ static bool det_arg(const wchar_t *args, const wchar_t *key, wchar_t *out, size_
 enum { DET_OPS = 17 };
 
 typedef struct {
-    wchar_t *label[DET_OPS];        // each operation's label in the dialog's language (RpDet_<op>_<code>), or NULL
     wchar_t  folder[520], key[520], ini[520];
 } det_state_t;
 
 // The script's operations that have a readable line: the argument that names the thing, and under
-// what it stands (1 the folder, 2 the registry key, 3 the INI file). The label is the package's
-// (RpDet_<op>_<language>, from the language's pack), English here when it has none.
+// what it stands (1 the folder, 2 the registry key, 3 the INI file). The label is
+// English in every language (owner 2026-12-01: the boxes and the log are read and processed in one language).
 typedef struct {
     const wchar_t *op, *arg, *en;
     int            where;
@@ -3491,6 +3529,20 @@ static void det_readable(det_state_t *st, const wchar_t *line, wchar_t *out, siz
     args[an] = 0;
     if (an && args[an - 1] == L')') args[an - 1] = 0;
     if (on == 11 && rp_wstarts(op, L"ActionStart")) {
+        // The heading by the action's name, in English: its Description is in the dialog's language
+        // (the status line's text). An action that is not Windows Installer's keeps what it has.
+        static const struct { const wchar_t *name, *en; } acts[] = {
+#define X(name, en, tmpl) { L## #name, L##en },
+            RP_ACTIONS(X)
+#undef X
+        };
+        if (det_arg(args, L"Name", v, 1024)) {
+            for (size_t i = 0; i < sizeof acts / sizeof acts[0]; ++i) {
+                if (!rp_weq(v, acts[i].name)) continue;
+                wfmt(out, cap, L"%.900ls", acts[i].en);
+                return;
+            }
+        }
         if (det_arg(args, L"Description", v, 1024)) wfmt(out, cap, L"%.900ls", v);
         return;
     }
@@ -3539,7 +3591,7 @@ static void det_readable(det_state_t *st, const wchar_t *line, wchar_t *out, siz
         if (ops[i].where == 1 && ((shown_name[0] && shown_name[1] == L':') || (shown_name[0] == L'\\' && shown_name[1] == L'\\'))) base = L"";    // a whole path already (a rollback)
         size_t bn = rp_wlen(base);
         const wchar_t *sep = bn && shown_name[0] && base[bn - 1] != L'\\' ? (ops[i].where == 3 ? L": " : L"\\") : L"";
-        wfmt(out, cap, L"  %.80ls: %.500ls%ls%.380ls", st->label[i] && st->label[i][0] ? st->label[i] : ops[i].en, base, sep, shown_name);
+        wfmt(out, cap, L"  %.80ls: %.500ls%ls%.380ls", ops[i].en, base, sep, shown_name);
         return;
     }
 }
@@ -3733,7 +3785,7 @@ static void det_log_view(MSIHANDLE h, det_state_t *st, const wchar_t *raw, size_
 }
 
 __declspec(dllexport) UINT __stdcall RpDetails(MSIHANDLE h) {
-    wchar_t *log = get_property(h, L"MsiLogFileLocation"), *lang = get_property(h, L"RPLANGUAGE");
+    wchar_t *log = get_property(h, L"MsiLogFileLocation");
     wchar_t *product = get_property(h, L"ProductName");
     wchar_t evname[80];
     det_event_name(h, evname);
@@ -3743,22 +3795,12 @@ __declspec(dllexport) UINT __stdcall RpDetails(MSIHANDLE h) {
     det_fmt_t fmt = { 0 };
     static det_state_t st;
     memset(&st, 0, sizeof st);
-    for (size_t i = 0; i < DET_OPS; ++i) {
-        wchar_t name[96];
-        st.label[i] = NULL;
-        if (lang && lang[0] && wfmt(name, 96, L"RpDet_%ls_%.15ls", det_ops[i].op, lang) > 0) st.label[i] = get_property(h, name);
-    }
     // The whole log so far as text (raw), and how much of it the box has: both views are made from it.
     size_t cap = 1u << 16, len = 0, shown = 0, bytes_cap = 1u << 16, carry = 0;
     wchar_t *raw = HeapAlloc(GetProcessHeap(), 0, cap * sizeof *raw);
     uint8_t *bytes = HeapAlloc(GetProcessHeap(), 0, bytes_cap + 2);
     bool utf16 = false, first = true, full = false, started = false, seen = false, ended = false;
     DWORD quiet_since = GetTickCount(), born = GetTickCount();
-    wchar_t *face = NULL;                                   // the dialog language's face (RpDetFont_<code>)
-    {
-        wchar_t name[48];
-        if (wfmt(name, 48, L"RpDetFont_%.15ls", lang && lang[0] ? lang : L"en") > 0) face = get_property(h, name);
-    }
     if (log == NULL || log[0] == 0 || raw == NULL || bytes == NULL) goto out;
     for (int i = 0; i < 100 && win.dlg == NULL; ++i) {         // the progress page, up to ten seconds
         EnumWindows(det_top, (LPARAM)&win);
@@ -3774,13 +3816,10 @@ __declspec(dllexport) UINT __stdcall RpDetails(MSIHANDLE h) {
         goto out;
     }
     det_send(win.edit, WM_USER + 53, 0, 16 * 1024 * 1024);      // EM_EXLIMITTEXT: the box takes more than 64 KB
-    {   // the dialog language's face (RpDetFont_<code>): a CJK face draws its own script and the paths
-        wchar_t name[48];
-        wchar_t *lcid = NULL;
-        if (wfmt(name, 48, L"RpDetLcid_%.15ls", lang && lang[0] ? lang : L"en") > 0) lcid = get_property(h, name);
-        det_font_open(&fmt, win.edit, face, lcid ? (LCID)rp_wtou(lcid, 10, NULL) : 0);
-        if (lcid) HeapFree(GetProcessHeap(), 0, lcid);
-    }
+    // The box's lines are English in every language (owner 2026-12-01), so its face is English's too:
+    // Segoe UI with English's character set, the binding off, each other script's run in its own face
+    // (plan 2026-12-01-texts-in-tables; a Korean page's box drew backslashes as won signs).
+    det_font_open(&fmt, win.edit, L"Segoe UI", 1033);
     det_font_apply(&fmt, win.edit);
     while (!ended) {
         // What the log has gained, as text.
@@ -3892,17 +3931,12 @@ __declspec(dllexport) UINT __stdcall RpDetails(MSIHANDLE h) {
     }
 out:
     if (raw && len) det_log_view(h, &st, raw, len, full, L"Nirmala UI");   // the log box's face (ui.c RpLog)
-    if (face) HeapFree(GetProcessHeap(), 0, face);
     det_font_close(&fmt);
     if (f != INVALID_HANDLE_VALUE) CloseHandle(f);
     if (done) CloseHandle(done);
     if (raw) HeapFree(GetProcessHeap(), 0, raw);
     if (bytes) HeapFree(GetProcessHeap(), 0, bytes);
-    for (size_t i = 0; i < DET_OPS; ++i) {
-        if (st.label[i]) HeapFree(GetProcessHeap(), 0, st.label[i]);
-    }
     if (log) HeapFree(GetProcessHeap(), 0, log);
-    if (lang) HeapFree(GetProcessHeap(), 0, lang);
     if (product) HeapFree(GetProcessHeap(), 0, product);
     return ERROR_SUCCESS;
 }
@@ -3957,23 +3991,6 @@ static bool uilang_for(const wchar_t *map, const wchar_t *id, wchar_t out[16]) {
     return false;
 }
 
-// Field `f` of a record as a heap string (any length), or NULL.
-static wchar_t *rec_string(MSIHANDLE rec, UINT f) {
-    DWORD n = 0;
-    wchar_t probe[1] = L"";
-    if (MsiRecordGetStringW(rec, f, probe, &n) != ERROR_MORE_DATA && n == 0) {
-        wchar_t *empty = HeapAlloc(GetProcessHeap(), 0, sizeof(wchar_t));
-        if (empty) *empty = 0;
-        return empty;
-    }
-    ++n;
-    wchar_t *s = HeapAlloc(GetProcessHeap(), 0, n * sizeof *s);
-    if (s && MsiRecordGetStringW(rec, f, s, &n) != ERROR_SUCCESS) {
-        HeapFree(GetProcessHeap(), 0, s);
-        s = NULL;
-    }
-    return s;
-}
 
 // Sets the rows of language `code`; how many there were.
 static size_t lang_rows(MSIHANDLE h, MSIHANDLE db, const wchar_t *code) {
