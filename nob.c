@@ -617,6 +617,27 @@ static int build(const target_t *t) {
     if (gn < 0 || (size_t)gn >= sizeof link - link_len) return 1;
     link_len += (size_t)gn;
 
+    // Windows: the program's icon (src/rubrapack.rc), compiled by the windres beside the compiler
+    // (x86_64-w64-mingw32-gcc -> x86_64-w64-mingw32-windres; RUBRAPACK_WINDRES overrides). Outside
+    // obj/, so the tests that link every obj/*.o do not take it.
+    if (t->kind == KIND_WIN32) {
+        char windres[256], res[192];
+        const char *wr = getenv("RUBRAPACK_WINDRES");
+        if (wr != NULL && wr[0] != '\0') {
+            snprintf(windres, sizeof windres, "%s", wr);
+        } else {
+            const char *dash = strrchr(t->cc, '-');
+            int keep = dash != NULL ? (int)(dash - t->cc) + 1 : 0;
+            snprintf(windres, sizeof windres, "%.*swindres", keep, t->cc);
+        }
+        snprintf(res, sizeof res, "%s/rubrapack-res.o", dir);
+        int rn = snprintf(cmd, sizeof cmd, "%s -I. -O coff src/rubrapack.rc -o %s", windres, res);
+        if (rn < 0 || (size_t)rn >= sizeof cmd || run(cmd) != 0) return 1;
+        int ln = snprintf(link + link_len, sizeof link - link_len, " %s", res);
+        if (ln < 0 || (size_t)ln >= sizeof link - link_len) return 1;
+        link_len += (size_t)ln;
+    }
+
     int n = snprintf(cmd, sizeof cmd, "%s %s%s -o %s", t->cc, opt_flags(t), link, exe);
     if (n < 0 || (size_t)n >= sizeof cmd) return 1;
     size_t len = (size_t)n;

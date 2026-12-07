@@ -1,0 +1,3 @@
+// rubrapack.exe's icon (ops/scripts/make-icon.py draws resources/rubrapack.ico); nob compiles this
+// with windres for a Windows build.
+1 ICON "resources/rubrapack.ico"

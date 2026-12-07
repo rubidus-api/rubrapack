@@ -6,6 +6,12 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.68.0] - 2026-12-07
+
+### Added
+
+- **`rubrapack.exe` has an icon:** a parcel tied with a ribbon, in white on the dark red of the other Rubra programs. The home page shows it beside the name.
+
 ## [0.67.0] - 2026-12-03
 
 ### Added

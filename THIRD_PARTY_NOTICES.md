@@ -25,7 +25,7 @@ SIL Open Font License 1.1, which permits subsetting and redistribution; each sub
 copyright and licence records, and `fonts/README.md` there names the sources. The fonts are not part
 of the program.
 
-The manual's page design and scripts come from scriptor_kit (same author, MIT).
+The manual's page design and scripts are the same author's own work (MIT License).
 
 ## Unicode data
 
