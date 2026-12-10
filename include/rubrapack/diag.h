@@ -55,6 +55,11 @@ void rp_diag_warning_a(const char *code, const char *fmt, const proven_arg_t *ar
 // srcdiag.h) are collected instead of printed; end prints one JSON object on stdout:
 // {"file", "exit", "errors", "warnings", "not_shown", "diagnostics": [{"file", "line", "column",
 // "severity", "code", "message"}]} (line and column are 0 for one about the file as a whole).
+// Writes text that may carry names from a package to stdout (out = 0) or stderr (out = 1), its
+// control characters shown as escapes (rp_text_escape_controls, '\n' and '\t' kept; RFC-0035
+// F3). False when it cannot be written.
+bool rp_diag_write_shown(int out, const char *text, size_t len);
+
 void rp_diag_json_begin(void);
 bool rp_diag_json_on(void);
 void rp_diag_json_add(const char *path, unsigned line, unsigned col, const char *code, bool warning, const char *msg);

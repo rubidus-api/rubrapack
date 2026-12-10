@@ -6,6 +6,24 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.69.0] - 2026-12-11
+
+### Changed
+
+- **Control characters from a package are shown as escapes.** A name or text inside a package that holds an escape or another control character is printed as `\x1b` (or `\u009b`) in messages, in `inspect`'s and `msix`'s listings and in `verify`'s summary, so that it cannot move the cursor, change the terminal's title or write to the clipboard. Exports (`inspect` of a table as IDT, `--summary`, `_ForceCodepage`, `--manifest`) are written as they are.
+- **An MSIX's files together are held to the size limit,** not only one by one, before any of them is unpacked; `extract` reads them under `--limit-bytes`, so a lower limit also lowers the memory it takes. A ZIP entry that claims more than deflate can give from its bytes (over 1032 to 1) is refused before memory is taken for it.
+- **`\u0000` and `\U00000000` in a source's strings are an error** (`RP1100`): a value cannot hold that character, and the rest of the value after it was lost.
+- **The manual's web edition has new addresses:** `https://rubidus-api.github.io/rubrapack/en/manual/` and `.../ko/manual/`, with each language's home page at `.../en/` and `.../ko/` and a page at the root that opens your language. The old addresses still work: they lead to the new ones. Every page has the program's icon in its browser tab.
+- **Timestamps over https: an answer cut off before the server closed TLS properly is refused** (it was taken as whole when it had no length). `Transfer-Encoding` is understood in any case and with spaces after it, a status that is not three digits is not HTTP, and a redirect to `//host/path` or to a relative path goes where it says; a redirect too long to follow is refused (it was cut short).
+
+### Fixed
+
+- **LZX cabinets with a 32 KiB window** decoded wrongly when a match ran past the end of a 32 KiB frame (other tools write such cabinets; rubrapack's own never did).
+- **`extract` on Windows:** folders whose names differ only in case (`Docs` and `docs`) are extracted into one folder; the second stopped with an error.
+- **Signing an MSI whose storage holds more than 4096 streams** works (it was refused).
+- **An MSI is opened without a crash when memory runs out** while it is read.
+- **Faster:** an MSIX of many files opens at once (20,000 files with long names took 16 seconds); an MSI of many tables opens at once (30,000 tables took one and a half seconds); unpacking deflate (MSIX, ZIP, MSZIP cabinets) is about three times as fast and LZX almost twice; a timestamp answer takes memory by its size, not 4 MiB each time.
+
 ## [0.68.0] - 2026-12-07
 
 ### Added

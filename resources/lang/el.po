@@ -1167,6 +1167,9 @@ msgstr "Το [{1}{2}{3}] χρειάζεται '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "Η διαφυγή \\{1} δεν είναι βαθμωτή τιμή Unicode"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "Η διαφυγή \\{1} δίνει U+0000 (μια τιμή δεν μπορεί να το περιέχει)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: αυτό το πακέτο δεν θα αναβάθμιζε καθαρά το προηγούμενο"
 

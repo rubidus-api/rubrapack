@@ -39,26 +39,41 @@ static void put_le(rp_hash_t *h, const uint16_t *name, size_t n) {
 }
 
 // The children of a storage in digest order: UTF-16LE byte order of their names; at the root
-// without the signature streams. Returns false when the directory cannot be read.
-static bool sorted_children(const rp_cfb_t *cfb, uint32_t storage, uint32_t *ids, size_t cap, size_t *count) {
+// without the signature streams. *ids is allocated from the package's allocator (free it with
+// rp_mem_free, also when the call fails). Returns false when the directory cannot be read.
+typedef struct {
+    const rp_cfb_entry_t *e;
+    uint32_t              id;
+} child_t;
+
+static int cmp_child(const void *x, const void *y) {
+    const child_t *a = x, *b = y;
+    int c = cmp_le(a->e, b->e);
+    return c ? c : a->id < b->id ? -1 : a->id > b->id ? 1 : 0;     // names repeat only in a broken file
+}
+
+static bool sorted_children(const rp_cfb_t *cfb, uint32_t storage, uint32_t **ids, size_t *count) {
     size_t n = 0;
-    if (rp_cfb_children(cfb, storage, NULL, 0, &n) != PROVEN_OK || n > cap || rp_cfb_children(cfb, storage, ids, cap, &n) != PROVEN_OK) {
+    *ids = NULL;
+    *count = 0;
+    if (rp_cfb_children(cfb, storage, NULL, 0, &n) != PROVEN_OK) return false;
+    uint32_t *all = rp_mem_alloc(cfb->alloc, n, sizeof *all);
+    child_t *c = rp_mem_alloc(cfb->alloc, n, sizeof *c);
+    *ids = all;
+    if (all == NULL || c == NULL || rp_cfb_children(cfb, storage, all, n, &n) != PROVEN_OK) {
+        rp_mem_free(cfb->alloc, c);
         return false;
     }
     size_t k = 0;
     for (size_t i = 0; i < n; ++i) {
-        const rp_cfb_entry_t *e = &cfb->entries[ids[i]];
+        const rp_cfb_entry_t *e = &cfb->entries[all[i]];
         if (e->type != RP_CFB_STREAM && e->type != RP_CFB_STORAGE) continue;
         if (storage == 0 && e->type == RP_CFB_STREAM && (is_name(e, SIG_NAME, 17) || is_name(e, EX_NAME, 22))) continue;
-        ids[k++] = ids[i];
+        c[k++] = (child_t){ e, all[i] };
     }
-    for (size_t i = 1; i < k; ++i) {
-        for (size_t j = i; j > 0 && cmp_le(&cfb->entries[ids[j - 1]], &cfb->entries[ids[j]]) > 0; --j) {
-            uint32_t t = ids[j];
-            ids[j] = ids[j - 1];
-            ids[j - 1] = t;
-        }
-    }
+    rp_sort(c, k, sizeof *c, cmp_child);
+    for (size_t i = 0; i < k; ++i) all[i] = c[i].id;
+    rp_mem_free(cfb->alloc, c);
     *count = k;
     return true;
 }
@@ -73,17 +88,17 @@ static void put_u32(rp_hash_t *h, uint32_t v) {
 // children (worked out against Windows-signed patches, whose transforms are storages).
 static bool ex_storage(const rp_cfb_t *cfb, uint32_t storage, rp_hash_t *h, int depth) {
     if (depth > 16) return false;
-    uint32_t ids[4096];
+    uint32_t *ids;
     size_t n = 0;
-    if (!sorted_children(cfb, storage, ids, 4096, &n)) return false;
-    for (size_t i = 0; i < n; ++i) {
+    bool ok = sorted_children(cfb, storage, &ids, &n);
+    for (size_t i = 0; ok && i < n; ++i) {
         const rp_cfb_entry_t *e = &cfb->entries[ids[i]];
         put_le(h, e->name, e->name_len);
         if (e->type == RP_CFB_STORAGE) {
             rp_hash_update(h, e->clsid, 16);
             put_u32(h, e->state);
             rp_hash_update(h, e->times, 16);
-            if (!ex_storage(cfb, ids[i], h, depth + 1)) return false;
+            ok = ex_storage(cfb, ids[i], h, depth + 1);
             continue;
         }
         uint8_t size[8];
@@ -91,33 +106,35 @@ static bool ex_storage(const rp_cfb_t *cfb, uint32_t storage, rp_hash_t *h, int 
         rp_hash_update(h, size, 8);
         rp_hash_update(h, e->times, 16);
     }
-    return true;
+    rp_mem_free(cfb->alloc, ids);
+    return ok;
 }
 
 // The contents of one storage: its streams' data and its storages' contents in digest order, then
 // its CLSID.
 static bool content_storage(const rp_cfb_t *cfb, uint32_t storage, rp_hash_t *h, uint8_t **buf, size_t *cap, int depth) {
     if (depth > 16) return false;
-    uint32_t ids[4096];
+    uint32_t *ids;
     size_t n = 0;
-    if (!sorted_children(cfb, storage, ids, 4096, &n)) return false;
-    for (size_t i = 0; i < n; ++i) {
+    bool ok = sorted_children(cfb, storage, &ids, &n);
+    for (size_t i = 0; ok && i < n; ++i) {
         const rp_cfb_entry_t *e = &cfb->entries[ids[i]];
         if (e->type == RP_CFB_STORAGE) {
-            if (!content_storage(cfb, ids[i], h, buf, cap, depth + 1)) return false;
+            ok = content_storage(cfb, ids[i], h, buf, cap, depth + 1);
             continue;
         }
         if (e->size > *cap) {
             rp_mem_free(cfb->alloc, *buf);
             *cap = (size_t)e->size;
             *buf = rp_mem_alloc(cfb->alloc, *cap + 1, 1);
-            if (*buf == NULL) return false;
+            if (*buf == NULL) ok = false;
         }
-        if (rp_cfb_read(cfb, ids[i], *buf, *cap) != PROVEN_OK) return false;
-        rp_hash_update(h, *buf, (size_t)e->size);
+        if (ok && rp_cfb_read(cfb, ids[i], *buf, *cap) != PROVEN_OK) ok = false;
+        if (ok) rp_hash_update(h, *buf, (size_t)e->size);
     }
-    rp_hash_update(h, cfb->entries[storage].clsid, 16);
-    return true;
+    rp_mem_free(cfb->alloc, ids);
+    if (ok) rp_hash_update(h, cfb->entries[storage].clsid, 16);
+    return ok;
 }
 
 bool rp_msi_digest(const rp_cfb_t *cfb, rp_hash_alg_t alg, bool with_ex, uint8_t ex[32], uint8_t *digest, const char **why) {
@@ -186,36 +203,44 @@ static bool has_external_cabs(proven_allocator_t alloc, const rp_cfb_t *cfb) {
 static proven_err_t collect_from(proven_allocator_t alloc, const rp_cfb_t *cfb, uint32_t storage, size_t parent, rp_cfb_stream_t *s,
                                  uint8_t **b, size_t cap, size_t *k, int depth) {
     if (depth > 16) return PROVEN_ERR_INVALID_FORMAT;
-    uint32_t ids[4096];
     size_t n = 0;
-    if (rp_cfb_children(cfb, storage, NULL, 0, &n) != PROVEN_OK || n > 4096 || rp_cfb_children(cfb, storage, ids, 4096, &n) != PROVEN_OK) {
-        return PROVEN_ERR_INVALID_FORMAT;
-    }
-    for (size_t i = 0; i < n; ++i) {
+    if (rp_cfb_children(cfb, storage, NULL, 0, &n) != PROVEN_OK) return PROVEN_ERR_INVALID_FORMAT;
+    uint32_t *ids = rp_mem_alloc(alloc, n, sizeof *ids);
+    if (ids == NULL) return PROVEN_ERR_NOMEM;
+    proven_err_t err = rp_cfb_children(cfb, storage, ids, n, &n) == PROVEN_OK ? PROVEN_OK : PROVEN_ERR_INVALID_FORMAT;
+    for (size_t i = 0; err == PROVEN_OK && i < n; ++i) {
         const rp_cfb_entry_t *e = &cfb->entries[ids[i]];
         if (e->type != RP_CFB_STREAM && e->type != RP_CFB_STORAGE) continue;
-        if (*k >= cap) return PROVEN_ERR_INVALID_FORMAT;
+        if (*k >= cap) {
+            err = PROVEN_ERR_INVALID_FORMAT;
+            break;
+        }
         bool st = e->type == RP_CFB_STORAGE;
         // One block: the contents (a storage: its CLSID), then a copy of the name (the directory
         // goes away with the file).
         size_t body = st ? 16 : (size_t)e->size;
         size_t name_off = (body + 1 + 1) & ~(size_t)1;
         uint8_t *blk = rp_mem_alloc(alloc, name_off + 2 * (size_t)e->name_len + 2, 1);
-        if (blk == NULL) return PROVEN_ERR_NOMEM;
+        if (blk == NULL) {
+            err = PROVEN_ERR_NOMEM;
+            break;
+        }
         b[*k] = blk;
         if (st) memcpy(blk, e->clsid, 16);
-        else if (rp_cfb_read(cfb, ids[i], blk, (size_t)e->size) != PROVEN_OK) return PROVEN_ERR_INVALID_FORMAT;
+        else if (rp_cfb_read(cfb, ids[i], blk, (size_t)e->size) != PROVEN_OK) {
+            rp_mem_free(alloc, blk);            // not counted in *k yet: the caller frees b[0 .. *k)
+            err = PROVEN_ERR_INVALID_FORMAT;
+            break;
+        }
         uint16_t *name = (uint16_t *)(void *)(blk + name_off);
         memcpy(name, e->name, 2 * (size_t)e->name_len);
         size_t me = (*k)++;
         s[me] = (rp_cfb_stream_t){ .name = name, .name_len = e->name_len, .data = st ? NULL : blk, .size = st ? 0 : (size_t)e->size,
                                    .parent = parent, .storage = st, .clsid = st ? blk : NULL };
-        if (st) {
-            proven_err_t err = collect_from(alloc, cfb, ids[i], me + 1, s, b, cap, k, depth + 1);
-            if (err != PROVEN_OK) return err;
-        }
+        if (st) err = collect_from(alloc, cfb, ids[i], me + 1, s, b, cap, k, depth + 1);
     }
-    return PROVEN_OK;
+    rp_mem_free(alloc, ids);
+    return err;
 }
 
 static proven_err_t collect(proven_allocator_t alloc, const rp_cfb_t *cfb, rp_cfb_stream_t **out, size_t *count, uint8_t ***bufs) {

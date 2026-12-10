@@ -20,7 +20,7 @@ const rp_explain_entry_t rp_explain_table[] = {
     { "RP1001", 3, { "the UTF-16 file is not valid UTF-16", "UTF-16 big-endian files are not supported; save as UTF-8", "not valid UTF-8" } },
     { "RP1002", 1, { "carriage return without a line feed" } },
     { "RP1003", 3, { "control character in a comment", "control character in a string", "control character" } },
-    { "RP1100", 8, { "string is not closed on this line", "\\* escape is not a Unicode scalar value", "unknown escape \\* (use '...' for text with backslashes)", "not a value", "not a valid number", "array is not closed", "expected ',' or ']' in the array", "value missing" } },
+    { "RP1100", 8, { "string is not closed on this line", "\\* escape is not a Unicode scalar value", "\\* escape of U+0000 (a value cannot hold it)", "unknown escape \\* (use '...' for text with backslashes)", "not a value", "not a valid number", "array is not closed", "expected ',' or ']' in the array" } },
     { "RP1101", 3, { "[[...]] arrays of tables are not supported; give each item its own [kind.ID]", "quoted table names are not supported", "table names have at most two parts: [kind] or [kind.ID]" } },
     { "RP1102", 2, { "quoted keys are not supported", "dotted keys are not supported; put the key in its own table" } },
     { "RP1103", 2, { "multi-line strings are not supported; use one line with \\n", "multi-line strings are not supported" } },

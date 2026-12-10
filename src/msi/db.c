@@ -221,7 +221,7 @@ void rp_msi_close(rp_msi_t *msi) {
     if (msi == NULL) return;
     rp_mem_free(msi->alloc, msi->string_data);
     rp_mem_free(msi->alloc, msi->strings);
-    for (size_t t = 0; t < msi->table_count; ++t) rp_mem_free(msi->alloc, msi->tables[t].columns);
+    for (size_t t = 0; msi->tables != NULL && t < msi->table_count; ++t) rp_mem_free(msi->alloc, msi->tables[t].columns);
     rp_mem_free(msi->alloc, msi->tables);
     memset(msi, 0, sizeof *msi);
 }
@@ -233,12 +233,25 @@ void rp_msi_close(rp_msi_t *msi) {
         goto fail; \
     } while (0)
 
+// A _Columns row by its table's name (a string id), for sorting.
+typedef struct {
+    uint32_t owner;
+    size_t   row;
+} col_ref_t;
+
+static int cmp_col_ref(const void *x, const void *y) {
+    const col_ref_t *a = x, *b = y;
+    if (a->owner != b->owner) return a->owner < b->owner ? -1 : 1;
+    return a->row < b->row ? -1 : a->row > b->row ? 1 : 0;
+}
+
 proven_err_t rp_msi_open(rp_msi_t *msi, proven_allocator_t alloc, const rp_cfb_t *cfb, const rp_limits_t *limits,
                          const char **why) {
     proven_err_t err = PROVEN_OK;
     uint8_t *pool = NULL;
     size_t pool_len = 0;
     rp_msi_rows_t trows = { 0 }, crows = { 0 };
+    col_ref_t *ord = NULL;
     if (why) *why = NULL;
     if (msi == NULL || cfb == NULL || limits == NULL) return PROVEN_ERR_INVALID_ARG;
     memset(msi, 0, sizeof *msi);
@@ -320,29 +333,43 @@ proven_err_t rp_msi_open(rp_msi_t *msi, proven_allocator_t alloc, const rp_cfb_t
     err = read_table_stream(msi, "_Columns", columns_types, 4, &crows);
     if (err != PROVEN_OK) FAIL(err, "_Columns is unreadable");
 
-    msi->table_count = trows.row_count;
     msi->tables = rp_mem_alloc(alloc, trows.row_count, sizeof *msi->tables);
     if (msi->tables == NULL) FAIL(PROVEN_ERR_NOMEM, "out of memory");
+    msi->table_count = trows.row_count;         // only now: rp_msi_close walks the tables it counts
     memset(msi->tables, 0, trows.row_count * sizeof *msi->tables);
+    // _Columns' rows by their table, in row order within it: each table finds its own by a binary
+    // search (scanning all of _Columns per table was T x C; RFC-0035 F7).
+    size_t nord = 0;
+    ord = rp_mem_alloc(alloc, crows.row_count, sizeof *ord);
+    if (ord == NULL) FAIL(PROVEN_ERR_NOMEM, "out of memory");
+    for (size_t r = 0; r < crows.row_count; ++r) {
+        rp_msi_value_t owner = rp_msi_rcell(&crows, r, 0);
+        if (owner.kind == RP_MSI_STR) ord[nord++] = (col_ref_t){ owner.s, r };
+    }
+    rp_sort(ord, nord, sizeof *ord, cmp_col_ref);
     for (size_t t = 0; t < trows.row_count; ++t) {
         rp_msi_value_t name = rp_msi_rcell(&trows, t, 0);
         if (name.kind != RP_MSI_STR) FAIL(PROVEN_ERR_INVALID_FORMAT, "_Tables row without a name");
         msi->tables[t].name = name.s;
-        size_t n = 0;
-        for (size_t r = 0; r < crows.row_count; ++r) {
-            rp_msi_value_t owner = rp_msi_rcell(&crows, r, 0);
-            if (owner.kind == RP_MSI_STR && owner.s == name.s) ++n;
+        size_t lo = 0, hi = nord;                  // the first row of this table
+        while (lo < hi) {
+            size_t mid = lo + (hi - lo) / 2;
+            if (ord[mid].owner < name.s) lo = mid + 1;
+            else hi = mid;
         }
+        size_t end = lo;
+        while (end < nord && ord[end].owner == name.s) ++end;
+        size_t n = end - lo;
         if (n == 0) FAIL(PROVEN_ERR_INVALID_FORMAT, "table without columns");
         msi->tables[t].columns = rp_mem_alloc(alloc, n, sizeof *msi->tables[t].columns);
         if (msi->tables[t].columns == NULL) FAIL(PROVEN_ERR_NOMEM, "out of memory");
         memset(msi->tables[t].columns, 0, n * sizeof *msi->tables[t].columns);
         msi->tables[t].column_count = n;
         size_t filled = 0;
-        for (size_t r = 0; r < crows.row_count; ++r) {
+        for (size_t o = lo; o < end; ++o) {
+            size_t r = ord[o].row;
             rp_msi_value_t row[4] = { rp_msi_rcell(&crows, r, 0), rp_msi_rcell(&crows, r, 1), rp_msi_rcell(&crows, r, 2),
                                       rp_msi_rcell(&crows, r, 3) };
-            if (row[0].kind != RP_MSI_STR || row[0].s != name.s) continue;
             if (row[1].kind != RP_MSI_INT || row[1].i < 1 || (size_t)row[1].i > n || row[2].kind != RP_MSI_STR ||
                 row[3].kind != RP_MSI_INT) {
                 FAIL(PROVEN_ERR_INVALID_FORMAT, "bad _Columns row");
@@ -356,12 +383,14 @@ proven_err_t rp_msi_open(rp_msi_t *msi, proven_allocator_t alloc, const rp_cfb_t
         if (filled != n) FAIL(PROVEN_ERR_INVALID_FORMAT, "column numbers are not 1..n");
     }
 
+    rp_mem_free(alloc, ord);
     rp_mem_free(alloc, pool);
     rp_msi_rows_free(msi, &trows);
     rp_msi_rows_free(msi, &crows);
     return PROVEN_OK;
 
 fail:
+    rp_mem_free(alloc, ord);
     rp_mem_free(alloc, pool);
     rp_msi_rows_free(msi, &trows);
     rp_msi_rows_free(msi, &crows);

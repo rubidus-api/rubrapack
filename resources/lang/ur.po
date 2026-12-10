@@ -1169,6 +1169,9 @@ msgstr "[{1}{2}{3}] کو '{4}' چاہیے"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} ایسکیپ یونی کوڈ اسکیلر قدر نہیں"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} ایسکیپ U+0000 دیتا ہے (کوئی قدر اسے نہیں رکھ سکتی)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: یہ پیکیج پچھلے کو صاف طریقے سے اپ گریڈ نہیں کرے گا"
 

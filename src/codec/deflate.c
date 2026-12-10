@@ -483,6 +483,14 @@ proven_err_t rp_deflate_segment(proven_allocator_t alloc, const uint8_t *in, siz
 }
 
 // ---- decoder ---------------------------------------------------------------------------------
+//
+// The bit position is kept exact (`used` and stored blocks depend on it); codes are found through
+// a 9-bit table on bits looked at ahead, padded with zeros past the input's end. A code the table
+// does not hold (longer than 9 bits, or a pattern an incomplete code leaves unused) is found by the
+// canonical walk, bit by bit (RFC-0035 F8). Running out of input leaves the reader where the
+// bit-by-bit reader would: at the end, marked bad.
+
+enum { FAST = 9 };
 
 typedef struct {
     const uint8_t *in;
@@ -491,22 +499,41 @@ typedef struct {
     bool           bad;
 } reader_t;
 
-static uint32_t get_bits(reader_t *r, unsigned n) {
-    uint32_t v = 0;
-    for (unsigned k = 0; k < n; ++k) {
-        if (r->bit >= r->len * 8) {
-            r->bad = true;
-            return 0;
-        }
-        v |= (uint32_t)((r->in[r->bit >> 3] >> (r->bit & 7)) & 1u) << k;
-        r->bit++;
+// At least 57 bits from the current position, the first in bit 0; zeros past the input's end.
+static inline uint64_t peek(const reader_t *r) {
+    size_t at = r->bit >> 3;
+    uint64_t v = 0;
+    if (at + 8 <= r->len) {
+        const uint8_t *p = r->in + at;
+        v = (uint64_t)p[0] | (uint64_t)p[1] << 8 | (uint64_t)p[2] << 16 | (uint64_t)p[3] << 24 | (uint64_t)p[4] << 32 |
+            (uint64_t)p[5] << 40 | (uint64_t)p[6] << 48 | (uint64_t)p[7] << 56;
+    } else {
+        for (size_t k = 0; at + k < r->len; ++k) v |= (uint64_t)r->in[at + k] << (8 * k);
     }
-    return v;
+    return v >> (r->bit & 7);
+}
+
+// Takes n bits; false (and the reader at the end, bad) when fewer are left.
+static inline bool take(reader_t *r, unsigned n) {
+    if (r->bad || n > r->len * 8 - r->bit) {
+        r->bit = r->len * 8;
+        r->bad = true;
+        return false;
+    }
+    r->bit += n;
+    return true;
+}
+
+static inline uint32_t get_bits(reader_t *r, unsigned n) {
+    if (n == 0) return 0;
+    uint32_t v = (uint32_t)(peek(r) & ((1u << n) - 1u));
+    return take(r, n) ? v : 0;
 }
 
 typedef struct {
     uint16_t count[16];
     uint16_t symbol[LITLEN];
+    uint16_t fast[1u << FAST];      // the next 9 bits -> length << 12 | symbol; 0: not held
 } huff_t;
 
 // Builds a canonical decoder; refuses over-subscribed codes (incomplete ones decode until an
@@ -527,10 +554,24 @@ static bool huff_build(huff_t *h, const uint8_t *lens, int n) {
     for (int i = 0; i < n; ++i) {
         if (lens[i]) h->symbol[offs[lens[i]]++] = (uint16_t)i;
     }
+    // The table: each code of up to 9 bits, its bits reversed (codes are sent from their most
+    // significant bit, the stream is read from bit 0), at every index that starts with it.
+    memset(h->fast, 0, sizeof h->fast);
+    unsigned code = 0, index = 0;
+    for (unsigned b = 1; b <= FAST; ++b) {
+        for (unsigned k = 0; k < h->count[b]; ++k, ++code, ++index) {
+            unsigned rev = 0;
+            for (unsigned j = 0; j < b; ++j) rev |= ((code >> j) & 1u) << (b - 1 - j);
+            for (unsigned at = rev; at < (1u << FAST); at += 1u << b) h->fast[at] = (uint16_t)(b << 12 | h->symbol[index]);
+        }
+        code <<= 1;
+    }
     return true;
 }
 
 static int huff_decode(reader_t *r, const huff_t *h) {
+    uint16_t e = h->fast[peek(r) & ((1u << FAST) - 1u)];
+    if (e != 0) return take(r, e >> 12) ? e & 0xFFF : -1;
     int code = 0, first = 0, index = 0;
     for (int b = 1; b < 16; ++b) {
         code |= (int)get_bits(r, 1);
@@ -625,7 +666,12 @@ proven_err_t rp_inflate(const uint8_t *in, size_t in_len, uint8_t *buf, size_t c
             if (ds < 0 || ds >= 30) return PROVEN_ERR_INVALID_FORMAT;
             size_t d = dist_base[ds] + get_bits(&r, dist_extra[ds]);
             if (r.bad || d > o || o + len > cap) return PROVEN_ERR_INVALID_FORMAT;
-            for (size_t k = 0; k < len; ++k, ++o) buf[o] = buf[o - d];
+            if (d >= len) {
+                memcpy(buf + o, buf + o - d, len);
+                o += len;
+            } else {
+                for (size_t k = 0; k < len; ++k, ++o) buf[o] = buf[o - d];
+            }
         }
     }
     *pos = o;

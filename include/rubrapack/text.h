@@ -68,4 +68,11 @@ uint16_t rp_upcase16(uint16_t c);
 // Whether valid UTF-8 text is already in NFC (false for invalid UTF-8 or when out of memory).
 [[nodiscard]] bool rp_is_nfc(proven_allocator_t alloc, const uint8_t *src, size_t len);
 
+// Text for a terminal, from names a package carries (RFC-0035 F3): C0 controls and DEL become
+// `\xNN`, C1 controls (U+0080 .. U+009F, by code point: UTF-8 C2 80 .. C2 9F) `\u00NN`, so no
+// escape sequence reaches the terminal; with keep_lines, '\n' and '\t' stay. Other bytes, valid
+// UTF-8 or not, are copied. Writes at most cap - 1 bytes and a NUL (cap > 0); returns the length
+// the whole result needs, without the NUL.
+size_t rp_text_escape_controls(const uint8_t *in, size_t n, bool keep_lines, char *out, size_t cap);
+
 #endif // RUBRAPACK_TEXT_H

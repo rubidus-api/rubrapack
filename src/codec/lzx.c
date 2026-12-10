@@ -468,15 +468,21 @@ proven_err_t rp_lzx_enc_frame(rp_lzx_enc_t *e, const uint8_t *in, size_t n, cons
 
 // ---- decoder ---------------------------------------------------------------------------------
 
+// Codes are found through a 9-bit table on the next bits (length << 12 | symbol; 0: not held); a
+// longer code is found by the canonical walk, bit by bit (RFC-0035 F8).
+enum { FAST = 9 };
+
 typedef struct {
     uint16_t count[17];
     uint16_t sym[MAX_MAIN];
+    uint16_t fast[1u << FAST];
     bool     empty;
 } huff_t;
 
 struct rp_lzx_dec {
     proven_allocator_t alloc;
     uint32_t           wsize;
+    uint32_t           wbuf;        // the window buffer: 2^w, at least two frames (a match may run past a frame's end)
     int                slots, main_n;
     uint8_t           *win;
     uint64_t           pos, frame_start;
@@ -509,12 +515,15 @@ proven_err_t rp_lzx_dec_new(proven_allocator_t alloc, unsigned wbits, rp_lzx_dec
     d->wsize = 1u << wbits;
     d->slots = slots_for[wbits - RP_LZX_MIN_WBITS];
     d->main_n = 256 + d->slots * 8;
-    d->win = rp_mem_alloc(alloc, d->wsize, 1);
+    // Up to 257 bytes of a match may land past the frame's end before the frame is copied out: with
+    // a buffer of only 2^15 they would overwrite the frame's first bytes (end + k = start + k).
+    d->wbuf = d->wsize < 2u * RP_LZX_FRAME ? 2u * RP_LZX_FRAME : d->wsize;
+    d->win = rp_mem_alloc(alloc, d->wbuf, 1);
     if (d->win == NULL) {
         rp_mem_free(alloc, d);
         return PROVEN_ERR_NOMEM;
     }
-    memset(d->win, 0, d->wsize);
+    memset(d->win, 0, d->wbuf);
     d->r0 = d->r1 = d->r2 = 1;
     *out = d;
     return PROVEN_OK;
@@ -561,11 +570,34 @@ static bool huff_build(huff_t *h, const uint8_t *lens, int n, bool empty_ok) {
     for (int i = 0; i < n; ++i) {
         if (lens[i]) h->sym[offs[lens[i]]++] = (uint16_t)i;
     }
+    // Each code of up to 9 bits at every index that starts with it (the stream gives a code's most
+    // significant bit first).
+    memset(h->fast, 0, sizeof h->fast);
+    unsigned code = 0, index = 0;
+    for (unsigned len = 1; len <= FAST; ++len) {
+        for (unsigned k = 0; k < h->count[len]; ++k, ++code, ++index) {
+            unsigned at = code << (FAST - len);
+            for (unsigned j = 0; j < 1u << (FAST - len); ++j) h->fast[at + j] = (uint16_t)(len << 12 | h->sym[index]);
+        }
+        code <<= 1;
+    }
     return true;
 }
 
 static int decode(rp_lzx_dec_t *d, const huff_t *h) {
     if (h->empty) return -1;
+    // The table needs 9 bits at hand; near the input's end the walk below reads only what it must.
+    // Reading a word ahead leaves at most 23 bits, and every block header then takes 27 bits by
+    // getbits, which reads only what it needs: the uncompressed case of block_header sees the
+    // bits and input position the bit-by-bit reader had (fewer than 16 bits), so its padding is
+    // the same.
+    if (d->bits >= FAST || need(d, 16)) {
+        uint16_t e = h->fast[(d->bitbuf >> (d->bits - FAST)) & ((1u << FAST) - 1u)];
+        if (e != 0) {
+            d->bits -= e >> 12;
+            return e & 0xFFF;
+        }
+    }
     int code = 0, first = 0, index = 0;
     for (int len = 1; len <= 16; ++len) {
         uint32_t bit;
@@ -678,7 +710,7 @@ proven_err_t rp_lzx_dec_frame(rp_lzx_dec_t *d, const uint8_t *in, size_t in_len,
     d->in_len = in_len;
     d->in_pos = 0;
     d->bits = 0;
-    const uint32_t mask = d->wsize - 1;
+    const uint32_t mask = d->wbuf - 1;            // offsets are still checked against wsize
     uint64_t end = d->frame_start + out_len;
     if (!d->header_read) {
         uint32_t e8, hi = 0, lo = 0;
@@ -748,7 +780,14 @@ proven_err_t rp_lzx_dec_frame(rp_lzx_dec_t *d, const uint8_t *in, size_t in_len,
             d->r0 = off;
         }
         if (len > d->block_remaining || off == 0 || off > d->pos || off > d->wsize) return PROVEN_ERR_INVALID_FORMAT;
-        for (uint32_t k = 0; k < len; ++k, ++d->pos) d->win[d->pos & mask] = d->win[(d->pos - off) & mask];
+        uint32_t to = (uint32_t)(d->pos & mask), from = (uint32_t)((d->pos - off) & mask);
+        if (to + len <= d->wbuf && from + len <= d->wbuf) {      // no wrap: straight through the window
+            uint8_t *w = d->win;
+            for (uint32_t k = 0; k < len; ++k) w[to + k] = w[from + k];
+            d->pos += len;
+        } else {
+            for (uint32_t k = 0; k < len; ++k, ++d->pos) d->win[d->pos & mask] = d->win[(d->pos - off) & mask];
+        }
         d->block_remaining -= len;
     }
     for (size_t i = 0; i < out_len; ++i) out[i] = d->win[(d->frame_start + i) & mask];

@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] üçün '{4}' lazımdır"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} idarəetmə ardıcıllığı Unicode skalyar dəyəri deyil"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} idarəetmə ardıcıllığı U+0000 verir (dəyər onu saxlaya bilməz)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: bu paket əvvəlkini təmiz təkmilləşdirməzdi"
 

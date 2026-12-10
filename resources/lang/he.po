@@ -1169,6 +1169,9 @@ msgstr "[{1}{2}{3}] דורש '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "רצף הבריחה \\{1} אינו ערך סקלרי של Unicode"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "רצף הבריחה \\{1} נותן U+0000 (ערך אינו יכול להכיל אותו)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: חבילה זו לא תשדרג את הקודמת בצורה נקייה"
 

@@ -46,7 +46,9 @@ static void close_pkg(pkg_t *p) {
     rp_mem_free(heap, p->data);
 }
 
-static int out(const char *s) { return rp_pal_puts(RP_OUT_STDOUT, s) == PROVEN_OK ? RP_EXIT_OK : RP_EXIT_IO; }
+// Lines for people carry names from the package: control characters shown as escapes (RFC-0035
+// F3). The manifest itself (--manifest) is an export and goes out as it is.
+static int out(const char *s) { return rp_diag_write_shown(0, s, strlen(s)) ? RP_EXIT_OK : RP_EXIT_IO; }
 
 int rp_msix_inspect(const char *path, const char *what) {
     if (what && strcmp(what, "--files") != 0 && strcmp(what, "--manifest") != 0) {
@@ -58,7 +60,7 @@ int rp_msix_inspect(const char *path, const char *what) {
     if (rc != RP_EXIT_OK) return rc == RP_EXIT_LINT ? RP_EXIT_IO : rc;
     char line[5000];
     if (what && strcmp(what, "--manifest") == 0) {
-        rc = out((const char *)p.manifest);
+        rc = rp_pal_puts(RP_OUT_STDOUT, (const char *)p.manifest) == PROVEN_OK ? RP_EXIT_OK : RP_EXIT_IO;
     } else if (what) {
         for (size_t i = 0; i < p.count && rc == RP_EXIT_OK; ++i) {
             (void)proven_fmt_to(line, sizeof line, "{}\t{}\t{}\n", proven_arg_cstr(p.files[i].name), proven_arg_u64((unsigned long long)p.files[i].size), proven_arg_cstr(p.files[i].deflated ? "deflate" : "stored"));

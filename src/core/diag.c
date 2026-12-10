@@ -4,6 +4,10 @@
 #include "rubrapack/pal.h"
 #include "rubrapack/lang.h"
 #include "rubrapack/str.h"
+#include "rubrapack/mem.h"
+#include "rubrapack/text.h"
+
+#include "proven/heap.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -107,11 +111,27 @@ static void emit(const char *kind, const char *code, const char *fmt, const prov
         rp_diag_json_add(NULL, 0, 0, code, strcmp(kind, "warning") == 0, msg);
         return;
     }
-    char line[1100];
-    int m = rp_fmt_n(proven_fmt_to(line, sizeof line, "rubrapack: {}[{}]: {}\n", proven_arg_cstr(rp_tr(kind)), proven_arg_cstr(code), proven_arg_cstr(msg)));
+    // The message may carry names from a package: no control character reaches the terminal
+    // (RFC-0035 F3). Every byte grows to at most 4 (\xNN), so nothing is cut here.
+    char shown[4 * sizeof msg + 1];
+    (void)rp_text_escape_controls((const uint8_t *)msg, strlen(msg), true, shown, sizeof shown);
+    char line[sizeof shown + 128];
+    int m = rp_fmt_n(proven_fmt_to(line, sizeof line, "rubrapack: {}[{}]: {}\n", proven_arg_cstr(rp_tr(kind)), proven_arg_cstr(code), proven_arg_cstr(shown)));
     if (m < 0) return;
     size_t len = strlen(line);
     (void)rp_pal_write(RP_OUT_STDERR, (const uint8_t *)line, len);
+}
+
+bool rp_diag_write_shown(int out, const char *text, size_t len) {
+    proven_allocator_t heap = proven_heap_allocator();
+    size_t need = rp_text_escape_controls((const uint8_t *)text, len, true, NULL, 0);
+    if (need == len) return rp_pal_write(out ? RP_OUT_STDERR : RP_OUT_STDOUT, (const uint8_t *)text, len) == PROVEN_OK;
+    char *shown = rp_mem_alloc(heap, need + 1, 1);
+    if (shown == NULL) return false;
+    (void)rp_text_escape_controls((const uint8_t *)text, len, true, shown, need + 1);
+    bool ok = rp_pal_write(out ? RP_OUT_STDERR : RP_OUT_STDOUT, (const uint8_t *)shown, need) == PROVEN_OK;
+    rp_mem_free(heap, shown);
+    return ok;
 }
 
 void rp_diag_error_a(const char *code, const char *fmt, const proven_arg_t *args, size_t nargs) {

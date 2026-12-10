@@ -188,6 +188,9 @@ static bool parse_basic_string(parser_t *p, rp_tval_t *out) {
             if (!good || (cp >= 0xD800 && cp <= 0xDFFF) || cp > 0x10FFFF) {
                 ERR(p, esc, "RP1100", "\\{} escape is not a Unicode scalar value", proven_arg_char((char)(e)));
                 ok = false;
+            } else if (cp == 0) {                   // values are C strings from here on: a NUL would cut them
+                ERR(p, esc, "RP1100", "\\{} escape of U+0000 (a value cannot hold it)", proven_arg_char((char)(e)));
+                ok = false;
             } else {
                 uint8_t u[4];
                 size_t un = cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4;

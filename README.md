@@ -67,7 +67,7 @@ rubrapack lint app.msi && rubrapack verify app.msix --trust root.pem
 ```
 
 A first package, step by step, is the first chapter of the manual:
-[Getting started](https://rubidus-api.github.io/rubrapack/en/reference.html#getting-started).
+[Getting started](https://rubidus-api.github.io/rubrapack/en/manual/reference.html#getting-started).
 
 ## Features in detail
 
@@ -136,8 +136,8 @@ cross-built with MinGW-w64 and runs on Windows).
 
 ## Documentation
 
-- [The user manual](https://rubidus-api.github.io/rubrapack/en/reference.html) - writing sources (`.toml`) and the command line.
-- [The file format manual](https://rubidus-api.github.io/rubrapack/en/formats-readme.html) - for implementers: the
+- [The user manual](https://rubidus-api.github.io/rubrapack/en/manual/reference.html) - writing sources (`.toml`) and the command line.
+- [The file format manual](https://rubidus-api.github.io/rubrapack/en/manual/formats-readme.html) - for implementers: the
   compound file, the MSI database encoding, summary information, the tables that install,
   cabinets/MSZIP/deflate, deterministic identities, Authenticode and timestamps, MSIX packages,
   bundles and signatures, registry hives, and how to check your own output against Windows.

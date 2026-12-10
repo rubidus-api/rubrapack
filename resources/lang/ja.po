@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] には '{4}' が必要です"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} エスケープは Unicode スカラー値ではありません"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} エスケープは U+0000 になります(値には含められません)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: このパッケージは前のものをきれいにアップグレードできません"
 

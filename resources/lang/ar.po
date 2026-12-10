@@ -1169,6 +1169,9 @@ msgstr "[{1}{2}{3}] يحتاج إلى '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "تسلسل الهروب \\{1} ليس قيمة Unicode قياسية"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "تسلسل الهروب \\{1} يمثل U+0000 (لا يمكن أن تحمله قيمة)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: لن تقوم هذه الحزمة بترقية السابقة بشكل سليم"
 

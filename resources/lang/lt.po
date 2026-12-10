@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] reikia '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "valdymo seka \\{1} nėra Unicode skaliarinė reikšmė"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "valdymo seka \\{1} duoda U+0000 (reikšmė jo negali turėti)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: šis paketas švariai neatnaujintų ankstesniojo"
 

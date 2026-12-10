@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] потребує '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "escape-послідовність \\{1} не є скалярним значенням Unicode"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "escape-послідовність \\{1} дає U+0000 (значення не може його містити)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: цей пакет не оновив би попередній чисто"
 

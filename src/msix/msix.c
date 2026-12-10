@@ -26,6 +26,7 @@
 
 #include "proven/encode.h"
 #include "proven/hash.h"
+#include "proven/map.h"
 #include "proven/u8str.h"
 
 #include <stdio.h>
@@ -3202,6 +3203,25 @@ static bool zip_name_is(const char *zip, const char *bm) {
     return *bm == 0;
 }
 
+// A ZIP entry's name as the block map writes it (%XX decoded, '/' as '\\'), NUL-terminated in
+// `out` (at least strlen(zip) + 1 bytes): what zip_name_is compares. False for a malformed %XX.
+static bool zip_name_to_bm(const char *zip, char *out) {
+    for (; *zip; ++out) {
+        if (zip[0] == '%') {
+            int h = zip[1] >= '0' && zip[1] <= '9' ? zip[1] - '0' : (zip[1] | 32) >= 'a' && (zip[1] | 32) <= 'f' ? (zip[1] | 32) - 'a' + 10 : -1;
+            int l = h < 0 ? -1 : zip[2] >= '0' && zip[2] <= '9' ? zip[2] - '0' : (zip[2] | 32) >= 'a' && (zip[2] | 32) <= 'f' ? (zip[2] | 32) - 'a' + 10 : -1;
+            if (l < 0 || h * 16 + l == 0) return false;     // %00 names nothing a block map can hold
+            *out = (char)(h * 16 + l);
+            zip += 3;
+        } else {
+            *out = *zip == '/' ? '\\' : *zip;
+            ++zip;
+        }
+    }
+    *out = 0;
+    return true;
+}
+
 // Decodes padded base64 of exactly `n` bytes (at most 64: a digest).
 static bool unbase64(const char *s, uint8_t *out, size_t n) {
     size_t sl = strlen(s);
@@ -3403,6 +3423,9 @@ static proven_err_t open_archive(proven_allocator_t alloc, const uint8_t *pkg, s
     uint8_t *bm = NULL;
     rp_msix_file_t *f = NULL;
     bool *used = NULL;
+    size_t *next = NULL;            // the next entry of the same block-map name (SIZE_MAX: none)
+    proven_map_t by_name;           // block-map name -> its first entry (RFC-0035 F6)
+    bool named = false;
     proven_err_t err = rp_zip_read(alloc, pkg, len, lim, &e, &ne, why);
     if (err != PROVEN_OK) return err;
     size_t ibm = SIZE_MAX, ict = SIZE_MAX, iman = SIZE_MAX;
@@ -3431,6 +3454,7 @@ static proven_err_t open_archive(proven_allocator_t alloc, const uint8_t *pkg, s
     else if (strcmp(val, "http://www.w3.org/2001/04/xmlenc#sha512") == 0) alg = RP_HASH_SHA512;
     else BAD("the block map uses a hash rubrapack does not know");
     size_t hl = rp_hash_size(alg);
+    rp_budget_t held = rp_budget(lim->max_output);
     f = rp_mem_alloc(alloc, ne ? ne : 1, sizeof *f);
     used = rp_mem_alloc(alloc, ne ? ne : 1, sizeof *used);
     if (f == NULL || used == NULL) {
@@ -3439,6 +3463,34 @@ static proven_err_t open_archive(proven_allocator_t alloc, const uint8_t *pkg, s
     }
     memset(f, 0, (ne ? ne : 1) * sizeof *f);
     memset(used, 0, (ne ? ne : 1) * sizeof *used);
+    // The entries by the name the block map gives them, each name's entries in order, so a File
+    // finds its entry in one lookup (it once compared every entry's name: quadratic).
+    next = rp_mem_alloc(alloc, ne ? ne : 1, sizeof *next);
+    proven_result_map_t made = PROVEN_MAP_INIT_U8_OWNED(alloc, size_t, ne ? ne : 1);
+    if (next == NULL || made.err != PROVEN_OK) {
+        if (made.err == PROVEN_OK) proven_map_destroy(&made.value);
+        err = PROVEN_ERR_NOMEM;
+        goto out;
+    }
+    by_name = made.value;
+    named = true;
+    for (size_t i = ne; i-- > 0;) {
+        next[i] = SIZE_MAX;
+        if (i == ibm || i == ict) continue;
+        char *bn = rp_mem_alloc(alloc, strlen(e[i].name) + 1, 1);
+        if (bn == NULL) {
+            err = PROVEN_ERR_NOMEM;
+            goto out;
+        }
+        if (zip_name_to_bm(e[i].name, bn)) {
+            proven_u8str_view_t key = proven_u8str_view_from_cstr(bn);
+            const size_t *first = PROVEN_MAP_GET_U8_OWNED(&by_name, size_t, key);
+            if (first) next[i] = *first;
+            if (PROVEN_MAP_SET_U8_OWNED(&by_name, key, size_t, i) != PROVEN_OK) err = PROVEN_ERR_NOMEM;
+        }
+        rp_mem_free(alloc, bn);
+        if (err != PROVEN_OK) goto out;
+    }
     for (;;) {
         xr_t fx = x;
         if (!next_tag(&fx, "File", &te)) break;
@@ -3450,10 +3502,9 @@ static proven_err_t open_archive(proven_allocator_t alloc, const uint8_t *pkg, s
             BAD("a malformed File in the block map");
         }
         if (nf == ne) BAD("the block map lists more files than the package holds");
-        size_t k = SIZE_MAX;
-        for (size_t i = 0; i < ne && k == SIZE_MAX; ++i) {
-            if (!used[i] && i != ibm && i != ict && zip_name_is(e[i].name, val)) k = i;
-        }
+        const size_t *first = PROVEN_MAP_GET_U8_OWNED(&by_name, size_t, proven_u8str_view_from_cstr(val));
+        size_t k = first ? *first : SIZE_MAX;
+        while (k != SIZE_MAX && used[k]) k = next[k];
         if (k == SIZE_MAX) BAD("a file of the block map is not in the package");
         used[k] = true;
         if (e[k].size != size || e[k].lfh_size != lfh) BAD("a file's size or local header size differs from the block map");
@@ -3466,7 +3517,9 @@ static proven_err_t open_archive(proven_allocator_t alloc, const uint8_t *pkg, s
         strcpy(out_f->name, val);
         out_f->size = size;
         out_f->deflated = e[k].method == 8;
-        if (size > lim->max_output) {
+        // Each file is held in memory until the package is closed: all of them together count
+        // against max_output, before any is inflated (RFC-0035 F4).
+        if (size > lim->max_output || rp_budget_charge(&held, size) != PROVEN_OK) {
             *why = TR_N("a file larger than allowed");
             err = PROVEN_ERR_OUT_OF_BOUNDS;
             goto out;
@@ -3538,6 +3591,8 @@ static proven_err_t open_archive(proven_allocator_t alloc, const uint8_t *pkg, s
         BAD(bundle ? "a file of the bundle is neither in its block map nor one of its packages" : "a file of the package is not in the block map");
     }
 out:
+    if (named) proven_map_destroy(&by_name);
+    rp_mem_free(alloc, next);
     rp_mem_free(alloc, bm);
     rp_mem_free(alloc, used);
     rp_zip_entries_free(alloc, e, ne);

@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] taulak '{4}' behar du"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} ihes-sekuentzia ez da Unicode balio eskalar bat"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} ihes-sekuentziak U+0000 ematen du (balio batek ezin du eduki)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: pakete honek ez luke aurrekoa garbi eguneratuko"
 

@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] 에 '{4}'이(가) 필요합니다"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} 이스케이프가 유니코드 스칼라 값이 아닙니다"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} 이스케이프가 U+0000 입니다(값에 담을 수 없습니다)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: 이 패키지는 이전 패키지를 깨끗하게 업그레이드하지 못합니다"
 

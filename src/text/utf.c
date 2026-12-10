@@ -168,3 +168,35 @@ proven_err_t rp_name_fold(proven_allocator_t alloc, const char *name, char **out
     rp_mem_free(alloc, w);
     return *out ? PROVEN_OK : err;
 }
+
+size_t rp_text_escape_controls(const uint8_t *in, size_t n, bool keep_lines, char *out, size_t cap) {
+    static const char hex[] = "0123456789abcdef";
+    size_t w = 0;
+#define PUT(c)                                                                                    \
+    do {                                                                                          \
+        if (cap && w + 1 < cap) out[w] = (char)(c);                                               \
+        ++w;                                                                                      \
+    } while (0)
+    for (size_t i = 0; i < n; ++i) {
+        uint8_t c = in[i];
+        if ((c < 0x20 && !(keep_lines && (c == '\n' || c == '\t'))) || c == 0x7F) {
+            PUT('\\');
+            PUT('x');
+            PUT(hex[c >> 4]);
+            PUT(hex[c & 15]);
+        } else if (c == 0xC2 && i + 1 < n && in[i + 1] >= 0x80 && in[i + 1] <= 0x9F) {
+            PUT('\\');
+            PUT('u');
+            PUT('0');
+            PUT('0');
+            PUT(hex[in[i + 1] >> 4]);
+            PUT(hex[in[i + 1] & 15]);
+            ++i;
+        } else {
+            PUT(c);
+        }
+    }
+#undef PUT
+    if (cap) out[w < cap ? w : cap - 1] = 0;
+    return w;
+}

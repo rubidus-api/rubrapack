@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] vajab '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "paojada \\{1} ei ole Unicode'i skalaarväärtus"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "paojada \\{1} annab U+0000 (väärtus ei saa seda sisaldada)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: see pakett ei täiendaks eelmist puhtalt"
 

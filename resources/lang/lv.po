@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] nepieciešams '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "atsoļa secība \\{1} nav Unicode skalārā vērtība"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "atsoļa secība \\{1} dod U+0000 (vērtība to nevar saturēt)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: šī pakotne nejauninātu iepriekšējo tīri"
 

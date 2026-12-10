@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] க்கு '{4}' தேவை"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} விடுபடு வரிசை ஒரு யூனிகோட் அளவிடல் மதிப்பு அல்ல"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} விடுபடு வரிசை U+0000 ஐத் தருகிறது (ஒரு மதிப்பு அதைக் கொண்டிருக்க முடியாது)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: இந்தத் தொகுப்பு முந்தையதைச் சுத்தமாக மேம்படுத்தாது"
 

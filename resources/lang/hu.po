@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] igényli ezt: '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "a(z) \\{1} escape-szekvencia nem Unicode skalárérték"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "a(z) \\{1} escape-szekvencia U+0000-t ad (érték nem tartalmazhatja)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: ez a csomag nem frissítené tisztán az előzőt"
 

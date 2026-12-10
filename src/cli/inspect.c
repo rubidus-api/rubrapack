@@ -28,11 +28,13 @@ static int emit(const uint8_t *p, size_t n) {
     return rp_pal_write(RP_OUT_STDOUT, p, n) == PROVEN_OK ? RP_EXIT_OK : RP_EXIT_IO;
 }
 
+// A listing for people (names from the package in it): control characters shown as escapes
+// (RFC-0035 F3). Exports - IDT tables, --summary - go out through emit() as they are.
 static int emit_buf(rp_buf_t *b) {
     uint8_t *p;
     size_t n;
     if (rp_buf_take(b, &p, &n) != PROVEN_OK) return RP_EXIT_IO;
-    int rc = emit(p, n);
+    int rc = rp_diag_write_shown(0, (const char *)p, n) ? RP_EXIT_OK : RP_EXIT_IO;
     rp_mem_free(b->alloc, p);
     return rc;
 }

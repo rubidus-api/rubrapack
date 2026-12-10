@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] 需要 '{4}'"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "\\{1} 转义不是 Unicode 标量值"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "\\{1} 转义得到 U+0000(值中不能包含它)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: 此安装包不能顺利升级前一个"
 

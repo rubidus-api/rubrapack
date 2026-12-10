@@ -553,7 +553,7 @@ int rp_cmd_verify(int argc, char **argv) {
                            : nanchors ? (chain_why ? chain_why : TR("untrusted")) : TR("no --trust given: the signature verifies but nothing says whom to trust");
         rp_diag_error(RP_DIAG_VERIFY, "'{}': {}{}", proven_arg_cstr(file), proven_arg_cstr(!sig_ok || ts_ok ? "" : TR("timestamp: ")), proven_arg_cstr(reason));
     }
-    rc = rp_pal_puts(RP_OUT_STDOUT, out) == PROVEN_OK ? RP_EXIT_OK : RP_EXIT_IO;
+    rc = rp_diag_write_shown(0, out, strlen(out)) ? RP_EXIT_OK : RP_EXIT_IO;     // names from certificates in it
     if (!ok) rc = RP_EXIT_SIGN;
 done:
     rp_mem_free(heap, sig);

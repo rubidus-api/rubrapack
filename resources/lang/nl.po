@@ -1167,6 +1167,9 @@ msgstr "[{1}{2}{3}] heeft '{4}' nodig"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "de escape \\{1} is geen Unicode-scalairwaarde"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "de escape \\{1} geeft U+0000 (een waarde kan dat niet bevatten)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: dit pakket zou het vorige niet netjes upgraden"
 

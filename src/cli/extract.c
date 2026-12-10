@@ -266,6 +266,13 @@ static int write_plan(plan_t *p, const char *dest) {
             char *full = join(p, dest, it->rel);
             if (full == NULL) return RP_EXIT_IO;
             proven_err_t err = it->dir ? rp_pal_mkdir_new(p->alloc, full) : rp_pal_write_file_new(p->alloc, full, it->data, it->size);
+            // Folders that differ only in case are one folder where names are compared without
+            // case (Windows): the second finds the first one's name taken (RFC-0035 F2). The
+            // destination was empty, so that folder is the one made just before.
+            if (err == PROVEN_ERR_BUSY && it->dir && i > 0 && p->items[i - 1].dir && strcmp(p->items[i - 1].fold, it->fold) == 0) {
+                uint64_t ignored = 0;
+                if (rp_pal_stat(p->alloc, full, &ignored) == RP_FS_DIR) err = PROVEN_OK;
+            }
             if (err != PROVEN_OK) {
                 rp_diag_error(RP_DIAG_OUTPUT, "cannot create '{}'{}", proven_arg_cstr(full), proven_arg_cstr(err == PROVEN_ERR_BUSY ? " (the name is taken)" : ""));
                 return RP_EXIT_IO;
@@ -339,7 +346,17 @@ static int plan_msix(plan_t *p, const uint8_t *data, size_t len) {
     uint8_t *manifest = NULL;
     size_t ml = 0;
     const char *why = NULL;
-    if (rp_msix_open(p->alloc, data, len, &p->read, &files, &n, &manifest, &ml, &why) != PROVEN_OK) {
+    // The files are held in memory until they are written: read them under the user's
+    // --limit-bytes, so a lower limit also bounds the memory (RFC-0035 F4).
+    rp_limits_t read = p->read;
+    if (p->limits.max_output < read.max_output) read.max_output = p->limits.max_output;
+    proven_err_t err = rp_msix_open(p->alloc, data, len, &read, &files, &n, &manifest, &ml, &why);
+    if (err == PROVEN_ERR_OUT_OF_BOUNDS && read.max_output < p->read.max_output) {
+        rp_diag_error(RP_DIAG_BAD_PACKAGE, "'{}': more than {} bytes to write (--limit-bytes); nothing was extracted",
+                      proven_arg_cstr(p->path), proven_arg_u64((unsigned long long)p->limits.max_output));
+        return RP_EXIT_IO;
+    }
+    if (err != PROVEN_OK) {
         rp_diag_error(RP_DIAG_BAD_PACKAGE, "'{}' is not a valid MSIX package: {}", proven_arg_cstr(p->path), proven_arg_cstr(why ? why : "unreadable"));
         return RP_EXIT_IO;
     }

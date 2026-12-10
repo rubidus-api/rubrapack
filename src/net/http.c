@@ -204,7 +204,7 @@ static const char *value_of(const char *line) {
 
 typedef struct {
     int    status;
-    bool   chunked, has_length;
+    bool   chunked, has_length, location_long;
     size_t length;
     char   location[2048];
     char   content_type[128];
@@ -219,7 +219,8 @@ static proven_err_t read_head(conn_t *c, head_t *h, const char **why) {
         *why = err == PROVEN_ERR_AGAIN ? "the server did not answer in time" : "the server closed the connection without an answer";
         return err;
     }
-    if (strncmp(line, "HTTP/1.", 7) != 0 || strlen(line) < 12 || line[8] != ' ') {
+    if (strncmp(line, "HTTP/1.", 7) != 0 || strlen(line) < 12 || line[8] != ' ' || line[9] < '0' || line[9] > '9' || line[10] < '0' ||
+        line[10] > '9' || line[11] < '0' || line[11] > '9') {
         *why = TR_N("the server did not answer with HTTP/1.x");
         return PROVEN_ERR_INVALID_FORMAT;
     }
@@ -245,13 +246,24 @@ static proven_err_t read_head(conn_t *c, head_t *h, const char **why) {
             h->length = n;
         } else if (ieq_prefix(line, "transfer-encoding")) {
             const char *v = value_of(line);
-            if (strcmp(v, "chunked") != 0) {
+            size_t vl = strlen(v);
+            while (vl && (v[vl - 1] == ' ' || v[vl - 1] == '\t')) --vl;     // optional whitespace after the value
+            if (vl != 7 || !rp_ascii_ieq_n(v, "chunked", 7)) {
                 *why = TR_N("the response uses a transfer coding other than chunked");
                 return PROVEN_ERR_UNSUPPORTED;
             }
             h->chunked = true;
         } else if (ieq_prefix(line, "location")) {
-            (void)proven_fmt_to(h->location, sizeof h->location, "{}", proven_arg_cstr(value_of(line)));
+            const char *v = value_of(line);
+            size_t vl = strlen(v);
+            while (vl && (v[vl - 1] == ' ' || v[vl - 1] == '\t')) --vl;
+            if (vl >= sizeof h->location) {
+                h->location_long = true;            // refused if the answer is a redirect; never cut
+                h->location[0] = 0;
+            } else {
+                memcpy(h->location, v, vl);
+                h->location[vl] = 0;
+            }
         } else if (ieq_prefix(line, "content-type")) {
             (void)proven_fmt_to(h->content_type, sizeof h->content_type, "{}", proven_arg_cstr(value_of(line)));
         }
@@ -281,17 +293,34 @@ static proven_err_t read_n(conn_t *c, uint8_t *out, size_t n) {
     return PROVEN_OK;
 }
 
+// Makes room for `need` bytes of body (at most max): from 4 KiB, doubling, never past max (+1 for
+// the end). A response of known length takes exactly that.
+static proven_err_t body_room(proven_allocator_t alloc, uint8_t **body, size_t *cap, size_t n, size_t need, size_t max) {
+    if (need <= *cap) return PROVEN_OK;
+    size_t c = *cap ? *cap : 4096;
+    while (c < need) c = c > max / 2 ? max : c * 2;
+    if (c > max) c = max;
+    uint8_t *nb = rp_mem_alloc(alloc, c + 1, 1);
+    if (nb == NULL) return PROVEN_ERR_NOMEM;
+    if (n) memcpy(nb, *body, n);
+    rp_mem_free(alloc, *body);
+    *body = nb;
+    *cap = c;
+    return PROVEN_OK;
+}
+
 static proven_err_t read_body(proven_allocator_t alloc, conn_t *c, const head_t *h, size_t max, uint8_t **out, size_t *len, const char **why) {
-    size_t cap = max, n = 0;
-    uint8_t *body = rp_mem_alloc(alloc, cap + 1, 1);
-    if (body == NULL) return PROVEN_ERR_NOMEM;
+    size_t cap = 0, n = 0;
+    uint8_t *body = NULL;
     proven_err_t err = PROVEN_OK;
     if (h->has_length) {
         if (h->length > max) {
             *why = TR_N("the response is larger than 4 MiB");
             err = PROVEN_ERR_OUT_OF_BOUNDS;
         } else {
-            err = read_n(c, body, h->length);
+            cap = h->length;
+            body = rp_mem_alloc(alloc, cap + 1, 1);
+            err = body == NULL ? PROVEN_ERR_NOMEM : read_n(c, body, h->length);
             n = h->length;
         }
     } else if (h->chunked) {
@@ -325,7 +354,8 @@ static proven_err_t read_body(proven_allocator_t alloc, conn_t *c, const head_t 
                 err = PROVEN_ERR_OUT_OF_BOUNDS;
                 break;
             }
-            err = read_n(c, body + n, size);
+            err = body_room(alloc, &body, &cap, n, n + size, max);
+            if (err == PROVEN_OK) err = read_n(c, body + n, size);
             n += size;
             if (err == PROVEN_OK) err = get_line(c, line, sizeof line, &total);
             if (err == PROVEN_OK && line[0]) err = PROVEN_ERR_INVALID_FORMAT;
@@ -336,7 +366,9 @@ static proven_err_t read_body(proven_allocator_t alloc, conn_t *c, const head_t 
         for (;;) {
             if (c->pos == c->len) {
                 err = fill(c);
-                if (err == PROVEN_ERR_EOF) {
+                // Over TLS the end is the server's close_notify; a connection that just stops may
+                // have been cut (RFC 9112 9.8), and the answer is not taken.
+                if (err == PROVEN_ERR_EOF && (c->tls == NULL || rp_tls_eof(c->tls))) {
                     err = PROVEN_OK;
                     break;
                 }
@@ -348,13 +380,19 @@ static proven_err_t read_body(proven_allocator_t alloc, conn_t *c, const head_t 
                 err = PROVEN_ERR_OUT_OF_BOUNDS;
                 break;
             }
+            err = body_room(alloc, &body, &cap, n, n + take, max);
+            if (err != PROVEN_OK) break;
             memcpy(body + n, c->buf + c->pos, take);
             c->pos += take;
             n += take;
         }
     }
+    if (err == PROVEN_OK && body == NULL) {          // an empty body: still a buffer of its own
+        body = rp_mem_alloc(alloc, 1, 1);
+        if (body == NULL) err = PROVEN_ERR_NOMEM;
+    }
     if (err != PROVEN_OK) {
-        if (*why == NULL) *why = err == PROVEN_ERR_AGAIN ? "the server did not finish the answer in time" : "the answer was cut off";
+        if (*why == NULL) *why = err == PROVEN_ERR_AGAIN ? "the server did not finish the answer in time" : err == PROVEN_ERR_NOMEM ? "out of memory" : "the answer was cut off";
         rp_mem_free(alloc, body);
         return err;
     }
@@ -527,6 +565,71 @@ static proven_err_t exchange(proven_allocator_t alloc, const rp_http_req_t *req,
     return err;
 }
 
+// RFC 3986 5.2.4: removes "." and ".." segments from a path (in place; the path starts with '/').
+static void remove_dots(char *p) {
+    char *in = p, *out = p;
+    while (*in) {
+        if (strncmp(in, "/./", 3) == 0) {
+            in += 2;
+        } else if (strcmp(in, "/.") == 0) {
+            in[1] = 0;
+        } else if (strncmp(in, "/../", 4) == 0 || strcmp(in, "/..") == 0) {
+            in += 3;
+            if (*in == 0) *--in = '/';             // "/.." ends as "/"
+            while (out > p && *--out != '/') {}
+        } else {
+            do {
+                *out++ = *in++;
+            } while (*in && *in != '/');
+        }
+    }
+    *out = 0;
+}
+
+// Whether a reference starts with a scheme ("name:" before any '/', '?' or '#').
+static bool has_scheme(const char *r) {
+    const char *q = r;
+    if (!((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z'))) return false;
+    while ((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z') || (*q >= '0' && *q <= '9') || *q == '+' || *q == '-' || *q == '.') ++q;
+    return *q == ':';
+}
+
+// The URL a redirect's Location names, resolved against the request (RFC 3986 5.2): an absolute
+// URL as it is, "//host/path" on the same scheme, "/path" on the same server, anything else
+// relative to the request's path. False when the result does not fit `cap`.
+static bool redirect_target(bool https, const char *host, uint16_t port, const char *path, const char *loc, char *url, size_t cap) {
+    char base[512];
+    const char *scheme = https ? "https" : "http";
+    if (has_scheme(loc)) return rp_fmt_n(proven_fmt_to(url, cap, "{}", proven_arg_cstr(loc))) >= 0 && strlen(loc) < cap;
+    if (loc[0] == '/' && loc[1] == '/') {
+        return rp_fmt_n(proven_fmt_to(url, cap, "{}:{}", proven_arg_cstr(scheme), proven_arg_cstr(loc))) >= 0 && strlen(scheme) + 1 + strlen(loc) < cap;
+    }
+    (void)proven_fmt_to(base, sizeof base, "{}://{}{}{}:{}", proven_arg_cstr(scheme), proven_arg_cstr(strchr(host, ':') ? "[" : ""), proven_arg_cstr(host),
+                        proven_arg_cstr(strchr(host, ':') ? "]" : ""), proven_arg_u32((unsigned)port));
+    char merged[2048];
+    if (loc[0] == '/') {
+        if (strlen(loc) >= sizeof merged) return false;
+        memcpy(merged, loc, strlen(loc) + 1);
+    } else {
+        // The request's path without its query, up to and with its last '/'.
+        size_t dir = strcspn(path, "?#");
+        while (dir > 0 && path[dir - 1] != '/') --dir;
+        if (dir == 0) merged[dir++] = '/';
+        else memcpy(merged, path, dir);
+        if (dir + strlen(loc) >= sizeof merged) return false;
+        memcpy(merged + dir, loc, strlen(loc) + 1);
+    }
+    // Dots only in the path part, not in a query.
+    size_t q = strcspn(merged, "?#");
+    char tail[2048];
+    memcpy(tail, merged + q, strlen(merged + q) + 1);
+    merged[q] = 0;
+    remove_dots(merged);
+    if (strlen(base) + strlen(merged) + strlen(tail) >= cap) return false;
+    (void)proven_fmt_to(url, cap, "{}{}{}", proven_arg_cstr(base), proven_arg_cstr(merged), proven_arg_cstr(tail));
+    return true;
+}
+
 proven_err_t rp_http_post(proven_allocator_t alloc, const rp_http_req_t *req, rp_http_resp_t *resp, const char **why) {
     memset(resp, 0, sizeof *resp);
     *why = NULL;
@@ -577,17 +680,13 @@ proven_err_t rp_http_post(proven_allocator_t alloc, const rp_http_req_t *req, rp
                 *why = TR_N("more than 3 redirects");
                 return PROVEN_ERR_OUT_OF_BOUNDS;
             }
-            if (head.location[0] == '/') {          // a path on the same server
-                char base[512];
-                (void)proven_fmt_to(base, sizeof base, "{}://{}{}{}:{}", proven_arg_cstr(https ? "https" : "http"), proven_arg_cstr(strchr(host, ':') ? "[" : ""), proven_arg_cstr(host), proven_arg_cstr(strchr(host, ':') ? "]" : ""), proven_arg_u32((unsigned)port));
-                if (strlen(base) + strlen(head.location) >= sizeof url) {
-                    *why = TR_N("the redirect location is too long");
-                    return PROVEN_ERR_OUT_OF_BOUNDS;
-                }
-                memcpy(url, base, strlen(base));
-                memcpy(url + strlen(base), head.location, strlen(head.location) + 1);
-            } else {
-                (void)proven_fmt_to(url, sizeof url, "{}", proven_arg_cstr(head.location));
+            if (head.location_long) {
+                *why = TR_N("the redirect location is too long");
+                return PROVEN_ERR_OUT_OF_BOUNDS;
+            }
+            if (!redirect_target(https, host, port, path, head.location, url, sizeof url)) {
+                *why = TR_N("the redirect location is too long");
+                return PROVEN_ERR_OUT_OF_BOUNDS;
             }
             continue;
         }

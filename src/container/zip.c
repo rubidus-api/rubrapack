@@ -342,6 +342,12 @@ proven_err_t rp_zip_data(proven_allocator_t alloc, const uint8_t *zip, size_t le
         *why = TR_N("a ZIP entry's data lies outside the file");
         return PROVEN_ERR_INVALID_FORMAT;
     }
+    // Deflate gives at most 258 bytes per 2 bits (1032:1): an entry claiming more than that from
+    // its bytes cannot inflate to its size. Refused before memory is taken for it (RFC-0035 F4).
+    if (e->method != 0 && e->size > e->csize * 1032 + 1024) {
+        *why = TR_N("a ZIP entry does not inflate to its size");
+        return PROVEN_ERR_INVALID_FORMAT;
+    }
     uint8_t *buf = rp_mem_alloc(alloc, (size_t)e->size + 1, 1);
     if (buf == NULL) return PROVEN_ERR_NOMEM;
     if (e->method == 0) {

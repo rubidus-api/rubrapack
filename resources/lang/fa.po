@@ -1169,6 +1169,9 @@ msgstr "[{1}{2}{3}] به '{4}' نیاز دارد"
 msgid "\\{} escape is not a Unicode scalar value"
 msgstr "دنباله گریز \\{1} یک مقدار اسکالر یونیکد نیست"
 
+msgid "\\{} escape of U+0000 (a value cannot hold it)"
+msgstr "دنباله گریز \\{1} مقدار U+0000 می‌دهد (یک مقدار نمی‌تواند آن را نگه دارد)"
+
 msgid "`lint --previous`: this package would not upgrade the previous one cleanly"
 msgstr "`lint --previous`: این بسته نسخه قبلی را به‌طور تمیز ارتقا نمی‌داد"
 
