@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 Your own dialog pages — rubrapack Manual</title><link rel="alternate" hreflang="ko" href="../../ko/manual/tutorial-14-your-own-pages.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">rubrapack Manual</a></strong><span class="cur"> › ch. 14</span></span><span class="bar-nav"><a class="nb prev" href="tutorial-13-running-your-program.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="tutorial-15-cabinets-and-architectures.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>In this chapter</strong></div><div class="here-body"><a class="lv3" href="#the-source"><span class="tf-no">14.1</span>The source</a><a class="lv3" href="#a-page-dialogid"><span class="tf-no">14.2</span>A page: [dialog.ID]</a><a class="lv3" href="#where-things-go-on-the-page"><span class="tf-no">14.3</span>Where things go on the page</a><a class="lv3" href="#controls-dialog-controlid"><span class="tf-no">14.4</span>Controls: [dialog-control.ID]</a><a class="lv3" href="#pictures-while-it-installs-billboardid"><span class="tf-no">14.5</span>Pictures while it installs: [billboard.ID]</a><a class="lv3" href="#your-own-ui-dll-ui-embedded"><span class="tf-no">14.6</span>Your own UI DLL: [ui] embedded</a><a class="lv3" href="#every-value-needs-a-default-propertyname"><span class="tf-no">14.7</span>Every value needs a default: [property.NAME]</a><a class="lv3" href="#try-it"><span class="tf-no">14.8</span>Try it</a><a class="lv3" href="#what-happened-inside"><span class="tf-no">14.9</span>What happened inside</a></div></div>
+<main id="content"><div class="wrap">
+<h2>14 Your own dialog pages</h2><p>Goal: add a page "Options" after the install folder, where the user picks a greeting style, types a name, chooses a language from a list and decides about the desktop shortcut - and store the answers in the registry.</p><h3 id="the-source">14.1 The source<a class="plink" href="#the-source" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang="toml"><em><span class="tok-c">#</span></em><em><span class="tok-c"> tutorial 14: hello.toml</span></em>
+format <span class="tok-x">=</span> <span class="tok-n">1</span>
+
+<span class="tok-x">[</span>package<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello</span><span class="tok-s">"</span>
+manufacturer <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Example Software</span><span class="tok-s">"</span>
+version <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">$(VERSION)</span><span class="tok-s">"</span>
+arch <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">x64</span><span class="tok-s">"</span>
+upgrade-code <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">{3F2A6C1D-8B4E-4F7A-9C2D-5E6F7A8B9C0D}</span><span class="tok-s">"</span>
+ui <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">installdir</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>define<span class="tok-x">]</span>
+VERSION <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">1.12.0</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>ui<span class="tok-x">]</span>
+languages <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">ko</span><span class="tok-s">"</span><span class="tok-x">]</span>
+
+<span class="tok-x">[</span>dialog<span class="tok-x">.</span>Options<span class="tok-x">]</span>
+after <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">RpInstallDirDlg</span><span class="tok-s">"</span>
+title <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+title-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">선택 사항</span><span class="tok-s">"</span>
+description <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Choose how Hello greets you.</span><span class="tok-s">"</span>
+description-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello 가 인사하는 방식을 고르십시오.</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>ModeLabel<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">text</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">55</span>
+width <span class="tok-x">=</span> <span class="tok-n">330</span>
+height <span class="tok-x">=</span> <span class="tok-n">12</span>
+text <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Greeting &amp;style:</span><span class="tok-s">"</span>
+text-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">인사 방식(&amp;S):</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>Mode<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">radio</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">70</span>
+width <span class="tok-x">=</span> <span class="tok-n">200</span>
+height <span class="tok-x">=</span> <span class="tok-n">42</span>
+property <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">GREETING_STYLE</span><span class="tok-s">"</span>
+values <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">friendly</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">formal</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">silent</span><span class="tok-s">"</span><span class="tok-x">]</span>
+labels <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">&amp;Friendly</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">F&amp;ormal</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">S&amp;ilent</span><span class="tok-s">"</span><span class="tok-x">]</span>
+labels-ko <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">친근하게(&amp;F)</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">정중하게(&amp;O)</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">조용히(&amp;I)</span><span class="tok-s">"</span><span class="tok-x">]</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>NameLabel<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">text</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">122</span>
+width <span class="tok-x">=</span> <span class="tok-n">330</span>
+height <span class="tok-x">=</span> <span class="tok-n">12</span>
+text <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">&amp;Your name:</span><span class="tok-s">"</span>
+text-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">이름(&amp;Y):</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>Name<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">edit</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">136</span>
+width <span class="tok-x">=</span> <span class="tok-n">200</span>
+height <span class="tok-x">=</span> <span class="tok-n">18</span>
+property <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">GREETING_NAME</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>LanguageLabel<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">text</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">164</span>
+width <span class="tok-x">=</span> <span class="tok-n">330</span>
+height <span class="tok-x">=</span> <span class="tok-n">12</span>
+text <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">&amp;Greeting language:</span><span class="tok-s">"</span>
+text-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">인사 언어(&amp;G):</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>Language<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">combo</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">178</span>
+width <span class="tok-x">=</span> <span class="tok-n">200</span>
+height <span class="tok-x">=</span> <span class="tok-n">16</span>
+property <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">GREETING_LANGUAGE</span><span class="tok-s">"</span>
+values <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">en</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">ko</span><span class="tok-s">"</span><span class="tok-x">]</span>
+labels <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">English</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">Korean</span><span class="tok-s">"</span><span class="tok-x">]</span>
+labels-ko <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">영어</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">한국어</span><span class="tok-s">"</span><span class="tok-x">]</span>
+
+<span class="tok-x">[</span>dialog-control<span class="tok-x">.</span>DesktopBox<span class="tok-x">]</span>
+dialog <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Options</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">checkbox</span><span class="tok-s">"</span>
+x <span class="tok-x">=</span> <span class="tok-n">20</span>
+y <span class="tok-x">=</span> <span class="tok-n">204</span>
+width <span class="tok-x">=</span> <span class="tok-n">330</span>
+height <span class="tok-x">=</span> <span class="tok-n">16</span>
+property <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">DESKTOP_SHORTCUT</span><span class="tok-s">"</span>
+text <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Create a &amp;desktop shortcut</span><span class="tok-s">"</span>
+text-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">바탕화면 바로가기 만들기(&amp;D)</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>property<span class="tok-x">.</span>GREETING_STYLE<span class="tok-x">]</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">friendly</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>property<span class="tok-x">.</span>GREETING_NAME<span class="tok-x">]</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">friend</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>property<span class="tok-x">.</span>GREETING_LANGUAGE<span class="tok-x">]</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">en</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>property<span class="tok-x">.</span>DESKTOP_SHORTCUT<span class="tok-x">]</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">1</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dir<span class="tok-x">.</span>INSTALLDIR<span class="tok-x">]</span>
+path <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">$(ProgramFiles)/Hello</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>file<span class="tok-x">.</span>Hello<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR</span><span class="tok-s">"</span>
+source <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">dist/hello.exe</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>StyleValue<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Style</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[GREETING_STYLE]</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>NameValue<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Name</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[GREETING_NAME]</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>LanguageValue<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Language</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[GREETING_LANGUAGE]</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>shortcut<span class="tok-x">.</span>StartMenu<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Programs</span><span class="tok-s">"</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello</span><span class="tok-s">"</span>
+target <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>shortcut<span class="tok-x">.</span>Desktop<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Desktop</span><span class="tok-s">"</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello</span><span class="tok-s">"</span>
+target <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span>
+when <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">DESKTOP_SHORTCUT</span><span class="tok-s">"</span></code></pre><h3 id="a-page-dialogid">14.2 A page: <code>[dialog.ID]</code><a class="plink" href="#a-page-dialogid" aria-label="Link to this section" title="Link to this section">#</a></h3><figure class="tbl"><div class="tblwrap"><table><tr><th>Key</th><th>Meaning</th></tr><tr><td><code>after</code></td><td>the page it follows: <code>RpWelcomeDlg</code>, <code>RpLicenseDlg</code> (with a license), <code>RpInstallDirDlg</code> (<code>installdir</code>, <code>features</code>), <code>RpCustomizeDlg</code> (<code>features</code>), or another page of yours</td></tr><tr><td><code>title</code>, <code>description</code></td><td>the heading and the line under it in the banner (default title: the product name)</td></tr><tr><td><code>title-​xx</code>, <code>description-​xx</code></td><td>the same in another language of <code>[ui] languages</code></td></tr></table></div></figure><p>The page gets the same banner and Back / Next / Cancel buttons as the built-in ones; you fill its body. Several pages after the same page come in ID order. In <code>minimal</code> the last page's button says Install; in the other sets the "ready" page always comes last. Pages work with <code>minimal</code>, <code>installdir</code> and <code>features</code>.</p><h3 id="where-things-go-on-the-page">14.3 Where things go on the page<a class="plink" href="#where-things-go-on-the-page" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Positions and sizes are in <em>dialog units</em>, not pixels: Windows scales them to the font, so a page looks the same at any screen size. Every page is 370 x 270 units:</p><pre><code data-lang> x=0                                                         x=370
+ +--------------------------------------------------------------+ y=0
+ | Title (banner)                                               |
+ | Description                                                  |
+ +--------------------------------------------------------------+ y=44
+ |                                                              | y=45
+ |   your controls go here: x from 0 to 370, y from 45 to 234   |
+ |                                                              |
+ +--------------------------------------------------------------+ y=234
+ |                          [ &lt; Back ] [ Next > ]   [ Cancel ]  | y=243
+ +--------------------------------------------------------------+ y=270</code></pre><p>Tab moves through your controls from top to bottom, then left to right.</p><h3 id="controls-dialog-controlid">14.4 Controls: <code>[dialog-control.ID]</code><a class="plink" href="#controls-dialog-controlid" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Every control names its <code>dialog</code>, a <code>type</code>, and <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>:</p><figure class="tbl"><div class="tblwrap"><table><tr><th><code>type</code></th><th>Shows</th><th>Property</th></tr><tr><td><code>text</code></td><td>a label (<code>text</code>)</td><td>-</td></tr><tr><td><code>checkbox</code></td><td>a tick box with a label</td><td>set to <code>1</code> when ticked, removed when not</td></tr><tr><td><code>edit</code></td><td>a line to type in</td><td>the text typed</td></tr><tr><td><code>radio</code></td><td>one button per value, one chosen</td><td>one of <code>values</code></td></tr><tr><td><code>combo</code></td><td>a drop-down list</td><td>one of <code>values</code></td></tr><tr><td><code>listbox</code></td><td>a list, one chosen</td><td>one of <code>values</code></td></tr><tr><td><code>bitmap</code></td><td>a picture from a <code>.​bmp</code> named by <code>image</code></td><td>-</td></tr></table></div></figure><ul><li><code>values</code> (1 to 32 strings) are what the property receives; <code>labels</code> what the user sees, in the same order (default: the values). <code>labels-xx</code> and <code>text-xx</code> translate them.</li><li>A <code>bitmap</code> control shows <code>image = "pic.bmp"</code> (Windows Installer shows BMP only), stretched to the control's rectangle; it has no property and Tab skips it.</li><li>A radio group needs about 12 units of height per value.</li><li>In a label, <code>&amp;</code> marks the Alt key: on a <code>text</code> in front of an <code>edit</code>, Alt+Y jumps to the edit.</li><li>Control IDs <code>Banner</code>, <code>Title</code>, <code>Description</code>, <code>BannerLine</code>, <code>BottomLine</code>, <code>Back</code>, <code>Next</code>, <code>Cancel</code> belong to the frame; page IDs starting with <code>Rp</code> are rubrapack's. At most 64 controls a page.</li></ul><h3 id="pictures-while-it-installs-billboardid">14.5 Pictures while it installs: <code>[billboard.ID]</code><a class="plink" href="#pictures-while-it-installs-billboardid" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A <code>[billboard.ID]</code> shows a <code>.bmp</code> on the progress page while a feature's files copy. Give it an <code>image</code>, the <code>feature</code> it goes with, and an <code>order</code>:</p><pre><code data-lang="toml"><span class="tok-x">[</span>billboard<span class="tok-x">.</span>Welcome<span class="tok-x">]</span>
+image <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">ads/welcome.bmp</span><span class="tok-s">"</span>
+feature <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Main</span><span class="tok-s">"</span>
+order <span class="tok-x">=</span> <span class="tok-n">1</span></code></pre><p>Several billboards for one feature cycle in <code>order</code> while that feature installs. Billboards are an MSI thing; an MSIX installs all at once and refuses them.</p><h3 id="your-own-ui-dll-ui-embedded">14.6 Your own UI DLL: <code>[ui] embedded</code><a class="plink" href="#your-own-ui-dll-ui-embedded" aria-label="Link to this section" title="Link to this section">#</a></h3><p>If you have written a whole installer UI as a DLL, name it with <code>embedded</code> and rubrapack carries it in the package; Windows runs it instead of these dialogs (so you can set <code>ui = "none"</code>):</p><pre><code data-lang="toml"><span class="tok-x">[</span>ui<span class="tok-x">]</span>
+embedded <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">ui/myui.dll</span><span class="tok-s">"</span></code></pre><p>The DLL exports <code>InitializeEmbeddedUI</code>, <code>EmbeddedUIHandler</code> and <code>ShutdownEmbeddedUI</code>. It is skipped for a silent install and inside a chain (where <code>setup.exe</code> drives the UI), and it is an MSI feature.</p><h3 id="every-value-needs-a-default-propertyname">14.7 Every value needs a default: <code>[property.NAME]</code><a class="plink" href="#every-value-needs-a-default-propertyname" aria-label="Link to this section" title="Link to this section">#</a></h3><p>The dialogs only <em>collect</em> values. A silent installation (<code>/qn</code>) shows no page and uses the properties as they are - so each property a control sets has a <code>[property.*]</code> with its default, and for <code>radio</code> and <code>combo</code> that default must be one of the <code>values</code>. The same properties can be given on the command line:</p><pre><code data-lang>msiexec /i hello.msi /qn GREETING_STYLE=formal GREETING_NAME=Ada DESKTOP_SHORTCUT=""</code></pre><p>rubrapack makes the properties of your controls secure by itself, so they reach the elevated part of the installation: <code>[registry.StyleValue]</code> writes <code>[GREETING_STYLE]</code>, and the desktop shortcut's <code>when = "DESKTOP_SHORTCUT"</code> sees the tick box.</p><h3 id="try-it">14.8 Try it<a class="plink" href="#try-it" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Install: after the folder page comes "Options" with your controls; Back returns to the folder, Next goes to "ready". With Korean chosen on the language page, the page and the labels are Korean. After installing, <code>regedit</code> shows <code>Style</code>, <code>Name</code> and <code>Language</code> under <code>HKLM\SOFTWARE\Example Software\Hello</code>; the desktop shortcut exists only if the box was ticked.</p><figure class="fig"><img src="img/ch14-options.png" alt="The page &quot;Options&quot; in English" loading="lazy"><p class="float-caption">Figure 14.1 — The page "Options" in English</p></figure><h3 id="what-happened-inside">14.9 What happened inside<a class="plink" href="#what-happened-inside" aria-label="Link to this section" title="Link to this section">#</a></h3><p>The page is rows of the <code>Control</code> table - the frame's and yours - and its buttons are rows of <code>ControlEvent</code>:</p><pre><code data-lang>C:\work\hello> rubrapack inspect hello.msi ControlEvent
+...
+RpInstallDirDlg Next  NewDialog Options 1 1
+Options Back  NewDialog RpInstallDirDlg 1 1
+Options Next  NewDialog RpReadyDlg  1 1
+RpReadyDlg  Back  NewDialog Options 1 1
+...</code></pre><p>"When Next on the folder page is pressed, show Options"; Options' Back and Next lead to the neighbours. rubrapack rewires the built-in pages to fit your page in. In <code>Control</code>, the attribute numbers are bit flags again (1 visible, 2 enabled, 65536 transparent, …).</p>
+<div class="nav"><a href="tutorial-13-running-your-program.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="tutorial-15-cabinets-and-architectures.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/manual/tutorial-14-your-own-pages.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-en.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack on GitHub", "t_home": "rubidus-api.github.io - every published project", "t_repos": "github.com/rubidus-api - every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

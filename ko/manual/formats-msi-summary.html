@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33 요약 정보 — rubrapack 매뉴얼</title><link rel="alternate" hreflang="en" href="../../en/manual/formats-msi-summary.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">rubrapack 매뉴얼</a></strong><span class="cur"> › 33장</span></span><span class="bar-nav"><a class="nb prev" href="formats-msi-database.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="formats-msi-package.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#배치-spec-observed"><span class="tf-no">33.1</span>배치 [spec] [observed]</a><a class="lv3" href="#설치-패키지가-정하는-속성"><span class="tf-no">33.2</span>설치 패키지가 정하는 속성</a><a class="lv3" href="#코드-페이지-함정---요약-문자열은-ascii-로-observed"><span class="tf-no">33.3</span>코드 페이지 함정 - 요약 문자열은 ASCII 로 [observed]</a><a class="lv3" href="#실제-예-튜토리얼의-hellomsi"><span class="tf-no">33.4</span>실제 예: 튜토리얼의 hello.msi</a></div></div>
+<main id="content"><div class="wrap">
+<h2>33 요약 정보</h2><p>모든 패키지에는 <code>\x05SummaryInformation</code> 스트림이 있다(첫 글자는 U+0005, 이름은 압축하지 않는다). [MS-OLEPS]가 정한 OLE 속성 집합이고, Microsoft Learn("Summary Information Stream Property Set")이 설치 패키지가 어떤 속성을 쓰는지 알려 준다.</p><h3 id="배치-spec-observed">33.1 배치 [spec] [observed]<a class="plink" href="#배치-spec-observed" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><pre><code data-lang>u16  바이트 순서     FFFE
+u16  판              0 (msi.dll 은 0 을 쓴다)
+u32  OS 필드         msi.dll 은 0x00020206 을 쓴다
+16   CLSID           0
+u32  구역 수         1
+16   FMTID           F29F85E0-4FF9-1068-AB91-08002B27B3D9, 저장은 E0 85 9F F2 F9 4F 68 10 AB 91 08 00 2B 27 B3 D9
+u32  구역 오프셋     48
+
+구역:
+u32  구역 크기
+u32  속성 수
+수만큼 (u32 속성 id, u32 구역 처음부터의 오프셋)
+값들, 각각 4바이트 배수로 채움:
+  VT_I2 (2)        u32 형식, i16 값, 채움 2바이트
+  VT_I4 (3)        u32 형식, i32 값
+  VT_LPSTR (30)    u32 형식, NUL 포함 u32 바이트 수, 바이트, NUL, 채움
+  VT_FILETIME (64) u32 형식, 1601-01-01 UTC 부터의 100ns 간격 수 u64</code></pre><h3 id="설치-패키지가-정하는-속성">33.2 설치 패키지가 정하는 속성<a class="plink" href="#설치-패키지가-정하는-속성" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><figure class="tbl"><div class="tblwrap"><table><tr><th>Id</th><th>이름</th><th>형식</th><th>값</th></tr><tr><td>2</td><td>Title</td><td>LPSTR</td><td>예 <code>Installation Database</code></td></tr><tr><td>3</td><td>Subject</td><td>LPSTR</td><td>제품 이름</td></tr><tr><td>4</td><td>Author</td><td>LPSTR</td><td>제조사</td></tr><tr><td>5</td><td>Keywords</td><td>LPSTR</td><td>예 <code>Installer</code></td></tr><tr><td>7</td><td>Template</td><td>LPSTR</td><td><code>&lt;플랫폼>​;&lt;언어 id></code>: <code>x64;1033</code>, <code>Arm64;1042</code>, <code>Intel;1033</code></td></tr><tr><td>9</td><td>Revision Number</td><td>LPSTR</td><td><strong>패키지 코드</strong>: GUID, 서로 다른 패키지 파일마다 새로</td></tr><tr><td>12, 13</td><td>Create / Last Save time</td><td>FILETIME</td><td>선택</td></tr><tr><td>14</td><td>Page Count</td><td>I4</td><td>최소 설치 엔진 판: x64 와 x86 은 200, Arm64 는 500</td></tr><tr><td>15</td><td>Word Count</td><td>I4</td><td>비트 1 = 파일이 (캐비닛에) 압축되어 있음; 보통 패키지는 2</td></tr><tr><td>18</td><td>Creating Application</td><td>LPSTR</td><td>아무것</td></tr></table></div></figure><h3 id="코드-페이지-함정---요약-문자열은-ascii-로-observed">33.3 코드 페이지 함정 - 요약 문자열은 ASCII 로 [observed]<a class="plink" href="#코드-페이지-함정---요약-문자열은-ascii-로-observed" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>속성 1(<code>CodePage</code>, VT_I2)은 LPSTR 바이트의 인코딩을 말한다. Windows 11 25H2 에서:</p><ul><li><strong>65001:</strong> <code>msi.dll</code> 은 문자열을 UTF-8 로 제대로 쓰지만, 코드 페이지를 부호 있는 값 -535 로 다시 읽어 모든 문자열 변환에 실패하고(설치 로그: "Failed to retrieve # 9 summary info property. GetLastError returned 87, the code page is -535") 오류 1620 으로 패키지를 거부한다.</li><li><strong>1200(UTF-16):</strong> 똑같이 거부한다(로그: "… the code page is 1200"). [MS-OLEPS]대로 완전한 UTF-16 문자열과 바이트 수를 써도 그렇다.</li><li><strong>코드 페이지 속성 없음, ASCII 문자열:</strong> 설치된다.</li></ul><p>그러니 속성 1 은 빼고 요약 문자열은 모두 ASCII 로 쓴다. 지역화한 제품 이름은 데이터베이스 코드 페이지를 쓰는 <code>Property</code> 표(<code>ProductName</code>)에 둔다 - 거기서는 65001 이 통한다(<a href="formats-msi-database.html">복합 파일 속의 MSI 데이터베이스</a> 참고).</p><h3 id="실제-예-튜토리얼의-hellomsi">33.4 실제 예: 튜토리얼의 hello.msi<a class="plink" href="#실제-예-튜토리얼의-hellomsi" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>튜토리얼의 첫 패키지: 스트림은 336 바이트다. 머리는:</p><figure class="tbl"><div class="tblwrap"><table><tr><th>오프셋</th><th>바이트</th><th>필드</th><th>값</th></tr><tr><td><code>0x00</code></td><td><code>fe ff</code></td><td>바이트 순서</td><td>0xFFFE</td></tr><tr><td><code>0x04</code></td><td><code>06 02 02 00</code></td><td>OS</td><td>0x00020206</td></tr><tr><td><code>0x18</code></td><td><code>01 00 00 00</code></td><td>구역 수</td><td>1</td></tr><tr><td><code>0x1C</code></td><td><code>e0 85 9f f2 ...</code></td><td>FMTID</td><td><code>F29F85E0-...</code></td></tr><tr><td><code>0x2C</code></td><td><code>30 00 00 00</code></td><td>구역 오프셋</td><td>48</td></tr><tr><td><code>0x30</code></td><td><code>20 01 00 00</code></td><td>구역 크기</td><td>288</td></tr><tr><td><code>0x34</code></td><td><code>09 00 00 00</code></td><td>속성 수</td><td>9</td></tr></table></div></figure><p>그 뒤에 (속성 번호, 오프셋) 짝 9개와 값들:</p><figure class="tbl"><div class="tblwrap"><table><tr><th>속성</th><th>오프셋</th><th>종류</th><th>원래 바이트</th><th>값</th></tr><tr><td>2</td><td><code>0x80</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 16 00 00 00 49 6e 73 74 61 6c 6c 61 ...</code></td><td><code>Installation Database</code></td></tr><tr><td>3</td><td><code>0xA0</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 06 00 00 00 48 65 6c 6c 6f 00</code></td><td><code>Hello</code></td></tr><tr><td>4</td><td><code>0xB0</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 11 00 00 00 45 78 61 6d 70 6c 65 20 ...</code></td><td><code>Example Software</code></td></tr><tr><td>5</td><td><code>0xCC</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 0a 00 00 00 49 6e 73 74 61 6c 6c 65 ...</code></td><td><code>Installer</code></td></tr><tr><td>7</td><td><code>0xE0</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 09 00 00 00 78 36 34 3b 31 30 33 33 ...</code></td><td><code>x64;1033</code></td></tr><tr><td>9</td><td><code>0xF4</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 27 00 00 00 7b 43 38 33 45 39 36 36 ...</code></td><td><code>{C83E966A-​3978-​82D6-​97F2-​87E658F03D91}</code></td></tr><tr><td>14</td><td><code>0x124</code></td><td>VT_I4</td><td><code>03 00 00 00 c8 00 00 00</code></td><td>200</td></tr><tr><td>15</td><td><code>0x12C</code></td><td>VT_I4</td><td><code>03 00 00 00 02 00 00 00</code></td><td>2</td></tr><tr><td>18</td><td><code>0x134</code></td><td>VT_LPSTR</td><td><code>1e 00 00 00 11 00 00 00 72 75 62 72 61 70 61 63 ...</code></td><td><code>rubrapack 0.​69.​0</code></td></tr></table></div></figure><p>문자열 값은 형식(30), NUL 을 포함한 바이트 수, 바이트, NUL, 그리고 4 의 배수까지 채움이다. 속성 9 인 패키지 코드는 <code>--reproducible</code> 이면 내용에서 끌어내고, 없으면 빌드마다 새것이다.</p>
+<div class="nav"><a href="formats-msi-database.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="formats-msi-package.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/manual/formats-msi-summary.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-ko.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack 의 GitHub 저장소", "t_home": "rubidus-api.github.io - 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api - 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

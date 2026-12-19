@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 설치하는 동안 내 프로그램 실행하기 — rubrapack 매뉴얼</title><link rel="alternate" hreflang="en" href="../../en/manual/tutorial-13-running-your-program.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">rubrapack 매뉴얼</a></strong><span class="cur"> › 13장</span></span><span class="bar-nav"><a class="nb prev" href="tutorial-12-services-fonts-permissions.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="tutorial-14-your-own-pages.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#왜-그냥-프로그램을-실행하면-안-되나"><span class="tf-no">13.1</span>왜 그냥 프로그램을 실행하면 안 되나?</a><a class="lv3" href="#원본"><span class="tf-no">13.2</span>원본</a><a class="lv3" href="#actionid"><span class="tf-no">13.3</span>[action.ID]</a><a class="lv3" href="#무엇이-언제-도나"><span class="tf-no">13.4</span>무엇이 언제 도나</a><a class="lv3" href="#해-보기"><span class="tf-no">13.5</span>해 보기</a><a class="lv3" href="#안에서-무슨-일이-일어났나"><span class="tf-no">13.6</span>안에서 무슨 일이 일어났나</a><a class="lv3" href="#동작-하나-그리고-파일-옮기기"><span class="tf-no">13.7</span>동작 하나, 그리고 파일 옮기기</a></div></div>
+<main id="content"><div class="wrap">
+<h2>13 설치하는 동안 내 프로그램 실행하기</h2><p>목표: 파일이 자리 잡은 뒤 <code>hello.exe --register</code> 를 실행해 Hello 가 어딘가(다른 프로그램, 플러그인 호스트, 시스템)에 자신을 등록하게 하고, 제거하기 전에는 <code>hello.exe --unregister</code> 를 실행한다. 그리고 무언가 실패하면 모두 되돌린다.</p><h3 id="왜-그냥-프로그램을-실행하면-안-되나">13.1 왜 그냥 프로그램을 실행하면 안 되나?<a class="plink" href="#왜-그냥-프로그램을-실행하면-안-되나" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>설치는 트랜잭션이다: 40단계가 실패하면 Windows Installer 는 1~39단계를 되돌려 컴퓨터를 원래대로 한다. 내가 실행한 프로그램은 그 밖에 있다 - Windows 는 그 프로그램이 한 일을 어떻게 되돌릴지 모른다. 그래서 rubrapack 은 명령을 <em>둘</em> 받는다. 하는 것과 되돌리는 것. 그리고 일이 어떻게 흘러가든 알맞은 것이 돌게 꾸민다.</p><h3 id="원본">13.2 원본<a class="plink" href="#원본" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><pre><code data-lang="toml"><em><span class="tok-c">#</span></em><em><span class="tok-c"> tutorial 13: hello.toml</span></em>
+format <span class="tok-x">=</span> <span class="tok-n">1</span>
+
+<span class="tok-x">[</span>package<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello</span><span class="tok-s">"</span>
+manufacturer <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Example Software</span><span class="tok-s">"</span>
+version <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">$(VERSION)</span><span class="tok-s">"</span>
+arch <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">x64</span><span class="tok-s">"</span>
+upgrade-code <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">{3F2A6C1D-8B4E-4F7A-9C2D-5E6F7A8B9C0D}</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>define<span class="tok-x">]</span>
+VERSION <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">1.11.0</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dir<span class="tok-x">.</span>INSTALLDIR<span class="tok-x">]</span>
+path <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">$(ProgramFiles)/Hello</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>file<span class="tok-x">.</span>Hello<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR</span><span class="tok-s">"</span>
+source <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">dist/hello.exe</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>action<span class="tok-x">.</span>Register<span class="tok-x">]</span>
+run <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span>
+do <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">--register</span><span class="tok-s">"</span>
+undo <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">--unregister</span><span class="tok-s">"</span></code></pre><h3 id="actionid">13.3 <code>[action.ID]</code><a class="plink" href="#actionid" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><figure class="tbl"><div class="tblwrap"><table><tr><th>키</th><th>뜻</th></tr><tr><td><code>run</code></td><td>프로그램: <code>file:</code> 과 이 패키지가 설치하는 <code>.​exe</code> 의 ID</td></tr><tr><td><code>do</code></td><td>설치 뒤의 인자 - 복구 때 다시</td></tr><tr><td><code>undo</code></td><td>제거 때, 파일을 지우기 전의 인자</td></tr><tr><td><code>check</code></td><td>아직 효과가 없다: rubrapack 이 경고한다(<code>RP1318</code>). 쓰지 않는다</td></tr></table></div></figure><p>인자는 쓴 그대로 넘어간다: 서식 문자열이 <em>아니어서</em> <code>[INSTALLDIR]</code> 은 글자 <code>[INSTALLDIR]</code> 그대로 도착한다. 프로그램은 자기 자리(자기 경로)를 알고, 대개 그것이면 충분하다.</p><p>두 명령 모두:</p><ul><li>아무것도 묻지 않고 끝나야 한다: 창 없이 돌고, 대답해 줄 사람이 없다.</li><li>두 번 실행해도 안전해야 한다(이미 등록된 것을 등록: 괜찮음).</li><li>실패를 0 이 아닌 종료 코드로 알린다 - 그러면 설치가 실패하고 되돌려진다.</li></ul><p>컴퓨터 전체 패키지에서는 설치 파일의 관리자 권한으로, 사용자별 패키지에서는 사용자로 돈다.</p><h3 id="무엇이-언제-도나">13.4 무엇이 언제 도나<a class="plink" href="#무엇이-언제-도나" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><figure class="tbl"><div class="tblwrap"><table><tr><th>상황</th><th>도는 것</th></tr><tr><td>첫 설치</td><td>파일 설치 뒤 <code>do</code></td></tr><tr><td>복구</td><td><code>do</code> 다시</td></tr><tr><td>제거</td><td><code>undo</code>, 그다음 파일이 사라짐</td></tr><tr><td>새 판으로 업그레이드</td><td>옛 판의 <code>undo</code>(옛 판 제거), 그다음 새 판의 <code>do</code></td></tr><tr><td><code>do</code> 가 돈 뒤 설치 실패</td><td>되돌리기의 일부로 <code>undo</code></td></tr><tr><td><code>undo</code> 가 돈 뒤 제거 실패</td><td><code>do</code>, 그리고 파일이 돌아옴</td></tr></table></div></figure><h3 id="해-보기">13.5 해 보기<a class="plink" href="#해-보기" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>이런 일을 하는 진짜 프로그램은 인자를 읽고, 예를 들어 레지스트리 값을 쓰거나 등록 인터페이스를 부른다. 순서를 보려면 <code>hello.exe</code> 가 인자를 기록 파일에 쓰게 하고, 설치, 복구, 제거를 한 뒤 기록을 읽는다.</p><h3 id="안에서-무슨-일이-일어났나">13.6 안에서 무슨 일이 일어났나<a class="plink" href="#안에서-무슨-일이-일어났나" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><pre><code data-lang>C:\work\hello> rubrapack inspect hello.msi CustomAction
+RP_Register_Do  3090  Hello --register
+RP_Register_DoRollback  3410  Hello --unregister
+RP_Register_RedoRollback  3410  Hello --register
+RP_Register_Undo  3090  Hello --unregister
+RP_Register_UndoRollback  3410  Hello --register</code></pre><p><em>사용자 지정 동작</em>이 다섯이다. 형식 수는 비트 플래그를 더한 것이다: 18("이 패키지가 설치한 <code>.exe</code> 실행") + 1024 ("지연": 설치 스크립트 안에서 파일 복사와 차례를 맞춰 돈다) + 2048("가장 없음": 설치 파일의 권한으로) = 3090. 되돌리기 짝은 256("되돌릴 때만 실행")과 64("종료 코드 무시")를 더한다. <code>InstallExecuteSequence</code> 는 이것들을 파일 동작 둘레에 두고, 각각 <code>hello.exe</code> 컴포넌트의 상태에 대한 조건을 단다:</p><pre><code data-lang>RP_Register_UndoRollback  $C_185f...=2 AND ?C_185f...=3 3400
+RP_Register_Undo  $C_185f...=2 AND ?C_185f...=3 3401
+RemoveFiles   3500
+InstallFiles    4000
+RP_Register_DoRollback  $C_185f...>2 AND ?C_185f...&lt;>3  4001
+RP_Register_RedoRollback  $C_185f...>2 AND ?C_185f...=3 4002
+RP_Register_Do  $C_185f...>2  4003</code></pre><p><code>$C</code> 는 컴포넌트가 갈 상태(2 없음, 3 설치됨), <code>?C</code> 는 지금 상태다. "설치되어 있다가 사라짐"이면 undo, "들어옴"이면 do 가 돈다.</p><h3 id="동작-하나-그리고-파일-옮기기">13.7 동작 하나, 그리고 파일 옮기기<a class="plink" href="#동작-하나-그리고-파일-옮기기" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>위의 한 쌍이 보통의 경우다. 동작 하나만 필요할 때 — 고른 순간에 무언가를 한 번 실행할 때 — 는 <code>undo</code> 없이 <code>phase</code> 를 둔 <code>[action.*]</code> 하나를 쓴다:</p><pre><code data-lang="toml"><span class="tok-x">[</span>action<span class="tok-x">.</span>Warm<span class="tok-x">]</span>
+dll <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:HelperDll</span><span class="tok-s">"</span>    <em><span class="tok-c">#</span></em><em><span class="tok-c"> 또는 run = "file:MainExe" 와 args, 또는 패키지 안 binary = "ca.dll"</span></em>
+entry <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">WarmCache</span><span class="tok-s">"</span>
+phase <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">deferred</span><span class="tok-s">"</span>        <em><span class="tok-c">#</span></em><em><span class="tok-c"> immediate, deferred(기본), commit, rollback</span></em>
+as <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">system</span><span class="tok-s">"</span>             <em><span class="tok-c">#</span></em><em><span class="tok-c"> system 또는 user</span></em>
+data <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[INSTALLDIR]</span><span class="tok-s">"</span>     <em><span class="tok-c">#</span></em><em><span class="tok-c"> DLL 이 이 값을 읽는다; before / after / sequence 로 자리를 정한다</span></em></code></pre><p><code>before</code>, <code>after</code>, <code>sequence</code> 로 자리를 정하고, <code>ignore-exit = true</code> 면 동작이 무엇을 돌려주든 설치가 이어진다.</p><p>Windows Installer 의 나머지를 채우는 MSI 전용 표도 몇 개 있다: <code>[move.*]</code> 는 파일을 옮기고(<code>from</code>, <code>name</code>, <code>to</code>, <code>new-name</code>, <code>copy</code>), <code>[odbc-driver.*]</code> 와 <code>[odbc-source.*]</code> 는 ODBC 드라이버와 데이터 원본을 등록하며(<code>file</code>, <code>setup</code>, <code>description</code>, <code>attributes</code>, <code>driver</code>, <code>driver-name</code>, <code>registration</code>), <code>[publish.*]</code> 는 다른 프로그램이 찾는 구성 요소를 게시한다(<code>file</code>, <code>category</code>, <code>qualifier</code>). <code>[file.*]</code> 의 <code>isolate-for</code> 는 프로그램에 전용 사본을 주고, <code>assembly</code>(<code>dotnet</code> 또는 <code>win32</code>, <code>assembly-for</code> 와, Win32 면 <code>manifest</code> 와 함께)는 DLL 을 어셈블리로 설치한다 - .NET 은 전역 어셈블리 캐시에. 참조의 "프로그램이나 DLL 실행"과 "파일 옮기기, ODBC, 게시 구성 요소"에 각각 있다.</p>
+<div class="nav"><a href="tutorial-12-services-fonts-permissions.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="tutorial-14-your-own-pages.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/manual/tutorial-13-running-your-program.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-ko.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack 의 GitHub 저장소", "t_home": "rubidus-api.github.io - 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api - 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

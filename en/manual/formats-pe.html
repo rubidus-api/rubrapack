@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35 Program files: machine type and version — rubrapack Manual</title><link rel="alternate" hreflang="ko" href="../../ko/manual/formats-pe.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">rubrapack Manual</a></strong><span class="cur"> › ch. 35</span></span><span class="bar-nav"><a class="nb prev" href="formats-msi-package.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="formats-cab-mszip.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>In this chapter</strong></div><div class="here-body"><a class="lv3" href="#finding-the-headers-spec"><span class="tf-no">35.1</span>Finding the headers [spec]</a><a class="lv3" href="#the-version-resource-spec"><span class="tf-no">35.2</span>The version resource [spec]</a><a class="lv3" href="#what-goes-into-the-package-observed"><span class="tf-no">35.3</span>What goes into the package [observed]</a><a class="lv3" href="#reading-safely"><span class="tf-no">35.4</span>Reading safely</a></div></div>
+<main id="content"><div class="wrap">
+<h2>35 Program files: machine type and version</h2><p>A package writer reads two facts from every Portable Executable (<code>.exe</code>, <code>.dll</code>, …) it packs: the machine type, to refuse a file built for the wrong architecture, and the version resource, because Windows Installer treats versioned and unversioned files differently. Layout from the Microsoft PE/COFF specification and the <code>VS_VERSIONINFO</code> documentation. [spec]</p><h3 id="finding-the-headers-spec">35.1 Finding the headers [spec]<a class="plink" href="#finding-the-headers-spec" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang>offset 0      "MZ"
+offset 0x3C   u32  e_lfanew: offset of the PE signature
+e_lfanew      "PE\0\0"
++4            COFF header: u16 machine, u16 number of sections, ..., u16 optional header size (at +16)
++24           optional header: u16 magic 0x10B (PE32) or 0x20B (PE32+); the data directories
+              start at +96 (PE32) or +112 (PE32+), preceded by their count
+then          section table: 40 bytes per section (virtual size +8, virtual address +12,
+              raw size +16, raw offset +20)</code></pre><p>Machine values: <code>0x8664</code> x64, <code>0xAA64</code> Arm64, <code>0x014C</code> x86. A file that starts with <code>MZ</code> but has no valid <code>PE\0\0</code> header is an ordinary data file.</p><h3 id="the-version-resource-spec">35.2 The version resource [spec]<a class="plink" href="#the-version-resource-spec" aria-label="Link to this section" title="Link to this section">#</a></h3><ol><li>Data directory 2 is the resource table (an RVA and size). Map RVAs to file offsets through the section table.</li><li>Resource directories are three levels deep: type -> name -> language. Each directory has a 16-byte header (named and ID entry counts at +12 and +14) followed by 8-byte entries (u32 name or ID, u32 offset; the high bit of the offset marks a sub-directory).</li><li>Type 16 (<code>RT_VERSION</code>), its first name, its first language: the leaf is a data entry (u32 RVA, u32 size).</li><li>The data is <code>VS_VERSIONINFO</code>: u16 length, u16 value length, u16 type, the UTF-16 key <code>VS_VERSION_INFO</code> with its NUL, padding to 4 bytes, then <code>VS_FIXEDFILEINFO</code> whose first u32 is <code>0xFEEF04BD</code>. <code>dwFileVersionMS</code> (+8) and <code>dwFileVersionLS</code> (+12) give the version <code>HIWORD(MS).LOWORD(MS).HIWORD(LS).LOWORD(LS)</code>.</li></ol><h3 id="what-goes-into-the-package-observed">35.3 What goes into the package [observed]<a class="plink" href="#what-goes-into-the-package-observed" aria-label="Link to this section" title="Link to this section">#</a></h3><ul><li>Versioned file: <code>File.Version</code> = the four-part version, <code>File.Language</code> = the language <code>MsiGetFileVersion</code> reports, which is the first language of <code>VarFileInfo\Translation</code> (for example 1033, 1042); no <code>MsiFileHash</code> row. Installed files read back with the same version.</li><li>Unversioned file: no version, a <code>MsiFileHash</code> row (<a href="formats-msi-package.html">The smallest package that installs, repairs, upgrades and uninstalls</a>).</li><li>Machine type: an x64 package takes x64 files, an Arm64 package Arm64 files, an x86 package x86 files. A deliberate exception (a 32-bit helper in a 64-bit package) should be declared, not silently accepted; the component's own bitness does not change.</li></ul><h3 id="reading-safely">35.4 Reading safely<a class="plink" href="#reading-safely" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Check every offset and size against the file length before using it, map RVAs only through a section that holds the whole range, and stop at the three expected directory levels - crafted files with loops or out-of-range pointers are common.</p>
+<div class="nav"><a href="formats-msi-package.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="formats-cab-mszip.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/manual/formats-pe.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-en.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack on GitHub", "t_home": "rubidus-api.github.io - every published project", "t_repos": "github.com/rubidus-api - every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

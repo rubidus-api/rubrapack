@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 구현하는 사람을 위한 패키지 형식 — rubrapack 매뉴얼</title><link rel="alternate" hreflang="en" href="../../en/manual/formats-readme.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">rubrapack 매뉴얼</a></strong><span class="cur"> › 30장</span></span><span class="bar-nav"><a class="nb prev" href="basics-09-folders-and-environment-variables.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="formats-cfb.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#사실을-읽는-법"><span class="tf-no">30.1</span>사실을 읽는 법</a><a class="lv3" href="#표기"><span class="tf-no">30.2</span>표기</a><a class="lv3" href="#흐름을-한-그림으로"><span class="tf-no">30.3</span>흐름을 한 그림으로</a></div></div>
+<main id="content"><div class="wrap">
+<h2>30 구현하는 사람을 위한 패키지 형식</h2><p>이 문서들은 Windows 가 받아들이는 Windows Installer 패키지(<code>.msi</code>)와 MSIX 패키지·묶음을 만들려면 프로그램이 무엇을 써야 하는지, 그리고 그것들에 어떻게 서명하는지를 설명한다. 공개 명세와 Windows 자체에 대한 실험으로 썼으므로, rubrapack 의 코드를 읽지 않고도 이것만으로 자기 도구를 만들 수 있다 - 또는 rubrapack 의 코드를 이것과 대조해 볼 수 있다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th>문서</th><th>다루는 것</th></tr><tr><td><a href="formats-cfb.html">복합 파일(Compound File Binary, CFB)</a></td><td>복합 파일(Compound File Binary): 모든 <code>.​msi</code> 의 그릇</td></tr><tr><td><a href="formats-msi-database.html">복합 파일 속의 MSI 데이터베이스</a></td><td>스트림, 문자열 풀, 시스템 표, 표 인코딩, IDT 내보내기</td></tr><tr><td><a href="formats-msi-summary.html">요약 정보</a></td><td>요약 정보 스트림과 그 코드 페이지 함정</td></tr><tr><td><a href="formats-msi-package.html">설치·복구·업그레이드·제거가 되는 가장 작은 패키지</a></td><td>설치·업그레이드·복구·제거를 하는 표들: 파일, 레지스트리, 바로가기, 서비스, 글꼴, 대화창, 사용자별 패키지, 순서</td></tr><tr><td><a href="formats-pe.html">프로그램 파일: 머신 형식과 판</a></td><td>프로그램 파일: 머신 형식과 판 정보 리소스</td></tr><tr><td><a href="formats-cab-mszip.html">캐비닛, MSZIP, deflate</a></td><td>캐비닛 파일, MSZIP 블록, deflate 인코더</td></tr><tr><td><a href="formats-identity.html">결정적인 정체와 재현 가능한 패키지</a></td><td>결정적인 GUID 와 키, 재현 가능한 빌드</td></tr><tr><td><a href="formats-authenticode.html">Authenticode 서명</a></td><td>PE 파일과 MSI 패키지의 Authenticode 서명: 다이제스트, Windows 가 받는 CMS 구조, ECDSA, RFC 3161 타임스탬프</td></tr><tr><td><a href="formats-verify.html">출력을 Windows 와 대조하기</a></td><td>Windows 자신의 구성 요소로 결과를 확인하는 방법</td></tr><tr><td><a href="formats-msix.html">MSIX 패키지</a></td><td>MSIX: ZIP 배치, 블록 맵, 매니페스트, 가상 레지스트리와 파일 시스템, 확장, 묶음, 서명</td></tr><tr><td><a href="formats-registry.html">레지스트리 하이브 파일(REGF)</a></td><td>MSIX <code>Registry.​dat</code>·<code>User.​dat</code> 가 담는 레지스트리 하이브 파일(REGF)</td></tr></table></div></figure><h3 id="사실을-읽는-법">30.1 사실을 읽는 법<a class="plink" href="#사실을-읽는-법" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>모든 서술에는 출처 표시가 붙는다:</p><ul><li><strong>[spec]</strong> - 공개 명세: [MS-CFB], [MS-OLEPS], [MS-CAB], [MS-MCI], RFC 1951, RFC 1321, RFC 3161, RFC 5652, RFC 9562, PKWARE ZIP APPNOTE, ECMA-376 Part 2(OPC), Authenticode PE 명세, 또는 Microsoft Learn 의 Windows Installer·MSIX 참고 문서.</li><li><strong>[observed]</strong> - Windows 11 에서 잰 것: MSI 문서는 25H2(빌드 26200)와 Windows Installer 5.0.10011 에서 <code>msi.dll</code> 로 데이터베이스를 만들어 바이트 단위로 다시 읽고 패키지를 설치해서, MSIX·레지스트리 하이브·서명 문서는 빌드 26100 에서 Windows 자신의 패키징 API, 오프라인 레지스트리 라이브러리, 서명기와 대조하고 패키지를 설치·실행해서 얻었다. 관찰은 그 빌드들에 대한 사실이다. Microsoft 가 형식을 문서로 내지 않은 곳(MSI 표 인코딩, 레지스트리 하이브, MSIX 서명의 해시 기록은 공개되지 않았다)에서는 관찰이 유일한 출처다.</li></ul><p>여기의 어떤 글이나 코드도 다른 MSI·MSIX·캐비닛·레지스트리 구현에서 오지 않았다.</p><h3 id="표기">30.2 표기<a class="plink" href="#표기" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><ul><li>따로 말하지 않으면 모든 정수는 리틀엔디언이다.</li><li><code>u16</code>, <code>u32</code>, <code>u64</code> 는 부호 없는 수, <code>i16</code>, <code>i32</code> 는 2의 보수 부호 있는 수다.</li><li>오프셋은 이름 붙은 구조의 처음부터 센 바이트 수다.</li><li>16진 바이트열은 파일에 놓인 순서로 쓴다: <code>D0 CF 11 E0</code>.</li></ul><h3 id="흐름을-한-그림으로">30.3 흐름을 한 그림으로<a class="plink" href="#흐름을-한-그림으로" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><pre><code data-lang>원본 기술 --> 표(문자열/정수/스트림의 행)
+         --> MSI 데이터베이스 인코딩(문자열 풀 + 표마다 스트림 하나)
+         --> 캐비닛에 담은 파일(저장 또는 MSZIP) --> 스트림 하나 더
+         --> 요약 정보 스트림
+         --> 모든 스트림을 복합 파일 하나에 쓴다  = .msi</code></pre><p>MSIX 패키지는 더 단순하다: 페이로드 파일(각각 독립된 64 KiB 조각으로 deflate), <code>AppxManifest.xml</code>, <code>AppxBlockMap.xml</code>(조각마다 해시), <code>[Content_Types].xml</code> 이 ZIP64 압축 파일 하나에 들고, 레지스트리 값은 <code>Registry.dat</code>/<code>User.dat</code> 하이브에 든다. 묶음은 패키지를 나란히 담고, 서명은 <code>AppxSignature.p7x</code> 를 더한다(<a href="formats-msix.html">MSIX 패키지</a>, <a href="formats-registry.html">레지스트리 하이브 파일(REGF)</a>).</p><p>화살표 하나가 위의 문서 하나다. 어느 것도 만드는 데 Windows 가 필요하지 않다: rubrapack 은 Linux 와 Windows 에서 같은 바이트를 만든다.</p>
+<div class="nav"><a href="basics-09-folders-and-environment-variables.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="formats-cfb.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/manual/formats-readme.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-ko.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack 의 GitHub 저장소", "t_home": "rubidus-api.github.io - 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api - 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

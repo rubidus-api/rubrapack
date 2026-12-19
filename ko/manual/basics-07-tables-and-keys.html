@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 표, 키, 참조 — rubrapack 매뉴얼</title><link rel="alternate" hreflang="en" href="../../en/manual/basics-07-tables-and-keys.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">rubrapack 매뉴얼</a></strong><span class="cur"> › 27장</span></span><span class="bar-nav"><a class="nb prev" href="basics-06-files-inside-a-file.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="basics-08-keys-certificates-signatures.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#표-행-열"><span class="tf-no">27.1</span>표, 행, 열</a><a class="lv3" href="#기본-키-행을-하나로-만드는-것"><span class="tf-no">27.2</span>기본 키: 행을 하나로 만드는 것</a><a class="lv3" href="#외래-키-행을-가리키는-행"><span class="tf-no">27.3</span>외래 키: 행을 가리키는 행</a><a class="lv3" href="#내가-주는-키-rubrapack-이-만드는-키"><span class="tf-no">27.4</span>내가 주는 키, rubrapack 이 만드는 키</a><a class="lv3" href="#문자열은-한-번만-문자열-풀"><span class="tf-no">27.5</span>문자열은 한 번만: 문자열 풀</a><a class="lv3" href="#표에-대한-표"><span class="tf-no">27.6</span>표에 대한 표</a><a class="lv3" href="#idt-텍스트-형식"><span class="tf-no">27.7</span>IDT 텍스트 형식</a><a class="lv3" href="#쓰이는-곳"><span class="tf-no">27.8</span>쓰이는 곳</a></div></div>
+<main id="content"><div class="wrap">
+<h2>27 표, 키, 참조</h2><p><code>.msi</code> 안(6장)의 스트림은 대부분 <strong>표</strong>다: 패키지는 작은 <strong>데이터베이스</strong>다. Windows Installer 는 내가 적은 단계별 각본을 따르는 것이 아니라, 표를 읽고 무엇을 할지 스스로 알아낸다. 이 장은 표를 읽는 데 필요한 데이터베이스 개념 몇 가지를 설명한다.</p><h3 id="표-행-열">27.1 표, 행, 열<a class="plink" href="#표-행-열" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p><strong>표</strong>는 격자다. <strong>열</strong>마다 이름과 형식이 있고, <strong>행</strong> 하나가 하나의 대상 - 파일 하나, 바로가기 하나, 레지스트리 값 하나 - 이다. 튜토리얼 첫 패키지(튜토리얼 2장)의 <code>File</code> 표를 <code>rubrapack inspect hello.msi File</code> 이 출력한 대로 보면:</p><pre><code data-lang>File  Component_  FileName  FileSize  Version Language  Attributes  Sequence
+s72 s72 l255  i4  S72 S20 I2  i4
+File  File
+Hello C_185f8db32271fe25f561  hello.exe 17920 1.2.3.4 1033  512 1</code></pre><p>격자로 펼치면:</p><figure class="tbl"><div class="tblwrap"><table><tr><th>File</th><th>Component_</th><th>FileName</th><th>FileSize</th><th>Version</th><th>Language</th><th>Attributes</th><th>Sequence</th></tr><tr><td><code>Hello</code></td><td><code>C_​185f8db32271fe25f561</code></td><td><code>hello.​exe</code></td><td>17920</td><td><code>1.​2.​3.​4</code></td><td><code>1033</code></td><td>512</td><td>1</td></tr></table></div></figure><p>글의 둘째 줄이 열마다 <strong>형식</strong>을 준다:</p><figure class="tbl"><div class="tblwrap"><table><tr><th>형식</th><th>뜻</th></tr><tr><td><code>s72</code></td><td>72자까지의 문자열</td></tr><tr><td><code>l255</code></td><td>255자까지의 <em>지역화할 수 있는</em>(번역이 바꿀 수 있는) 문자열</td></tr><tr><td><code>i2</code>, <code>i4</code></td><td>2 또는 4 바이트 정수(2장)</td></tr><tr><td>대문자 <code>S</code>, <code>L</code>, <code>I</code></td><td>같지만 칸이 비어 있어도("null") 된다</td></tr></table></div></figure><p>표준 표의 열 형식은 Windows Installer 가 정해 두었고, rubrapack 은 모든 값을 그것과 대조한다(<code>lint</code>, 튜토리얼 18장): <code>i2</code> 열에 100,000 은 들어가지 않는다.</p><h3 id="기본-키-행을-하나로-만드는-것">27.2 기본 키: 행을 하나로 만드는 것<a class="plink" href="#기본-키-행을-하나로-만드는-것" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>셋째 줄 <code>File<span style="white-space: pre-wrap">&#x20;&#x20;</span>File</code> 은 표 이름과 <strong>기본 키</strong> - 행마다 값이 다른 열(또는 열들) - 를 적는다. <code>File</code> 표에서는 열 <code>File</code> 이다: <code>Hello</code> 가 이 행의 이름이고 다른 어떤 행도 그 이름을 쓸 수 없다. 그래서 rubrapack 의 ID 는 겹치면 안 된다(튜토리얼 2장): <code>[file.Hello]</code> 에 적은 ID 가 이 키가 된다.</p><p>어떤 표는 열 둘을 함께 써야 한다. <code>FeatureComponents</code> 는 어느 컴포넌트가 어느 기능에 속하는지 적는다. 기능 하나에 컴포넌트가 여럿이고 컴포넌트 하나가 여러 기능에 들 수 있으므로, 둘의 짝만이 하나뿐이다:</p><pre><code data-lang>Feature_  Component_
+s38 s72
+FeatureComponents Feature_  Component_
+Main  C_185f8db32271fe25f561</code></pre><h3 id="외래-키-행을-가리키는-행">27.3 외래 키: 행을 가리키는 행<a class="plink" href="#외래-키-행을-가리키는-행" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>이름이 <code>_</code> 로 끝나는 열은 <em>다른</em> 표의 행의 키를 담는다 - <strong>외래 키</strong>, 곧 참조다. 참조를 따라가면 표들이 하나의 그림으로 이어진다. 파일에서 시작해 참조를 따라가 보면:</p><pre><code data-lang>File              Hello
+  Component_  --> Component   C_185f8db32271fe25f561
+                    ComponentId   {B80BEC59-F582-8F10-8EB1-638C6687B899}
+                    Directory_  --> Directory   INSTALLDIR
+                                      DefaultDir   Hello
+                                      Directory_Parent --> Directory   ProgramFiles64Folder
+                                                             DefaultDir  .
+                                                             Directory_Parent --> TARGETDIR
+                    KeyPath     --> File        Hello   (back to the start)
+FeatureComponents Main + C_185f8db32271fe25f561
+  Feature_    --> Feature     Main
+                    Level  1   (installed by default)</code></pre><p>소리 내어 읽으면: 파일 <code>hello.exe</code> 는 한 컴포넌트에 속하고, 그 컴포넌트는 <code>ProgramFiles64Folder</code>(Program Files) 안의 폴더 <code>Hello</code> 에 설치되며, 기능 <code>Main</code> 이 그 컴포넌트를 설치한다. 컴포넌트의 <em>키 경로</em>는 파일 자신이다: <code>hello.exe</code> 가 있으면 그 컴포넌트는 설치된 것으로 친다(튜토리얼 4장).</p><p>없는 행을 가리키는 참조는 Windows Installer 가 멈출 오류다 - <code>rubrapack lint</code> 가 어느 도구로 만든 <code>.msi</code> 에서든 검사하는 것 중 하나다.</p><h3 id="내가-주는-키-rubrapack-이-만드는-키">27.4 내가 주는 키, rubrapack 이 만드는 키<a class="plink" href="#내가-주는-키-rubrapack-이-만드는-키" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>표에는 원본의 ID 가 그대로 나온다 - <code>Hello</code>, <code>INSTALLDIR</code>, <code>Main</code>. Windows Installer 에는 필요하지만 원본에 자기 표가 없는 행에는 rubrapack 이 키를 만든다: 파일마다 만드는 컴포넌트는 <code>C_</code> 와 16진수 20자리, 글롭으로 찾은 파일은 <code>F_</code> 와 16진수 20자리. 이 숫자는 그 대상의 자리의 해시(4장)에서 오므로 빌드마다 같다.</p><h3 id="문자열은-한-번만-문자열-풀">27.5 문자열은 한 번만: 문자열 풀<a class="plink" href="#문자열은-한-번만-문자열-풀" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>표에는 되풀이되는 문자열 - <code>INSTALLDIR</code>, 컴포넌트 키, <code>Hello</code> - 이 가득하고, MSI 는 서로 다른 문자열을 한 번씩만 보관한다. 패키지의 모든 문자열이 <strong>문자열 풀</strong>이라는 목록 하나(스트림 둘, <code>_StringPool</code> 과 <code>_StringData</code>)에 있고, 표의 문자열 칸은 그 목록에서의 문자열 <em>번호</em>만 2 바이트로(아주 큰 패키지에서는 3 바이트로) 담는다. 튜토리얼 첫 패키지는 표 17개 전체에 서로 다른 문자열이 132개다:</p><pre><code data-lang>C:\work\hello> rubrapack inspect hello.msi
+code page: 65001
+strings: 132
+tables: 17</code></pre><p>풀은 문자열마다 몇 칸이 쓰는지도 센다. 그 바이트는 제4부가 보인다.</p><h3 id="표에-대한-표">27.6 표에 대한 표<a class="plink" href="#표에-대한-표" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>데이터베이스는 자기를 설명한다. 두 표가 다른 표들을 나열한다: <code>_Tables</code> 는 표마다 한 행, <code>_Columns</code> 는 모든 표의 열마다 형식과 함께 한 행이다. 셋째 표 <code>_Validation</code> 은 열마다 담을 수 있는 것 - 범위, 값이 가리키는 표, Identifier 나 Formatted 같은 범주 - 을 적는다. Windows Installer 는 설치할 때 이 표를 읽지 않고, 검증 도구가 자료를 이것과 대조한다. <code>inspect</code> 가 처음 두 줄에 출력하는 열 이름과 형식을 거기서 찾는다. <em>순서</em> 표들 (<code>InstallExecuteSequence</code>, <code>InstallUISequence</code>, 그리고 관리용·광고용 설치를 위한 셋 더)은 설치의 단계를 순서대로, 단계마다 조건과 함께 나열한다(튜토리얼 9장과 13장) - 절차마저 표다.</p><h3 id="idt-텍스트-형식">27.7 IDT 텍스트 형식<a class="plink" href="#idt-텍스트-형식" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p><code>inspect</code> 가 출력하는 글은 Windows Installer 자신의 <strong>IDT</strong> 형식이다: 머리 세 줄, 그다음 행마다 한 줄, 열은 탭으로 나눈다. Microsoft 의 Windows SDK 도구들이 표를 이 형식으로 들이고 내보내므로, <code>rubrapack inspect</code> 의 표를 다른 도구가 내보낸 것과 비교할 수 있다.</p><h3 id="쓰이는-곳">27.8 쓰이는 곳<a class="plink" href="#쓰이는-곳" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><ul><li>튜토리얼 <a href="tutorial-02-a-first-installer.html">2</a>장과 <a href="tutorial-04-files-and-folders.html">4</a>장: ID, 컴포넌트, 키 경로.</li><li>튜토리얼 <a href="tutorial-18-checking-and-looking-inside.html">18</a>장: <code>inspect</code> 와 <code>lint</code>.</li><li>제4부: <a href="formats-msi-database.html">MSI 데이터베이스</a>(문자열 풀과 표 인코딩), <a href="formats-msi-package.html">설치하는 표들</a>.</li></ul>
+<div class="nav"><a href="basics-06-files-inside-a-file.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="basics-08-keys-certificates-signatures.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/manual/basics-07-tables-and-keys.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-ko.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack 의 GitHub 저장소", "t_home": "rubidus-api.github.io - 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api - 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

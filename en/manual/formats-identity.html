@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37 Deterministic identities and reproducible packages — rubrapack Manual</title><link rel="alternate" hreflang="ko" href="../../ko/manual/formats-identity.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">rubrapack Manual</a></strong><span class="cur"> › ch. 37</span></span><span class="bar-nav"><a class="nb prev" href="formats-cab-mszip.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="formats-authenticode.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>In this chapter</strong></div><div class="here-body"><a class="lv3" href="#name-based-guids-uuid-version-8-spec-rfc-9562"><span class="tf-no">37.1</span>Name-based GUIDs (UUID version 8) [spec: RFC 9562]</a><a class="lv3" href="#keys"><span class="tf-no">37.2</span>Keys</a><a class="lv3" href="#reproducible-packages"><span class="tf-no">37.3</span>Reproducible packages</a></div></div>
+<main id="content"><div class="wrap">
+<h2>37 Deterministic identities and reproducible packages</h2><p>Windows Installer identifies things by GUIDs and keys that must be <strong>stable</strong>: the same component must keep the same <code>ComponentId</code> in every version, or repair and upgrade misbehave. Generating them from the content, instead of storing them by hand, keeps them stable and makes builds reproducible. This page describes rubrapack's rules; other rules work too as long as they are stable.</p><h3 id="name-based-guids-uuid-version-8-spec-rfc-9562">37.1 Name-based GUIDs (UUID version 8) [spec: RFC 9562]<a class="plink" href="#name-based-guids-uuid-version-8-spec-rfc-9562" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang>digest = SHA-256( u32le(len(tag)) || tag
+                  || u32le(1)                                   (format version)
+                  || for each field: u32le(len(field)) || field )  (fields in UTF-8)
+uuid   = digest[0..16), then byte 6 = (byte 6 &amp; 0x0F) | 0x80   (version 8)
+                             byte 8 = (byte 8 &amp; 0x3F) | 0x80   (variant 10)
+text   = "{" + hex(bytes 0-3) "-" hex(4-5) "-" hex(6-7) "-" hex(8-9) "-" hex(10-15) + "}"
+         upper case, bytes in order</code></pre><p>Length prefixes keep <code>("ab","c")</code> and <code>("a","bc")</code> apart; the tag keeps different kinds of identity apart.</p><figure class="tbl"><div class="tblwrap"><table><tr><th>Identity</th><th>Tag</th><th>Fields</th></tr><tr><td>ComponentId</td><td><code>rubrapack.​component</code></td><td>upgrade code, scope (<code>machine</code>), component architecture, logical target path (<code>&lt;dir id>/​&lt;file name></code>), key path kind (<code>file</code>), key path name (the File key)</td></tr><tr><td>ProductCode</td><td><code>rubrapack.​product</code></td><td>upgrade code, architecture, scope, the version's first three parts</td></tr><tr><td>package code (reproducible builds)</td><td><code>rubrapack.​package</code></td><td>hex SHA-256 of the package built with an all-zero package code</td></tr></table></div></figure><p>The ProductCode changes with the three-part version - which is what a major upgrade needs - and the ComponentIds do not.</p><h3 id="keys">37.2 Keys<a class="plink" href="#keys" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Table keys (<code>File</code>, <code>Component</code>, <code>Directory</code>) are identifiers: <code>[A-Za-z_][A-Za-z0-9_.]*</code>, at most 72 characters. rubrapack uses the author's IDs for files and folders as given and derives the rest:</p><pre><code data-lang>key = prefix + "_" + first 20 lower-case hex digits of SHA-256(logical name)
+      prefix C for components (logical name: the File key), D for intermediate folders
+      (logical name: "&lt;standard folder>/&lt;part>/&lt;part>..."), F for files from wildcards</code></pre><h3 id="reproducible-packages">37.3 Reproducible packages<a class="plink" href="#reproducible-packages" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A package is byte-for-byte reproducible when nothing depends on the clock, the machine or the order of hash tables: fixed CFB directory times (zero), fixed cabinet dates, string ids assigned in byte order of the strings, rows sorted by key, streams in a fixed order, no random GUIDs. The one identity that must differ between package files is the package code; derive it from the content (as above) when reproducibility matters, and use a random one otherwise.</p>
+<div class="nav"><a href="formats-cab-mszip.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="formats-authenticode.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/manual/formats-identity.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-en.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack on GitHub", "t_home": "rubidus-api.github.io - every published project", "t_repos": "github.com/rubidus-api - every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

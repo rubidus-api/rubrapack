@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rubrapack</title><meta name="description" content="작은 텍스트 파일 하나로 Windows 설치 프로그램(.msi)과 MSIX 패키지를 만드는 도구입니다."><link rel="alternate" hreflang="en" href="../en/index.html"><link rel="icon" href="../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../assets/kit/v1/doc.css'"><link rel="stylesheet" href="/kit/v1/home.css" onerror="this.onerror=null;this.href='../assets/kit/v1/home.css'"><script>(function(){try{var L=localStorage,o='';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();try{var L=localStorage,s=JSON.parse(L.getItem('doc-read')||'{}');s.lang='ko';L.setItem('doc-read',JSON.stringify(s));}catch(e){}</script></head>
+<body class="home"><div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button> <a class="back" href="https://rubidus-api.github.io/" title="뒤로">← <span class="lbl">뒤로</span></a> <span class="place"><strong>rubrapack</strong></span><span class="bar-nav"><span class="nb prev off" aria-hidden="true">‹ <span class="lbl">이전</span></span><a class="nb toc" href="../ko/manual/index.html"><span class="lbl">목차</span></a><span class="nb next off" aria-hidden="true"><span class="lbl">다음</span> ›</span></span></div><div id="here-panel" class="here-panel" hidden></div>
+<main id="content" class="home-main"><header class="home-head"><h1><img class="icon" src="../assets/icon.png" height="32" alt="">rubrapack</h1><p class="what">작은 텍스트 파일 하나로 Windows 설치 프로그램(.msi)과 MSIX 패키지를 만드는 도구입니다.</p><p class="pitch">설치할 것을 TOML 몇 줄로 적으면 rubrapack 이 사용자의 언어로 된 설치 화면까지 넣어 설치 프로그램을 만들고, 서명하고, 검사합니다. XML 도 GUID 관리도 없이, 따로 설치할 것 없는 프로그램 하나로 Linux 에서도 Windows 에서도.</p><nav class="links"><a class="primary" href="https://github.com/rubidus-api/rubrapack/releases/latest">내려받기</a><a href="https://github.com/rubidus-api/rubrapack">GitHub</a><a href="../ko/manual/index.html">매뉴얼</a><a href="https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-ko.pdf">매뉴얼 PDF</a><a href="../ko/manual/tutorial-01-before-you-start.html">튜토리얼</a><a href="https://github.com/rubidus-api/rubrapack/blob/main/CHANGELOG.md">릴리스 노트</a></nav></header>
+<section id="background"><h2>배경</h2><p>Program Files 에 설치되고, 시작 메뉴와 설치된 앱 목록에 나타나고, 업그레이드와 깨끗한 제거가 되는 제대로 된 Windows 설치 프로그램을 만들려면 보통 XML 이나 테이블 편집기, 또는 Windows 빌드 머신이 필요하고, 구성 요소 GUID 도 손으로 관리해야 합니다.</p><p>rubrapack 은 짧고 읽기 쉬운 소스와 명령 하나면 되도록, 릴리스의 나머지를 만드는 그 Linux CI 에서 되도록, 그리고 설치나 업그레이드를 깨뜨릴 실수를 사용자보다 먼저 찾도록 만들었습니다. 의존성 없는 C 로, 공개된 명세를 보고 쓰고 Windows 에서 확인했습니다.</p></section><section id="features"><h2>기능</h2><div class="features"><article class="feature"><a class="pic" href="../shots/ko-features.png"><img src="../shots/ko-features.png" width="493" height="386" alt="예제 설치 프로그램의 기능 선택 화면" loading="lazy"></a><h3>40줄 남짓으로 설치 프로그램 하나</h3><p>예제의 소스 전체가 TOML 40줄 남짓입니다. 이름·버전·업그레이드 코드를 적은 [package], ui = &quot;features&quot;, license = &quot;LICENSE.txt&quot;, languages, 기능 두 개, 폴더, 파일, 시작 메뉴 바로 가기. rubrapack build hello.toml -o hello.msi 로 여기 사진의 설치 프로그램이 나오고, 구성 요소 GUID·제품 코드·테이블은 rubrapack 이 정합니다.</p></article><article class="feature"><a class="pic" href="../shots/ko-license.png"><img src="../shots/ko-license.png" width="493" height="386" alt="사용권 계약 화면" loading="lazy"></a><h3>대화 상자는 rubrapack 이 씁니다</h3><p>시작, 사용권, 설치 폴더, 선택 기능, 준비 화면을 한 줄로 고르면 대화 상자와 문구와 업그레이드 규칙은 rubrapack 이 씁니다. 사용권에 동의하기 전에는 다음으로 갈 수 없습니다.</p></article><article class="feature"><a class="pic" href="../shots/ko-folder.png"><img src="../shots/ko-folder.png" width="493" height="386" alt="설치 폴더 화면" loading="lazy"></a><h3>설치 폴더 고르기</h3><p>찾아보기는 Windows 의 폴더 선택 창을 열고, 고른 폴더는 다음 업그레이드 때도 기억됩니다.</p></article><article class="feature"><a class="pic" href="../shots/ko-progress.png"><img src="../shots/ko-progress.png" width="495" height="387" alt="자세히 보기 상자가 있는 진행 화면" loading="lazy"></a><h3>설치 진행을 자세히</h3><p>자세히 보기 상자에 Windows 가 쓰는 파일과 설정이 하나씩 나오고, 마침 화면에서는 프로그램을 바로 실행하고 설치한 내용을 볼 수 있습니다.</p></article><article class="feature"><a class="pic" href="../shots/ko-maintenance.png"><img src="../shots/ko-maintenance.png" width="493" height="386" alt="변경·복구·제거 화면" loading="lazy"></a><h3>변경·복구·제거</h3><p>설치 프로그램을 다시 실행하거나 설치된 앱 목록에서, 같은 패키지로 선택 기능을 바꾸고, 복구하고, 제거합니다.</p></article><article class="feature"><a class="pic" href="../shots/language.png"><img src="../shots/language.png" width="493" height="386" alt="언어 선택 화면" loading="lazy"></a><h3>사용자의 언어로</h3><p>languages = [&quot;ko&quot;, &quot;ja&quot;, &quot;de&quot;, &quot;ar&quot;] 한 줄이면 패키지 하나에 모두 들어갑니다. 언어 선택 화면이 먼저 나오고 사용자의 Windows 언어가 골라져 있습니다. 48개 언어가 들어 있고, rubrapack 자신의 메시지도 그 언어로 나옵니다(--lang).</p></article><article class="feature"><a class="pic" href="../shots/ar-welcome.png"><img src="../shots/ar-welcome.png" width="493" height="386" alt="오른쪽부터 배치된 아랍어 시작 화면" loading="lazy"></a><h3>오른쪽에서 왼쪽으로 쓰는 언어</h3><p>아랍어, 히브리어처럼 오른쪽에서 왼쪽으로 쓰는 언어는 대화 상자도 오른쪽부터 배치됩니다.</p></article><article class="feature wide"><h3>명령줄로 폴더에서 설치 프로그램까지</h3><p>이 페이지를 만들 때 이번 릴리스를 Linux 에서 실제로 실행한 결과이고, 명령 아래는 출력 그대로입니다. new 가 소스를 쓰고, build 가 설치 프로그램을 만들고, lint 가 검사하고, inspect 가 무엇이 어디에 설치되는지 보여 줍니다.</p><pre class="sample"><code>$ rubrapack new hello --dist dist --name Hello --manufacturer &quot;Example Software&quot; \
+&gt;     --version 1.0.0 --main hello.exe --ui features --license LICENSE.txt \
+&gt;     --languages ko --optional docs --shortcuts start
+hello.toml 을(를) 썼습니다
+lint: no problems
+$ rubrapack build hello.toml -o hello.msi
+$ wc -c hello.msi
+401408 hello.msi
+$ rubrapack lint hello.msi
+hello.msi: 오류 0개, 경고 0개
+$ rubrapack inspect hello.msi --files
+[ProgramFiles64Folder]\Hello\docs\guide.txt	12	F_52bdab4ff1108b10fda9	C_34e1fb5cc3260fe8a77a			0c95aa72f75dc79a0d977478822d5c92
+[ProgramFiles64Folder]\Hello\hello.exe	17920	hello_exe	C_7b82538e70457a0a10eb	1.2.3.4	1033</code></pre></article><article class="feature wide"><h3>오류는 어디서 왜인지 알려 줍니다</h3><p>오류는 파일·줄·칸을 짚고 고칠 방법도 자주 알려 주며, 실패한 검사는 정해진 종료 코드로 끝납니다.</p><pre class="sample"><code>$ sed &#x27;s/^glob = /glb = /&#x27; hello.toml &gt; typo.toml
+$ rubrapack build typo.toml -o typo.msi
+typo.toml:45:1: 오류[RP1201]: [files.docs_files] 에 알 수 없는 키 &#x27;glb&#x27; (&#x27;glob&#x27; 을(를) 뜻했습니까?)
+typo.toml:43:1: 오류[RP1202]: [files.docs_files] 에 &#x27;glob&#x27;이(가) 필요합니다
+$ sed &#x27;s#dist/hello.exe#dist/helo.exe#&#x27; hello.toml &gt; typo.toml
+$ rubrapack lint typo.toml
+typo.toml:37:1: 오류[RP1507]: source 파일 &#x27;dist/helo.exe&#x27;을(를) 찾을 수 없습니다</code></pre></article><article class="feature wide"><h3>업그레이드는 내보내기 전에 검사</h3><p>rubrapack lint new.msi --previous old.msi 가 두 버전을 비교해 업그레이드를 깨뜨릴 실수를 잡습니다. 업그레이드 코드가 바뀌면 새 버전이 이전 버전 옆에 따로 설치되는 것 같은 실수입니다. lint 는 누가 만든 MSI·MSIX 든 검사합니다.</p><pre class="sample"><code>$ rubrapack build hello.toml -o hello-1.0.1.msi -D VERSION=1.0.1
+$ rubrapack lint hello-1.0.1.msi --previous hello.msi
+hello-1.0.1.msi: 오류 0개, 경고 0개(hello.msi 기준)
+$ sed &#x27;s/^upgrade-code = &quot;{[^}]*}&quot;/upgrade-code = &quot;{11111111-2222-3333-4444-555555555555}&quot;/&#x27; hello.toml &gt; other.toml
+$ rubrapack build other.toml -o other.msi -D VERSION=1.0.2
+$ rubrapack lint other.msi --previous hello.msi
+other.msi: 오류[RP2301]: UpgradeCode {11111111-2222-3333-4444-555555555555} 이(가) 이전 판의 {4429A961-2FB8-4CAD-8ADC-61249BD1B142} 와 다릅니다: 이 패키지는 그것을 대체하지 않습니다
+other.msi: 경고[RP2306]: 구성 요소 C_34e1fb5cc3260fe8a77a {A92487F1-2B5C-867A-A011-293FFFB2A3C5} 이(가) 없어졌습니다(그 리소스는 이전 판과 함께 제거됩니다)
+other.msi: 경고[RP2306]: 구성 요소 C_7b82538e70457a0a10eb {1472B134-B3F3-8499-9D53-CCA17BA992F7} 이(가) 없어졌습니다(그 리소스는 이전 판과 함께 제거됩니다)
+other.msi: 경고[RP2306]: 구성 요소 C_a7452f86f3da3f7d2a6c {C740055E-1016-83D3-A386-947FEA4DA48F} 이(가) 없어졌습니다(그 리소스는 이전 판과 함께 제거됩니다)
+other.msi: 오류 1개, 경고 3개(hello.msi 기준)</code></pre></article><article class="feature wide"><h3>서명, 그리고 언제나 같은 바이트</h3><p>PFX·PEM 파일, 하드웨어 토큰(PKCS#11), Windows 인증서 저장소의 키로 Authenticode 서명을 하고 RFC 3161 타임스탬프를 붙이며, verify 가 서명을 확인합니다. --reproducible 를 주면 같은 소스는 Linux 와 Windows 에서 같은 바이트가 됩니다. 여기서는 rubrapack 시험용 인증서로, 타임스탬프 없이 서명했습니다.</p><pre class="sample"><code>$ rubrapack build hello.toml -o a.msi --reproducible
+$ rubrapack build hello.toml -o b.msi --reproducible
+$ sha256sum a.msi b.msi
+db6750a9b2f55cc8f7a1a8815d110bd33b5e83e5a81bd2d6e9cabca42945eaa3  a.msi
+db6750a9b2f55cc8f7a1a8815d110bd33b5e83e5a81bd2d6e9cabca42945eaa3  b.msi
+$ rubrapack build hello.toml -o hello.msi --key signer.pfx --pass-env PW
+rubrapack: 경고[RP0011]: &#x27;hello.msi&#x27;: --timestamp 가 없습니다: 인증서가 만료되면 서명도 유효하지 않게 됩니다
+$ rubrapack verify hello.msi --trust root.pem
+hello.msi
+  구조:        ok
+  다이제스트:  ok
+  서명:        ok
+  인증서 경로: 신뢰함
+  폐기 확인:   검사 안 함
+  타임스탬프:  없음</code></pre></article><article class="feature wide"><h3>같은 소스로 MSIX 까지</h3><p>작은 테이블 두 개를 더하면 같은 파일로 서명된 MSIX 패키지도, --arch 로 x64·x86·Arm64 묶음도 만듭니다.</p><pre class="sample"><code>$ cat &gt;&gt; hello.toml &lt;&lt;&#x27;EOF&#x27;
+&gt; 
+&gt; [msix]
+&gt; identity-name = &quot;ExampleSoftware.Hello&quot;
+&gt; publisher = &quot;O=rubrapack tests, CN=rubrapack test signer&quot;
+&gt; 
+&gt; [msix-app.Hello]
+&gt; executable = &quot;hello_exe&quot;
+&gt; display-name = &quot;Hello&quot;
+&gt; EOF
+$ rubrapack build hello.toml -o hello.msix --key signer.pfx --pass-env PW
+rubrapack: 경고[RP0011]: &#x27;hello.msix&#x27;: --timestamp 가 없습니다: 인증서가 만료되면 서명도 유효하지 않게 됩니다
+$ rubrapack verify hello.msix --trust root.pem
+hello.msix
+  구조:        ok
+  다이제스트:  ok
+  서명:        ok
+  인증서 경로: 신뢰함
+  폐기 확인:   검사 안 함
+  타임스탬프:  없음</code></pre></article></div></section><section id="notes"><h2>덧붙임</h2><ul><li>빠른 시작: rubrapack new app -i 가 몇 가지를 묻고 app.toml 을 쓰고, rubrapack build app.toml -o app.msi 가 설치 프로그램을 만듭니다. Linux 에서는 받은 파일에 먼저 실행 권한을 주고(chmod +x), Windows 에서는 터미널에서 .exe 를 실행합니다.</li><li>약 12 MB 프로그램 하나에 48개 언어가 들어 있습니다. Linux 용은 C 라이브러리만, Windows 용은 Windows 에 원래 있는 DLL 만 씁니다. msi.dll 조차 쓰지 않습니다.</li><li>오류는 파일:줄:칸: 오류[RPnnnn] 형태로 고칠 방법과 함께 나오고 종료 코드가 정해져 있어, 스크립트나 CI, AI 도우미가 다루기 쉽습니다.</li><li>그 밖에 변환(.mst)과 패치(.msp), 병합 모듈, 여러 패키지를 차례로 설치하는 setup.exe, winget 매니페스트, 패키지를 시험해 볼 Windows 샌드박스 파일도 만듭니다. WiX 프런트엔드가 아니므로 .wxs 파일은 읽지 않습니다.</li><li>모든 기능을 Linux 에서 시험하고, Windows 11(x64)에서 패키지를 설치·실행·복구·업그레이드·제거해 시험합니다. 실제 장치로 아직 시험하지 못한 것: Arm64 패키지, 하드웨어 PKCS#11 토큰, Windows 에서의 직접 빌드.</li><li>사진은 2026-11-30 에 Windows 11(x64, 배율 100%)에서 찍었고, 모두 첫 항목의 예제입니다(진행 화면은 잠시 기다리는 단계를 하나 더한 것).</li></ul></section>
+<footer id="license" class="home-foot"><a href="https://github.com/rubidus-api/rubrapack/blob/main/LICENSE">MIT License</a> &middot; &copy; 2026 rubidus &middot; 연락처: rubidus [at] gmail.com &middot; v0.69.0 &middot; patched 2026-12-19</footer></main><script type="application/json" id="doc-data">{"lang": "ko", "other": "../en/index.html", "ver": "v0.69.0", "toc_full": "", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-ko.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack 의 GitHub 저장소", "t_home": "rubidus-api.github.io - 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api - 모든 저장소", "links": [], "colors": false, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

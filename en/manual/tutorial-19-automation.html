@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 Starting fast and automating — rubrapack Manual</title><link rel="alternate" hreflang="ko" href="../../ko/manual/tutorial-19-automation.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">rubrapack Manual</a></strong><span class="cur"> › ch. 19</span></span><span class="bar-nav"><a class="nb prev" href="tutorial-18-checking-and-looking-inside.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="reference.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>In this chapter</strong></div><div class="here-body"><a class="lv3" href="#a-source-from-answers-new"><span class="tf-no">19.1</span>A source from answers: new</a><a class="lv3" href="#from-an-existing-package-new---from"><span class="tf-no">19.2</span>From an existing package: new --from</a><a class="lv3" href="#changing-a-source-edit"><span class="tf-no">19.3</span>Changing a source: edit</a><a class="lv3" href="#a-release-script"><span class="tf-no">19.4</span>A release script</a><a class="lv3" href="#on-a-build-server"><span class="tf-no">19.5</span>On a build server</a><a class="lv3" href="#in-the-windows-package-manager---winget"><span class="tf-no">19.6</span>In the Windows Package Manager: --winget</a><a class="lv3" href="#in-an-editor-schema"><span class="tf-no">19.7</span>In an editor: schema</a><a class="lv3" href="#with-an-ai-assistant"><span class="tf-no">19.8</span>With an AI assistant</a><a class="lv3" href="#several-packages-one-setup-program-chain"><span class="tf-no">19.9</span>Several packages, one setup program: [chain]</a><a class="lv3" href="#where-to-go-from-here"><span class="tf-no">19.10</span>Where to go from here</a></div></div>
+<main id="content"><div class="wrap">
+<h2>19 Starting fast and automating</h2><p>Goal: let rubrapack write a first source for you and change it without opening an editor, then turn every step of this tutorial into a script that builds, checks and signs a release by itself - on your computer, on a build server, or through an AI assistant.</p><h3 id="a-source-from-answers-new">19.1 A source from answers: <code>new</code><a class="plink" href="#a-source-from-answers-new" aria-label="Link to this section" title="Link to this section">#</a></h3><p>In a folder that has the program's files in <code>dist\</code>:</p><pre><code data-lang>C:\work\hello2> rubrapack new hello -i
+rubrapack new: a few questions make the source (Enter takes the value in [ ]).
+Product name [hello]: Hello
+Manufacturer (shown in Installed apps) [Hello authors]: Example Software
+Version [1.0.0]:
+Folder with the files to install [dist]:
+  2 files and 2 folders there
+Main program, for shortcuts (- for none) [hello.exe]:
+Architecture (x64, x86, arm64) [x64]:
+Folder name under Program Files [Hello]:
+Install for (machine, user, dual) [machine]:
+  sub folders: docs samples
+Optional parts the user may tick (sub folders, commas; - for none) [-]: samples
+Dialogs (none, basic, minimal, installdir, features) [features]:
+License to accept (.txt, .md, .rtf; - for none) [LICENSE.txt]:
+Korean dialogs as well as English? [y/N]: y
+Start menu shortcut? [Y/n]:
+Desktop shortcut? [y/N]: y
+wrote hello.toml
+the same without questions:
+  rubrapack new "hello" --name "Hello" --manufacturer "Example Software" --version "1.0.0" --arch "x64" --dist "dist" --main "hello.exe" --install-dir "Hello" --scope "machine" --ui "features" --license "LICENSE.txt" --languages "ko" --optional "samples" --shortcuts "start,desktop"
+lint: no problems</code></pre><p>Every question is something a chapter of this tutorial explained, and the value in <code>[ ]</code> is what Enter takes. The offers follow the answers: after the name <code>Hello</code> the manufacturer offered is <code>Hello authors</code>, and once there are optional parts the dialogs offered are <code>features</code>.</p><p>The source it writes is an ordinary source - with comments that say what each line does, a fresh upgrade code, a <code>[file.*]</code> for each file at the top of the folder and a glob for each sub folder, and a <code>[feature.*]</code> for each optional one:</p><pre><code data-lang>[feature.Main]
+title = "Hello"
+required = true                  # always installed
+
+[feature.samples]
+title = "samples"
+level = 2                        # offered, not ticked by default
+...
+[files.samples_files]
+dir = "samples_dir"
+glob = "dist/samples/**"</code></pre><p>From here on you change it by hand, as in chapters 2-18, or with <code>edit</code>. <code>new</code> never replaces a file that is there: <code>new hello</code> a second time says to use <code>edit</code>.</p><p>Three other forms:</p><ul><li>The line <code>new</code> prints last - <code>rubrapack new hello --name ... --shortcuts ...</code> - gives the same answers without asking, for scripts. A left-out option takes the default the question would offer.</li><li><code>rubrapack new hello</code> (no options) writes a short starter source without asking anything, for filling in by hand.</li><li><code>rubrapack new hello -i</code> (or <code>--interactive</code>) asks the questions. They go to the error output and the answers are read one per line, so a file of answers can be piped in: <code>rubrapack new hello -i &lt; answers.txt</code>. If the answers run out before the last question, nothing is written.</li></ul><h3 id="from-an-existing-package-new---from">19.2 From an existing package: <code>new --from</code><a class="plink" href="#from-an-existing-package-new---from" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A product that already has an MSI - made by another tool - moves to rubrapack in one step:</p><pre><code data-lang>C:\work> rubrapack new hello --from hello-old.msi
+hello-files: 12 files, 3402871 bytes
+wrote hello.toml and hello-files/ (build it with: rubrapack build hello.toml -o &lt;package>.msi)
+C:\work> rubrapack build hello.toml -o hello.msi</code></pre><p>The files come out into <code>hello-files</code> (<code>--dist</code> names another new folder), and <code>hello.toml</code> describes the package with them: its folders, files, features, registry values, shortcuts and the rest, with the same upgrade code and, for each file that was a component's key path, the same component code - so a new version built from it upgrades the old package in place (raise the version: the product code is new, as a new version's must be). Read the end of the source before building: what rubrapack cannot say in a source, such as the old package's custom actions or its own dialogs, is listed there table by table, and so is anything it changed. A custom action that ran one of the package's programs usually becomes an <code>[action]</code>.</p><p><code>--publisher "CN=Example Software"</code> adds <code>[msix]</code> and an <code>[msix-app]</code> for the program the Start menu shortcut starts, so the same source also builds <code>hello.msix</code>; the build then names whatever an MSIX cannot hold (a condition, a file left behind at removal), and <code>msi-only = true</code> on that table keeps it for the MSI.</p><h3 id="changing-a-source-edit">19.3 Changing a source: <code>edit</code><a class="plink" href="#changing-a-source-edit" aria-label="Link to this section" title="Link to this section">#</a></h3><p><code>edit</code> without options shows a menu:</p><pre><code data-lang>C:\work\hello2> rubrapack edit hello.toml
+hello.toml: "Hello" 1.0.0, x64, machine, dialogs features
+  1 name, manufacturer, version, architecture   2 install folder, who it installs for
+  3 dialogs, license, languages                  4 optional parts
+  5 shortcuts                                    6 files: match the program folder
+  7 any key                                      v view   l lint   s save   q quit
+Choose [q]:</code></pre><p>Each choice asks its questions again, offering the current values. <code>7</code> changes any key of any table. <code>v</code> shows the source, <code>l</code> checks it, <code>s</code> saves and checks, <code>q</code> leaves (and asks first if something changed). Only the values you changed are rewritten: your comments, your order, and the tables you wrote by hand stay as they are.</p><p>With options, <code>edit</code> asks nothing:</p><pre><code data-lang>C:\work\hello2> rubrapack edit hello.toml --set define.VERSION=1.1.0 --set package.summary-name=Hello --unset package.license
+wrote hello.toml
+lint: no problems</code></pre><ul><li><code>--set table.key=value</code> sets a key. A value written as TOML - <code>"text"</code>, a number, <code>true</code>, <code>["ko"]</code> - is used as it is; anything else is taken as text. A table that is not there is added.</li><li><code>--unset table.key</code> removes a key.</li></ul><p>After the program changed - here <code>readme.txt</code> is gone and <code>changes.txt</code> is new - <code>--sync</code> matches the file list to the folder:</p><pre><code data-lang>C:\work\hello2> rubrapack edit hello.toml --sync
+  removed [file.readme_txt]
+  added [file.changes_txt]
+wrote hello.toml
+lint: no problems</code></pre><h3 id="a-release-script">19.4 A release script<a class="plink" href="#a-release-script" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Everything so far is a command with no state outside the source, so a release is a short script. A PowerShell script, <code>release.ps1</code>, next to <code>hello.toml</code>:</p><pre><code data-lang>param([Parameter(Mandatory)] [string] $Version)
+$ErrorActionPreference = "Stop"
+function Run { &amp; rubrapack @args; if ($LASTEXITCODE -ne 0) { throw "rubrapack $args failed ($LASTEXITCODE)" } }
+
+Run lint hello.toml --strict -D VERSION=$Version
+foreach ($arch in "x64", "x86", "arm64") {
+    Run build hello.toml -o "out\hello-$Version-$arch.msi" -D VERSION=$Version --arch $arch --reproducible `
+        --key-store $env:SIGN_THUMBPRINT --timestamp http://timestamp.digicert.com
+    Run lint "out\hello-$Version-$arch.msi" --strict --previous "released\hello-$arch.msi"
+    Run verify "out\hello-$Version-$arch.msi" --system-roots
+}
+Run build hello.toml -o "out\hello-$Version.msixbundle" -D VERSION=$Version --arch x64,x86,arm64 `
+    --key-store $env:SIGN_THUMBPRINT --timestamp http://timestamp.digicert.com</code></pre><pre><code data-lang>PS C:\work\hello> .\release.ps1 -Version 2.2.0</code></pre><p><code>released\</code> holds the packages of the version before, one per architecture, so <code>--previous</code> checks each upgrade (chapter 3). The script stops at the first command that fails, because rubrapack's exit code is not 0 (chapter 18). The thumbprint comes from an environment variable, so the script holds no secret and can be kept with the source.</p><h3 id="on-a-build-server">19.5 On a build server<a class="plink" href="#on-a-build-server" aria-label="Link to this section" title="Link to this section">#</a></h3><p>rubrapack runs on Linux too, and builds the same bytes there with <code>--reproducible</code>, so a build server (GitHub Actions, GitLab CI, Jenkins) does not need Windows. On a Linux runner:</p><pre><code data-lang>V=0.69.0
+curl -sLo rubrapack "https://github.com/rubidus-api/rubrapack/releases/download/v$V/rubrapack-$V-linux-x86_64"
+chmod +x rubrapack
+./rubrapack lint hello.toml --strict
+./rubrapack build hello.toml -o "hello-$VERSION.msi" -D VERSION="$VERSION" --reproducible \
+    --key signer.pfx --pass-env SIGN_PASS --timestamp http://timestamp.digicert.com</code></pre><p>The key and its password come from the server's secret store (for example the repository's <em>secrets</em> in GitHub Actions) into a file and an environment variable for this step only. Never put them in the repository. A key on a hardware token or in a cloud signing service is used with <code>--pkcs11</code> instead (chapter 16).</p><p>A whole GitHub Actions workflow, <code>.github/workflows/release.yml</code>, that builds and signs the MSI and the MSIX bundle when a tag such as <code>v2.2.0</code> is pushed, and attaches them to the run:</p><pre><code data-lang="yaml"><span class="tok-s">name</span><span class="tok-x">:</span> <span class="tok-s">release</span>
+<span class="tok-n">on</span><span class="tok-x">:</span>
+  <span class="tok-s">push</span><span class="tok-x">:</span>
+    <span class="tok-s">tags</span><span class="tok-x">:</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">v*</span><span class="tok-s">"</span><span class="tok-x">]</span>
+<span class="tok-s">jobs</span><span class="tok-x">:</span>
+  <span class="tok-s">package</span><span class="tok-x">:</span>
+    <span class="tok-s">runs-on</span><span class="tok-x">:</span> <span class="tok-s">ubuntu-latest</span>
+    <span class="tok-s">steps</span><span class="tok-x">:</span>
+      <span class="tok-x">-</span> <span class="tok-s">uses</span><span class="tok-x">:</span> <span class="tok-s">actions/checkout@v4</span>
+      <span class="tok-x">-</span> <span class="tok-s">name</span><span class="tok-x">:</span> <span class="tok-s">Get rubrapack</span>
+        <span class="tok-s">run</span><span class="tok-x">:</span> <strong><span class="tok-k">|</span></strong>
+<span class="tok-s">          V=0.69.0</span>
+<span class="tok-s">          curl -sLo rubrapack "https://github.com/rubidus-api/rubrapack/releases/download/v$V/rubrapack-$V-linux-x86_64"</span>
+<span class="tok-s">          chmod +x rubrapack</span>
+      <span class="tok-x">-</span> <span class="tok-s">name</span><span class="tok-x">:</span> <span class="tok-s">Build and sign</span>
+        <span class="tok-s">env</span><span class="tok-x">:</span>
+          <span class="tok-s">SIGN_PFX</span><span class="tok-x">:</span> <span class="tok-s">${{ secrets.SIGN_PFX_BASE64 }}</span>    <em><span class="tok-c">#</span></em><em><span class="tok-c"> the .pfx, base64-encoded</span></em>
+          <span class="tok-s">SIGN_PASS</span><span class="tok-x">:</span> <span class="tok-s">${{ secrets.SIGN_PASS }}</span>
+        <span class="tok-s">run</span><span class="tok-x">:</span> <strong><span class="tok-k">|</span></strong>
+<span class="tok-s">          VERSION="${GITHUB_REF_NAME#v}"</span>
+<span class="tok-s">          mkdir -p out</span>
+<span class="tok-s">          printf '%s' "$SIGN_PFX" | base64 -d > signer.pfx</span>
+<span class="tok-s">          ./rubrapack lint hello.toml --strict -D VERSION="$VERSION"</span>
+<span class="tok-s">          ./rubrapack build hello.toml -o "out/hello-$VERSION.msi" -D VERSION="$VERSION" --reproducible \</span>
+<span class="tok-s">              --key signer.pfx --pass-env SIGN_PASS --timestamp http://timestamp.digicert.com</span>
+<span class="tok-s">          ./rubrapack build hello.toml -o "out/hello-$VERSION.msixbundle" -D VERSION="$VERSION" --arch x64,arm64 \</span>
+<span class="tok-s">              --key signer.pfx --pass-env SIGN_PASS --timestamp http://timestamp.digicert.com</span>
+<span class="tok-s">          rm -f signer.pfx</span>
+<span class="tok-s">          ./rubrapack verify "out/hello-$VERSION.msi" --system-roots</span>
+      <span class="tok-x">-</span> <span class="tok-s">uses</span><span class="tok-x">:</span> <span class="tok-s">actions/upload-artifact@v4</span>
+        <span class="tok-s">with</span><span class="tok-x">:</span>
+          <span class="tok-s">name</span><span class="tok-x">:</span> <span class="tok-s">packages</span>
+          <span class="tok-s">path</span><span class="tok-x">:</span> <span class="tok-s">out/</span></code></pre><p>Every step stops the job when rubrapack's exit code is not 0. <code>verify --system-roots</code> trusts the roots Linux has, so it passes for a certificate from a public certification authority; for a company's own CA give <code>--trust ca.pem</code> instead.</p><h3 id="in-the-windows-package-manager---winget">19.6 In the Windows Package Manager: <code>--winget</code><a class="plink" href="#in-the-windows-package-manager---winget" aria-label="Link to this section" title="Link to this section">#</a></h3><p>To publish a release through <code>winget install</code>, the package needs a manifest in Microsoft's winget-pkgs repository. rubrapack writes it with the package; <code>[winget]</code> gives what the package does not know:</p><pre><code data-lang="toml"><span class="tok-x">[</span>winget<span class="tok-x">]</span>
+identifier <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">ExampleSoftware.Hello</span><span class="tok-s">"</span>
+installer-url <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">https://example.com/download/hello-$(VERSION).msi</span><span class="tok-s">"</span>
+license <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">MIT</span><span class="tok-s">"</span>
+short-description <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Says hello</span><span class="tok-s">"</span>
+short-description-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">인사를 한다</span><span class="tok-s">"</span></code></pre><pre><code data-lang>C:\work\hello> rubrapack build hello.toml -o hello-2.2.0.msi -D VERSION=2.2.0 --winget manifests</code></pre><p><code>manifests\</code> then holds <code>ExampleSoftware.Hello.yaml</code>, <code>.installer.yaml</code> (with the package's SHA-256 and ProductCode) and the locale files; upload the package to <code>installer-url</code> and submit the folder (<code>winget validate --manifest manifests</code> checks it first). <code>publisher-url</code>, <code>package-url</code>, <code>license-url</code>, a <code>moniker</code> (the short name <code>winget install</code> also takes) and <code>tags</code> (search terms) fill in the rest of the store listing. For an x86 MSI as well, put <code>$(ARCH)</code> in <code>installer-url</code> and build it with <code>--arch x86 --winget manifests</code> too: its installer joins the same file.</p><h3 id="in-an-editor-schema">19.7 In an editor: <code>schema</code><a class="plink" href="#in-an-editor-schema" aria-label="Link to this section" title="Link to this section">#</a></h3><p><code>rubrapack schema</code> prints a JSON Schema of sources - every table, its keys, which are required, and which take <code>true</code>/<code>false</code> or a number - so an editor that knows TOML completes the keys while you type and underlines a misspelled one. In Visual Studio Code with the <em>Even Better TOML</em> extension (or anything built on Taplo):</p><pre><code data-lang>C:\work\hello> rubrapack schema > rubrapack.schema.json</code></pre><p>and put this as the first line of <code>hello.toml</code>:</p><pre><code data-lang="toml"><em><span class="tok-c">#</span></em><em><span class="tok-c">:schema ./rubrapack.schema.json</span></em></code></pre><p>The schema comes from the same key lists <code>lint</code> checks against, so it is right for the rubrapack that wrote it; write it again after an upgrade. <code>lint</code> stays the full check (paths, values, what goes with what).</p><h3 id="with-an-ai-assistant">19.8 With an AI assistant<a class="plink" href="#with-an-ai-assistant" aria-label="Link to this section" title="Link to this section">#</a></h3><p>The source is short plain text and every error message says where and why, so an AI coding assistant can do all of the above: give it this manual (the book, <a href="https://rubidus-api.github.io/rubrapack/">https://rubidus-api.github.io/rubrapack/</a>) and say what to install. It can write the source, run <code>rubrapack lint</code> until it is clean, build, check the result with <code>inspect</code> and <code>extract</code>, and write the release script. Two things stay yours:</p><ul><li>keep the upgrade code of the first version in every later one (chapter 3);</li><li>install the package on a real Windows once before you ship it, and try the upgrade from the previous version.</li></ul><h3 id="several-packages-one-setup-program-chain">19.9 Several packages, one setup program: <code>[chain]</code><a class="plink" href="#several-packages-one-setup-program-chain" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A product sometimes needs another package first - a runtime, a driver, a second tool. A <em>chain</em> puts them in one <code>setup.exe</code> that installs them in order. Build each package from its own source, then write a small source that names them:</p><pre><code data-lang="toml"><span class="tok-x">[</span>chain<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello Suite</span><span class="tok-s">"</span>
+manufacturer <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Example Software</span><span class="tok-s">"</span>
+version <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">1.0.0</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>chain-package<span class="tok-x">.</span>Runtime<span class="tok-x">]</span>
+source <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">runtime.msi</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>chain-package<span class="tok-x">.</span>Hello<span class="tok-x">]</span>
+source <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">hello.msi</span><span class="tok-s">"</span>
+properties <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR=</span><span class="tok-n">\"</span><span class="tok-s">C:</span><span class="tok-n">\\</span><span class="tok-s">Tools</span><span class="tok-n">\\</span><span class="tok-s">Hello</span><span class="tok-n">\"</span><span class="tok-s">"</span>
+vital <span class="tok-x">=</span> <span class="tok-n">true</span></code></pre><pre><code data-lang>C:\work\suite> rubrapack build suite.toml -o setup.exe
+C:\work\suite> rubrapack inspect setup.exe
+C:\work\suite> setup.exe /passive</code></pre><p>The setup program checks every package's SHA-256, skips what is already installed, and stops at the first <code>vital</code> package that fails; <code>setup.exe /uninstall</code> removes them again, last first. Started again when everything is installed, it asks whether to repair or remove (<code>/repair</code> and <code>/uninstall</code> say so in advance). <code>elevate = false</code> in <code>[chain]</code> keeps it from asking for administrator rights (for per-user packages). A <code>source</code> may also be a patch (<code>hello-1.0.1.msp</code>, after the package it updates) or an MSIX package (<code>hello.msix</code>), which the setup program adds through Windows' package manager. Everything else is in <a href="reference.html#several-packages-in-one-setup-chain">the reference</a>.</p><h3 id="where-to-go-from-here">19.10 Where to go from here<a class="plink" href="#where-to-go-from-here" aria-label="Link to this section" title="Link to this section">#</a></h3><p>You have used every table and every option of rubrapack. From now on:</p><ul><li><strong>Part II, Reference</strong>, lists every key of every table and every option in one place - the page to keep open while writing a source.</li><li><strong>Part III, Background knowledge</strong>, explains the ideas under all this - bits and bytes, text encodings, GUIDs, hashes, compression, signatures - from the beginning.</li><li><strong>Part IV, File formats</strong>, opens the files you built and shows every byte: the MSI's file system, its tables and strings, the cabinet, the MSIX's ZIP and block map, and the signature.</li></ul>
+<div class="nav"><a href="tutorial-18-checking-and-looking-inside.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="reference.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/manual/tutorial-19-automation.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-en.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack on GitHub", "t_home": "rubidus-api.github.io - every published project", "t_repos": "github.com/rubidus-api - every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

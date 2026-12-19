@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 The registry, environment variables, INI files, file types and links — rubrapack Manual</title><link rel="alternate" hreflang="ko" href="../../ko/manual/tutorial-11-registry-environment-ini.html"><link rel="icon" href="../../assets/icon.png" type="image/png"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='rp-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">rubrapack Manual</a></strong><span class="cur"> › ch. 11</span></span><span class="bar-nav"><a class="nb prev" href="tutorial-10-scope-and-guard.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="tutorial-12-services-fonts-permissions.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>In this chapter</strong></div><div class="here-body"><a class="lv3" href="#the-registry-in-two-minutes"><span class="tf-no">11.1</span>The registry in two minutes</a><a class="lv3" href="#the-source"><span class="tf-no">11.2</span>The source</a><a class="lv3" href="#registry-values-registryid"><span class="tf-no">11.3</span>Registry values: [registry.ID]</a><a class="lv3" href="#environment-variables-envid"><span class="tf-no">11.4</span>Environment variables: [env.ID]</a><a class="lv3" href="#ini-files-iniid"><span class="tf-no">11.5</span>INI files: [ini.ID]</a><a class="lv3" href="#file-types-associd"><span class="tf-no">11.6</span>File types: [assoc.ID]</a><a class="lv3" href="#links-protocolid"><span class="tf-no">11.7</span>Links: [protocol.ID]</a><a class="lv3" href="#right-click-menus-menuid"><span class="tf-no">11.8</span>Right-click menus: [menu.ID]</a><a class="lv3" href="#com-classes-comid"><span class="tf-no">11.9</span>COM classes: [com.ID]</a><a class="lv3" href="#try-it"><span class="tf-no">11.10</span>Try it</a><a class="lv3" href="#what-happened-inside"><span class="tf-no">11.11</span>What happened inside</a></div></div>
+<main id="content"><div class="wrap">
+<h2>11 The registry, environment variables, INI files, file types and links</h2><p>Goal: give Hello the settings other programs look for - registry values of every type, an environment variable, a line in its INI file - and let Windows open <code>.hello</code> files and <code>hello:</code> links with it.</p><h3 id="the-registry-in-two-minutes">11.1 The registry in two minutes<a class="plink" href="#the-registry-in-two-minutes" aria-label="Link to this section" title="Link to this section">#</a></h3><p>The Windows <em>registry</em> is a database of settings, organised like folders: <em>keys</em> contain other keys and <em>values</em>; a value has a name, a type and data. The top-level keys ("roots") are:</p><figure class="tbl"><div class="tblwrap"><table><tr><th>Root</th><th>Holds</th></tr><tr><td><code>HKLM</code> (HKEY_LOCAL_MACHINE)</td><td>settings for the whole computer; writing needs administrator rights</td></tr><tr><td><code>HKCU</code> (HKEY_CURRENT_USER)</td><td>the current user's settings</td></tr><tr><td><code>HKCR</code> (HKEY_CLASSES_ROOT)</td><td>file types and links (a merged view of both)</td></tr><tr><td><code>HKMU</code></td><td>rubrapack's (and Windows Installer's) "HKLM when installed for everyone, HKCU when for one user"</td></tr></table></div></figure><p>Run <code>regedit</code> on Windows to look around (and do not change what you do not know).</p><h3 id="the-source">11.2 The source<a class="plink" href="#the-source" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang="toml"><em><span class="tok-c">#</span></em><em><span class="tok-c"> tutorial 11: hello.toml</span></em>
+format <span class="tok-x">=</span> <span class="tok-n">1</span>
+
+<span class="tok-x">[</span>package<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello</span><span class="tok-s">"</span>
+manufacturer <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Example Software</span><span class="tok-s">"</span>
+version <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">$(VERSION)</span><span class="tok-s">"</span>
+arch <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">x64</span><span class="tok-s">"</span>
+upgrade-code <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">{3F2A6C1D-8B4E-4F7A-9C2D-5E6F7A8B9C0D}</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>define<span class="tok-x">]</span>
+VERSION <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">1.9.0</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>dir<span class="tok-x">.</span>INSTALLDIR<span class="tok-x">]</span>
+path <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">$(ProgramFiles)/Hello</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>file<span class="tok-x">.</span>Hello<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR</span><span class="tok-s">"</span>
+source <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">dist/hello.exe</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>file<span class="tok-x">.</span>Settings<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR</span><span class="tok-s">"</span>
+source <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">dist/settings.ini</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>InstallDir<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">InstallDir</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[INSTALLDIR]</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>Greeting<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Greeting</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello, world</span><span class="tok-s">"</span>
+with <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>Runs<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">MaxRuns</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">dword</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-n">100</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>BigNumber<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Limit</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">qword</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">0x100000000</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>Colors<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Colors</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">multi</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">red</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">green</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">blue</span><span class="tok-s">"</span><span class="tok-x">]</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>LogPath<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">LogPath</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">expand</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">%TEMP%</span><span class="tok-n">\\</span><span class="tok-s">hello.log</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>Legacy32<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Mode</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">compatible</span><span class="tok-s">"</span>
+view <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">32</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>OldKey<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello Old</span><span class="tok-s">'</span>
+remove <span class="tok-x">=</span> <span class="tok-n">true</span>
+
+<span class="tok-x">[</span>registry<span class="tok-x">.</span>UserChoice<span class="tok-x">]</span>
+root <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HKLM</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">'</span><span class="tok-s">SOFTWARE\Example Software\Hello</span><span class="tok-s">'</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">FirstRun</span><span class="tok-s">"</span>
+type <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">dword</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-n">1</span>
+keep <span class="tok-x">=</span> <span class="tok-n">true</span>
+
+<span class="tok-x">[</span>env<span class="tok-x">.</span>HelloHome<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">HELLO_HOME</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[INSTALLDIR]</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>env<span class="tok-x">.</span>Path<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">PATH</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[INSTALLDIR]</span><span class="tok-s">"</span>
+mode <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">append</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>ini<span class="tok-x">.</span>InstalledVersion<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR</span><span class="tok-s">"</span>
+file <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">settings.ini</span><span class="tok-s">"</span>
+section <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">hello</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">installed</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">[ProductVersion]</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>ini<span class="tok-x">.</span>Plugins<span class="tok-x">]</span>
+dir <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">INSTALLDIR</span><span class="tok-s">"</span>
+file <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">settings.ini</span><span class="tok-s">"</span>
+section <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">hello</span><span class="tok-s">"</span>
+key <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">plugins</span><span class="tok-s">"</span>
+value <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">core</span><span class="tok-s">"</span>
+mode <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">add</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>assoc<span class="tok-x">.</span>HelloDoc<span class="tok-x">]</span>
+extension <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">.hello</span><span class="tok-s">"</span>
+prog-id <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Example.HelloDocument</span><span class="tok-s">"</span>
+description <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello document</span><span class="tok-s">"</span>
+target <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span>
+icon <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span>
+args <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">--open </span><span class="tok-n">\"</span><span class="tok-s">%1</span><span class="tok-n">\"</span><span class="tok-s">"</span>
+
+<span class="tok-x">[</span>protocol<span class="tok-x">.</span>HelloLink<span class="tok-x">]</span>
+name <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">hello</span><span class="tok-s">"</span>
+description <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello link</span><span class="tok-s">"</span>
+target <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:Hello</span><span class="tok-s">"</span></code></pre><p>TOML note: a string in <em>single</em> quotes is taken as it is, so <code>'SOFTWARE\Example Software\Hello'</code> needs no doubled backslashes; in double quotes a backslash starts an escape (<code>"%TEMP%\\hello.log"</code>).</p><h3 id="registry-values-registryid">11.3 Registry values: <code>[registry.ID]</code><a class="plink" href="#registry-values-registryid" aria-label="Link to this section" title="Link to this section">#</a></h3><figure class="tbl"><div class="tblwrap"><table><tr><th><code>type</code></th><th>TOML value</th><th>Registry type</th></tr><tr><td><code>string</code> (default)</td><td>a string</td><td>REG_SZ</td></tr><tr><td><code>expand</code></td><td>a string with <code>%​VARIABLES%</code></td><td>REG_EXPAND_SZ - Windows expands <code>%​TEMP%</code> when the value is read</td></tr><tr><td><code>dword</code></td><td>an integer 0 .. 4294967295</td><td>REG_DWORD, 32 bits</td></tr><tr><td><code>qword</code></td><td>an integer, or <code>"0x"</code> and up to 16 hex digits</td><td>REG_QWORD, 64 bits</td></tr><tr><td><code>binary</code></td><td>hex digits, <code>"01ff"</code></td><td>REG_BINARY</td></tr><tr><td><code>multi</code></td><td>an array of strings</td><td>REG_MULTI_SZ</td></tr></table></div></figure><ul><li><code>name</code> omitted: the key's default value (shown as "(Default)" in regedit).</li><li><code>value</code> is a formatted string: <code>[INSTALLDIR]</code> becomes the install folder, <code>[#Hello]</code> the path of the file <code>Hello</code>.</li><li>Every value is removed again with the product; <code>keep = true</code> leaves it (<code>FirstRun</code> here, which the program may change).</li><li><code>with = "file:Hello"</code> ties the value to that file: installed and removed with it (<code>Greeting</code>).</li><li><code>view = "32"</code>: 64-bit Windows keeps a separate registry for 32-bit programs; a 32-bit program reading <code>SOFTWARE\Example Software\Hello</code> sees that one. Values go to the 64-bit view in an x64 package unless <code>view = "32"</code>.</li><li><code>remove = true</code> deletes, during installation, the value named by <code>name</code> - or, without <code>name</code>, the whole key (<code>OldKey</code>: something an older version left behind).</li></ul><p>Windows Installer cannot write REG_QWORD by itself; for <code>qword</code> values rubrapack adds its small helper DLL to the package, which writes them and puts the previous values back if the installation fails. Where a company's policy does not let that DLL run, such a package does not install (it says so and changes nothing), so <code>build</code> warns, after everything else, with the line of each such value:</p><pre><code data-lang>hello.toml: warning[RP1902]: where a policy blocks rubrapack's helper DLL this package does not install (Windows Installer cannot do these without it):
+    line 45 [registry.BigNumber] type = "qword"</code></pre><p>Use a <code>dword</code> or a string where a 64-bit value is not needed.</p><h3 id="environment-variables-envid">11.4 Environment variables: <code>[env.ID]</code><a class="plink" href="#environment-variables-envid" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A variable for the whole computer (per user in a per-user installation). <code>mode = "set"</code> (default) sets it, <code>append</code> adds <code>;value</code> to the end of what is there, <code>prepend</code> <code>value;</code> to the front. The product's removal undoes exactly that: <code>HELLO_HOME</code> is deleted; from <code>PATH</code> only <code>;C:\Program Files\Hello\</code> is taken out. <code>keep = true</code> leaves it. Programs started after the installation see the change (a terminal that was already open does not).</p><h3 id="ini-files-iniid">11.5 INI files: <code>[ini.ID]</code><a class="plink" href="#ini-files-iniid" aria-label="Link to this section" title="Link to this section">#</a></h3><p>An INI file is a text file of <code>[section]</code> and <code>key=value</code> lines. <code>mode = "set"</code> (default) writes <code>key=value</code> in the section, <code>add</code> adds the value to a comma-separated list (<code>plugins=core</code> or, if there was <code>plugins=extra</code>, <code>plugins=extra,core</code>), and <code>remove</code> deletes the key - before the files are installed, so it cleans up an INI file that an older version left. Removal takes out what <code>set</code> and <code>add</code> wrote. <code>file</code> is the file's name in <code>dir</code>; it does not have to be installed by the package.</p><p>After installing, <code>settings.ini</code> reads:</p><pre><code data-lang>[hello]
+greeting=Hello
+installed=1.9.0
+plugins=core</code></pre><h3 id="file-types-associd">11.6 File types: <code>[assoc.ID]</code><a class="plink" href="#file-types-associd" aria-label="Link to this section" title="Link to this section">#</a></h3><p><code>[assoc.HelloDoc]</code> makes Windows open <code>.hello</code> files with Hello:</p><ul><li><code>extension</code> is the file ending, lower case, with the dot;</li><li><code>prog-id</code> names the kind of document (<code>Company.Kind</code>); several extensions may share one;</li><li><code>description</code> is what Explorer calls the type ("Hello document");</li><li><code>target</code> is the program, <code>args</code> its arguments (<code>"%1"</code> is the file's path; the default);</li><li><code>icon</code> (<code>file:ID</code>) is the file whose first icon the documents show;</li><li><code>content-type</code> (a media type such as <code>"text/plain"</code>) and <code>perceived-type</code> (<code>"text"</code>, <code>"image"</code>, …) tell Windows what kind of data the files hold;</li><li><code>default = false</code> only offers the program under "Open with" and leaves the type to whoever has it.</li></ul><p>If the user has already chosen another program for <code>.hello</code>, Windows keeps that choice.</p><h3 id="links-protocolid">11.7 Links: <code>[protocol.ID]</code><a class="plink" href="#links-protocolid" aria-label="Link to this section" title="Link to this section">#</a></h3><p><code>[protocol.HelloLink]</code> registers the scheme <code>hello:</code>, so a link <code>hello:world</code> - in a browser, in the Run box - starts Hello with the whole link as its argument.</p><h3 id="right-click-menus-menuid">11.8 Right-click menus: <code>[menu.ID]</code><a class="plink" href="#right-click-menus-menuid" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A program that does something <em>to</em> a file - converts it, checks it, opens a folder in itself - belongs in Explorer's right-click menu. Hello has no such command, but this is all it would take:</p><pre><code data-lang="toml"><span class="tok-x">[</span>menu<span class="tok-x">.</span>Greet<span class="tok-x">]</span>
+on <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">.hello</span><span class="tok-s">"</span><span class="tok-x">,</span> <span class="tok-s">"</span><span class="tok-s">folder</span><span class="tok-s">"</span><span class="tok-x">]</span>         <em><span class="tok-c">#</span></em><em><span class="tok-c"> on .hello files and on folders</span></em>
+text <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Greet with Hello</span><span class="tok-s">"</span>
+text-ko <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello 로 인사</span><span class="tok-s">"</span>
+target <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:HelloExe</span><span class="tok-s">"</span>
+args <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">--greet </span><span class="tok-n">\"</span><span class="tok-s">%1</span><span class="tok-n">\"</span><span class="tok-s">"</span>           <em><span class="tok-c">#</span></em><em><span class="tok-c"> "%1" is what was right-clicked</span></em></code></pre><ul><li><code>on</code> says where the item shows: file types, <code>"*"</code> for every file, <code>"folder"</code>, <code>"background"</code> (the empty part of an open folder), <code>"drive"</code>, or <code>"assoc:HelloDoc"</code> for the type of an <code>[assoc.*]</code>.</li><li><code>text</code> is what the menu shows; <code>text-ko</code> and the like give it in other languages.</li><li><code>target</code> and <code>args</code> are the program and its arguments, as for a file type.</li><li>A <code>[menu.*]</code> without <code>target</code> is a sub-menu, and items name it with <code>parent</code>.</li><li><code>multi = "single"</code> shows the item only when one thing is selected; <code>extended = true</code> only with Shift held; <code>windows11 = false</code> keeps it out of the Windows 11 menu.</li><li>With <code>multi = "one"</code> and <code>%*</code> in <code>args</code>, <code>list = "--paths-from=%L"</code> takes over when hundreds of selected paths do not fit a command line: they go in a file, <code>%L</code>, which the program reads.</li><li><code>hide-when = "HKCU\\Software\\Hello\\MenuRegistered"</code> hides the Windows 11 item while that value exists - for when another copy of Hello, installed another way, has its own menu there.</li></ul><p>Windows has two such menus, and the table fills both. The classic one (Windows 10, and "Show more options" on Windows 11) reads the registry, which the package writes. The Windows 11 menu takes only items of a package with identity, each served by a small COM class - rubrapack brings that class with it (its menu part) and, for an MSI, installs and registers a tiny identity package beside the program. Nothing to write and no certificate to buy; the Reference tells the whole story under "Explorer's right-click menu".</p><p>Two copies of one program - your installer and, say, the Microsoft Store's package - would each open files and each put a menu up. An <code>[other-copy.ID]</code> table makes the installer look first:</p><pre><code data-lang="toml"><span class="tok-x">[</span>other-copy<span class="tok-x">.</span>Store<span class="tok-x">]</span>
+msix <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello.Hello</span><span class="tok-s">"</span>              <em><span class="tok-c">#</span></em><em><span class="tok-c"> the app package's identity name</span></em>
+publisher <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">CN=12345678-ABCD-...</span><span class="tok-s">"</span>
+action <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">warn</span><span class="tok-s">"</span>                   <em><span class="tok-c">#</span></em><em><span class="tok-c"> ask whether to install anyway; "refuse" stops</span></em></code></pre><p>The Reference has it under "Another copy". To look by hand, or from a script, on a Windows computer: <code>rubrapack installed Hello.Hello_&lt;publisher ID></code> (or an upgrade code in braces) prints what is installed and exits with 1 when nothing is.</p><h3 id="com-classes-comid">11.9 COM classes: <code>[com.ID]</code><a class="plink" href="#com-classes-comid" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A program or DLL that other programs create objects from - by a class ID, or by a name such as <code>Hello.Widget</code> in a script - has to be registered as a COM class. Hello has none, but this is all it would take for a DLL <code>widget.dll</code> in the package:</p><pre><code data-lang="toml"><span class="tok-x">[</span>com<span class="tok-x">.</span>Widget<span class="tok-x">]</span>
+file <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">file:WidgetDll</span><span class="tok-s">"</span>
+class <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">{8D1E2F30-4A5B-4C6D-8E7F-901A2B3C4D35}</span><span class="tok-s">"</span>     <em><span class="tok-c">#</span></em><em><span class="tok-c"> rubrapack guid makes one</span></em>
+description <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello widget</span><span class="tok-s">"</span>
+prog-id <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">Hello.Widget</span><span class="tok-s">"</span>
+threading <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">both</span><span class="tok-s">"</span></code></pre><ul><li><code>file</code> is the server: a <code>.dll</code> (loaded into the caller) or an <code>.exe</code> (started; <code>args</code> are its arguments, often <code>-Embedding</code>);</li><li><code>class</code> is the class ID the server answers to, <code>prog-id</code> the readable name for it;</li><li><code>threading</code> is the DLL's apartment: <code>sta</code> (the default), <code>mta</code>, <code>both</code> or <code>neutral</code>;</li><li><code>app-id</code> and <code>surrogate = true</code> let the DLL run in a separate process (dllhost), and <code>typelib</code>, <code>typelib-version</code> and <code>typelib-file</code> register a type library with it.</li></ul><p>PowerShell then makes one with <code>New-Object -ComObject Hello.Widget</code>. Removal unregisters it.</p><p>A DLL class can also be an Explorer handler for a file type - the picture Explorer shows for a <code>.hello</code> file, what its preview pane shows, the properties it lists:</p><pre><code data-lang="toml"><span class="tok-x">[</span>handler<span class="tok-x">.</span>HelloThumbs<span class="tok-x">]</span>
+kind <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">thumbnail</span><span class="tok-s">"</span>                <em><span class="tok-c">#</span></em><em><span class="tok-c"> or "preview", "property"</span></em>
+class <span class="tok-x">=</span> <span class="tok-s">"</span><span class="tok-s">{8D1E2F30-4A5B-4C6D-8E7F-901A2B3C4D41}</span><span class="tok-s">"</span>     <em><span class="tok-c">#</span></em><em><span class="tok-c"> a [com.*] class of the DLL</span></em>
+types <span class="tok-x">=</span> <span class="tok-x">[</span><span class="tok-s">"</span><span class="tok-s">.hello</span><span class="tok-s">"</span><span class="tok-x">]</span></code></pre><p><code>description</code> names a preview handler; a property handler needs a per-machine package; and in an MSIX thumbnail and preview handlers work (a preview handler's class with <code>threading = "sta"</code>) but property handlers do not, so a property handler there takes <code>msi-only = true</code>.</p><h3 id="try-it">11.10 Try it<a class="plink" href="#try-it" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Install, then:</p><ul><li><code>regedit</code>: <code>HKEY_LOCAL_MACHINE\SOFTWARE\Example Software\Hello</code> holds the values; <code>...\WOW6432Node\Example Software\Hello</code> holds <code>Mode</code> (the 32-bit view).</li><li>a new terminal: <code>echo %HELLO_HOME%</code> and <code>echo %PATH%</code>.</li><li><code>C:\Program Files\Hello\settings.ini</code>: the two new lines.</li><li>a file <code>test.hello</code> on the desktop opens Hello; Win+R, <code>hello:world</code>, Enter starts Hello.</li></ul><p>Remove Hello: all of it goes, except <code>FirstRun</code>.</p><h3 id="what-happened-inside">11.11 What happened inside<a class="plink" href="#what-happened-inside" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang>C:\work\hello> rubrapack inspect hello.msi Registry
+...
+Colors  2 SOFTWARE\Example Software\Hello Colors  [~]red[~]green[~]blue[~]  C_f023...
+Greeting  2 SOFTWARE\Example Software\Hello Greeting  Hello, world  C_185f...
+HelloDoc.Ext  0 .hello    Example.HelloDocument C_185f...
+LogPath 2 SOFTWARE\Example Software\Hello LogPath #%%TEMP%\hello.log  C_2e80...
+Runs  2 SOFTWARE\Example Software\Hello MaxRuns #100  C_97ef...
+...</code></pre><p>The second column is the root (0 HKCR, 1 HKCU, 2 HKLM, -1 HKMU). The value column carries the type in its first characters, as Windows Installer wants: <code>#100</code> is a DWORD, <code>#%</code> an expandable string, <code>[~]</code> separates the strings of a multi-string, <code>#x</code> starts binary data. File types and links are nothing but registry values under HKCR, in the program's component. The QWORD value is not in this table: it travels in the property <code>RP_QWORDS</code> for the helper DLL. Environment variables are in the <code>Environment</code> table:</p><pre><code data-lang>HelloHome =-*HELLO_HOME [INSTALLDIR]  C_0fa9...
+Path  =-*PATH [~];[INSTALLDIR]  C_82df...</code></pre><p>In the name, <code>=</code> means "set", <code>-</code> "remove at uninstall", <code>*</code> "a system variable"; <code>[~]</code> in the value stands for what was there before.</p>
+<div class="nav"><a href="tutorial-10-scope-and-guard.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="tutorial-12-services-fonts-permissions.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/manual/tutorial-11-registry-environment-ini.html", "ver": "v0.69.0", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/rubrapack/releases/download/v0.69.0/rubrapack-manual-0.69.0-en.pdf", "repo": "https://github.com/rubidus-api/rubrapack", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "rubrapack on GitHub", "t_home": "rubidus-api.github.io - every published project", "t_repos": "github.com/rubidus-api - every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>
